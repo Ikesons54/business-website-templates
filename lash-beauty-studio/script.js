@@ -100,6 +100,8 @@ if ("IntersectionObserver" in window && !reduced) {
 window.addEventListener("load", () => {
   if (window.Swiper) {
     new Swiper("#studioSwiper", {
+      slidesPerView: 1, spaceBetween: 0, watchOverflow: true,
+      observer: true, observeParents: true, resizeObserver: true,
       loop: true, speed: reduced ? 0 : 650, grabCursor: true,
       autoplay: reduced ? false : { delay: 4200, disableOnInteraction: true },
       pagination: { el: ".swiper-pagination", clickable: true },

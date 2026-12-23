@@ -1,6 +1,6 @@
 # AGENTS.md — Launch handoff for developers and AI agents
 
-This repo contains 13 standalone business website templates for **Ghana** and the
+This repo contains 14 standalone business website templates for **Ghana** and the
 **UAE**, plus a gallery index. It is designed so any developer or coding agent can
 take one template folder and develop it into a launched client site.
 
@@ -11,7 +11,7 @@ every push to `main` auto-deploys to production.
 
 ## Structure
 
-- Root `index.html` — gallery index (All / Ghana / UAE filter) linking to all 13.
+- Root `index.html` — gallery index (All / Ghana / UAE filter) linking to all 14.
 - Each template folder is fully standalone:
   - `index.html` — markup, meta/OG tags, JSON-LD LocalBusiness schema, favicon
   - `style.css` — all styling for that template
@@ -40,6 +40,7 @@ every push to `main` auto-deploys to production.
 | `logistics-delivery/` | DuneLink Logistics, Al Quoz | Dubai, UAE · AED | Alpine + Chart.js + GSAP; animated route beams, rate calculator |
 | `construction-engineering/` | Meridian Works Contracting | Dubai & Abu Dhabi, UAE · AED | Alpine + GSAP; blueprint index, cursor photo preview |
 | `events-photography/` | Kwame Asante Photography | Accra, Ghana · GH₵ | Swiper; full-bleed gallery, expanding accordion, film-strip marquee |
+| `car-company/` | Adenta Autohaus, Spintex Road | Accra, Ghana · GH₵ | Lenis + GSAP; dark showroom, inventory filters, compare drawer, finance calculator |
 
 Each template deliberately uses a **different UI paradigm and stack combination**.
 Do not homogenise them into one design system.

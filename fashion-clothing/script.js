@@ -61,10 +61,18 @@ document.querySelectorAll(".chip").forEach(chip => {
     document.querySelectorAll(".chip").forEach(c => c.classList.remove("is-active"));
     chip.classList.add("is-active");
     const f = chip.dataset.filter;
+    let visible = 0;
     document.querySelectorAll(".piece").forEach(p => {
       p.hidden = !(f === "all" || p.dataset.cat === f);
+      if (!p.hidden) visible++;
     });
+    // With only a couple of pieces left, centre + enlarge them (CSS
+    // .is-few) so the band fills instead of trailing into black void.
+    const few = visible <= 2;
+    document.querySelector(".look-swiper").classList.toggle("is-few", few);
+    document.querySelector(".drag-hint").hidden = few;
     if (swiper) {
+      swiper.allowTouchMove = !few || window.innerWidth < 900;
       // Reset the free-mode translate as well as the slide index:
       // slideTo(0) alone left the track translated past the now-hidden
       // slides, showing a large empty black void.

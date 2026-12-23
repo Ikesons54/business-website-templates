@@ -65,6 +65,7 @@ td{padding:.95rem 1rem;border-bottom:1px solid #16213a;color:#e2e8f0;vertical-al
 tbody tr{transition:background .2s}tbody tr:hover{background:#22d3ee0f}
 .price{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--lime);text-align:right;white-space:nowrap}
 .reserve{color:var(--cyan);font-weight:700;white-space:nowrap}.reserve:hover{text-decoration:underline}
+#stock td:last-child{text-align:right}
 /* tabs + price list */
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap}
 .tab{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.55rem 1.2rem;font-weight:600;color:var(--mut)}

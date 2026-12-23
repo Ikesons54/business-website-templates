@@ -1,6 +1,6 @@
 # Business Website Templates — Ghana & UAE
 
-Thirteen standalone website templates for local businesses in **Ghana** and the **UAE**. Each template is a specific sample business with its own UI paradigm, live effects and front-end stack — no shared layout system across the set.
+Fourteen standalone website templates for local businesses in **Ghana** and the **UAE**. Each template is a specific sample business with its own UI paradigm, live effects and front-end stack — no shared layout system across the set.
 
 | # | Template | Sample business | Market | Stack / signature effects |
 |---|---|---|---|---|
@@ -17,10 +17,11 @@ Thirteen standalone website templates for local businesses in **Ghana** and the 
 | 11 | `logistics-delivery/` | DuneLink Logistics, Al Quoz | Dubai, UAE · AED | Alpine + Chart.js + GSAP; animated route beams, rate calculator |
 | 12 | `construction-engineering/` | Meridian Works Contracting | Dubai & Abu Dhabi, UAE · AED | Alpine + GSAP; blueprint index, cursor photo preview |
 | 13 | `events-photography/` | Kwame Asante Photography | Accra, Ghana · GH₵ | Swiper; full-bleed gallery, expanding accordion, film-strip marquee |
+| 14 | `car-company/` | Adenta Autohaus, Spintex Road | Accra, Ghana · GH₵ | Lenis + GSAP; dark showroom, inventory filters, compare drawer, finance calculator |
 
 ## Using a template
 
-Each folder is standalone: `index.html`, `style.css`, `script.js`, `README.md`. Open `index.html` in a browser or deploy the folder to any static host (Vercel, Netlify, GitHub Pages). Some templates load pinned libraries (Tailwind, Alpine, GSAP, Swiper, Three.js, Chart.js, Lottie) from CDNs, with fallbacks so content stays visible if a CDN fails.
+Each folder is standalone: `index.html`, `style.css`, `script.js`, `README.md`. Open `index.html` in a browser or deploy the folder to any static host (Vercel, Netlify, GitHub Pages). Some templates load pinned libraries (Tailwind, Alpine, GSAP, Swiper, Three.js, Chart.js, Lottie, Lenis) from CDNs, with fallbacks so content stays visible if a CDN fails.
 
 To make it yours, edit the `CONFIG` block at the top of `script.js` — business name, phone, WhatsApp number, email, address and hours drive the contact details and the WhatsApp enquiry/booking form. Ghana templates use +233 / GH₵ / MoMo conventions; UAE templates use +971 / AED / WhatsApp-first booking.
 
@@ -32,4 +33,4 @@ Mixed professional free stock: Pexels, Unsplash and Wikimedia Commons, credited 
 
 ## Gallery
 
-The root `index.html` is a filterable index (All / Ghana / UAE) linking to all 13 templates. `vercel.json` keeps trailing slashes so each template folder resolves its own assets.
+The root `index.html` is a filterable index (All / Ghana / UAE) linking to all 14 templates. `vercel.json` keeps trailing slashes so each template folder resolves its own assets.
