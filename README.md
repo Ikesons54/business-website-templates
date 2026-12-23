@@ -4,9 +4,9 @@ Thirteen standalone website templates for local businesses in **Ghana** and the 
 
 | # | Template | Sample business | Market | Stack / signature effects |
 |---|---|---|---|---|
-| 01 | `phone-shop/` | Al Ras Mobile Exchange, Deira | Dubai, UAE · AED | Tailwind + Alpine + GSAP; bento grid, border beams, stock filter, trade-in estimator |
+| 01 | `phone-shop/` | Al Ras Mobile Exchange, Deira | Dubai, UAE · AED | Tailwind + GSAP + vanilla widgets; bento grid, border beams, stock filter, trade-in estimator |
 | 02 | `lash-beauty-studio/` | Noor Lash Studio, Dubai Marina | Dubai, UAE · AED | Swiper + Lottie; soft luxury, before/after slider, floating booking card |
-| 03 | `hair-salon-barber/` | Osu Fade & Braid Co., Osu | Accra, Ghana · GH₵ | GSAP + Alpine; kinetic poster type, marquee prices, visit estimator |
+| 03 | `hair-salon-barber/` | Osu Fade & Braid Co., Osu | Accra, Ghana · GH₵ | GSAP + vanilla estimator; kinetic poster type, marquee prices, visit estimator |
 | 04 | `restaurant-food/` | Efua's Table, East Legon | Accra, Ghana · GH₵ | GSAP + Alpine; editorial menu tabs, parallax, dish marquee |
 | 05 | `fashion-clothing/` | Nhyira Atelier, Osu | Accra, Ghana · GH₵ | Swiper + GSAP; horizontal kente/ankara lookbook |
 | 06 | `perfume-cosmetics/` | Layl Oud House, Deira | Dubai, UAE · AED | Three.js + GSAP; dark aurora, orbiting notes, order calculator |
