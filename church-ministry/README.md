@@ -1,28 +1,11 @@
-# Grace Assembly — church template
+# Anidaso Chapel — Church Template (Accra, Ghana)
 
-A one-page website for a church, set in Bodija, Ibadan. Sunday service times are the main information on the page, followed by a weekly meetings table, a first-visit section (what to expect, parking, children), ministries, upcoming dates, a short note on giving, and a form for planning a visit or sending a prayer request, which opens WhatsApp with the message written out. There are no prices and nothing to buy.
+Serene serif editorial design with a rotating CSS light-ray hero, live countdown to the next Sunday service (8:00 / 10:30, correct rollover logic), blur-word headline reveal, spotlight ministry cards (scroll-snap carousel on mobile), shimmer buttons, magnetic button, marquee, animated border beam on the form, FAQ accordion, and a subtle Lottie sun (lottie-web via cdnjs, inline animation data, SVG fallback).
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts (Newsreader + Source Sans 3). Colours and type are the variables at the top of `style.css`.
+## Customise
+- Edit `CONFIG` at the top of `script.js` (name, +233 phone, WhatsApp, email, address, hours).
+- Replace service times, ministry leads, events and photos. Sample photos are captioned as such; the Holy Trinity Cathedral photo is credited to Williams Penuku via Wikimedia Commons.
+- No prices by design. Offering copy mentions MoMo for members.
 
-## Make it yours
-
-Open `script.js` and edit the `CONFIG` block at the top:
-
-- `businessName`, `phone`, `whatsapp` (country code + number, digits only, e.g. `2348012345678`), `email`, `address`
-- `hoursShort` — the one-line summary under the service times
-- `hours` — the church office hours line
-- `times` — the weekly meetings table (day, meeting, time)
-
-The page fills in the name, contact details, office hours and meetings table from `CONFIG`, and every WhatsApp link and the form use `CONFIG.whatsapp`. The two Sunday times in the hero, ministries and upcoming dates are written directly in `index.html` — edit the text there, and keep the dates current.
-
-Photos are from Pexels; swap the image URLs in `index.html` for photos of your own congregation when you have them (with permission).
-
-## Run it locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```sh
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
+## Stack
+Vanilla HTML/CSS/JS + Lottie (CDN, deferred, graceful fallback). Google Fonts: Fraunces + Public Sans. Respects `prefers-reduced-motion`.

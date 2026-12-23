@@ -1,124 +1,130 @@
 /* ============================================================
    CONFIG — edit these values to make the site yours.
    Everything marked data-config in index.html, every WhatsApp
-   link, and the enquiry form read from this block.
+   link, and the reservation form are driven from here.
+   Stack: GSAP + ScrollTrigger (parallax/reveals) and Alpine.js
+   (menu tabs) via pinned CDN, both with graceful fallbacks —
+   if a CDN fails the page stays readable and the form works.
    ============================================================ */
 const CONFIG = {
-  businessName: "Kaya Kitchen",
-  phone: "+234 800 000 0000",
-  whatsapp: "2348000000000",
-  email: "bookings@kayakitchen.ng",
-  address: "22 Montgomery Road, off Herbert Macaulay Way, Yaba, Lagos",
-  hours: "Tue–Sun, 11am–10pm"
+  businessName: "Efua's Table",
+  phone: "+233 30 200 0000",          // placeholder — replace
+  whatsapp: "233302000000",           // digits only, country code first
+  email: "hello@efuastable.example",
+  address: "14 Boundary Road, East Legon, Accra",
+  hoursShort: "Daily 11:00am – 10:30pm",
+  openHour: 11, closeHour: 22.5       // for the live kitchen status
 };
 
-(function () {
-  "use strict";
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function waLink(message) {
-    return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(message);
-  }
+/* --- CONFIG drives the page --- */
+document.querySelectorAll("[data-config]").forEach(el => {
+  const key = el.dataset.config;
+  if (CONFIG[key]) el.textContent = CONFIG[key];
+});
+document.querySelectorAll("[data-config-href]").forEach(el => {
+  if (el.dataset.configHref === "phoneHref") el.href = "tel:+" + CONFIG.whatsapp;
+  if (el.dataset.configHref === "emailHref") el.href = "mailto:" + CONFIG.email;
+});
+document.querySelectorAll("[data-wa]").forEach(el => {
+  el.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
+    encodeURIComponent("Hello " + CONFIG.businessName + ", I would like to book a table.");
+});
 
-  // Inject CONFIG values into the page.
-  document.querySelectorAll("[data-config]").forEach(function (el) {
-    var key = el.getAttribute("data-config");
-    if (CONFIG[key]) el.textContent = CONFIG[key];
+/* --- mobile menu --- */
+const menuBtn = document.querySelector(".menu-btn");
+const nav = document.getElementById("nav");
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
+}));
+
+/* --- Alpine fallback: if Alpine CDN failed, wire tabs in vanilla --- */
+window.addEventListener("load", () => {
+  if (window.Alpine) return;
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+  const select = i => tabs.forEach((t, j) => {
+    t.setAttribute("aria-selected", i === j);
+    panels[j].hidden = i !== j;
   });
-  document.title = CONFIG.businessName + " — " + document.title.split("—").pop().trim();
+  tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
+  select(0);
+});
 
-  // Phone and email links.
-  document.querySelectorAll("[data-config-href]").forEach(function (el) {
-    var kind = el.getAttribute("data-config-href");
-    if (kind === "phone") el.href = "tel:" + CONFIG.phone.replace(/[^+0-9]/g, "");
-    if (kind === "email") el.href = "mailto:" + CONFIG.email;
-  });
-
-  // WhatsApp links: data-wa holds the opening message.
-  document.querySelectorAll("[data-wa]").forEach(function (el) {
-    el.href = waLink(el.getAttribute("data-wa"));
-    el.target = "_blank";
-    el.rel = "noopener";
-  });
-
-  // Mobile menu: toggle, close on link click or Escape.
-  var toggle = document.querySelector(".menu-toggle");
-  var nav = document.getElementById("site-nav");
-  if (toggle && nav) {
-    function setMenu(open) {
-      nav.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    }
-    toggle.addEventListener("click", function () {
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
-    });
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () { setMenu(false); });
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setMenu(false);
-        toggle.focus();
-      }
-    });
-  }
-
-  // Reservation form -> composed WhatsApp message. No payment is taken.
-  var form = document.querySelector("[data-wa-form]");
-  if (form) {
-    var dateField = form.querySelector('input[type="date"]');
-    if (dateField) dateField.min = new Date().toISOString().split("T")[0];
-    var errorBox = form.querySelector(".form-error");
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var missing = [];
-      form.querySelectorAll("[required]").forEach(function (field) {
-        var empty = !(field.value || "").trim();
-        if (empty) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
-        if (empty) missing.push(field);
-      });
-      if (missing.length) {
-        if (errorBox) {
-          errorBox.textContent = "Please add your name, a date and a time so we can hold the table.";
-          errorBox.hidden = false;
-        }
-        missing[0].focus();
-        return;
-      }
-      if (errorBox) errorBox.hidden = true;
-      var lines = ["Hello " + CONFIG.businessName + ", I would like to reserve a table.", ""];
-      form.querySelectorAll("[data-label]").forEach(function (field) {
-        var value = (field.value || "").trim();
-        if (value) lines.push(field.getAttribute("data-label") + ": " + value);
-      });
-      lines.push("", "Please confirm if the table is available.");
-      window.open(waLink(lines.join("\n")), "_blank", "noopener");
-    });
-
-    form.querySelectorAll("[required]").forEach(function (field) {
-      field.addEventListener("input", function () { field.removeAttribute("aria-invalid"); });
-    });
-  }
-
-  // Footer year.
-  var year = document.querySelector("[data-year]");
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Quiet fade/rise on scroll, respecting reduced-motion.
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var items = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    items.forEach(function (el) { el.classList.add("is-visible"); });
+/* --- live kitchen status + lunch countdown --- */
+function tickStatus() {
+  const now = new Date();
+  const h = now.getHours() + now.getMinutes() / 60;
+  const open = h >= CONFIG.openHour && h < CONFIG.closeHour;
+  const el = document.getElementById("kitchenStatus");
+  el.innerHTML = '<span class="dot' + (open ? "" : " closed") + '" aria-hidden="true"></span>' +
+    (open ? "Kitchen open now · " : "Kitchen closed · ") + CONFIG.hoursShort;
+  const cd = document.getElementById("lunchCountdown");
+  const day = now.getDay();
+  if (day >= 1 && day <= 5 && h >= 12 && h < 15) {
+    const mins = Math.round((15 - h) * 60);
+    cd.textContent = "Lunch set is on now — " + Math.floor(mins / 60) + "h " + (mins % 60) + "m left today.";
+  } else if (day >= 1 && day <= 5 && h < 12) {
+    cd.textContent = "Lunch set starts at 12:00 today.";
   } else {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: "0px 0px -2% 0px" });
-    items.forEach(function (el) { observer.observe(el); });
+    cd.textContent = "Lunch set runs Monday to Friday, 12:00–3:00pm.";
   }
-})();
+}
+tickStatus(); setInterval(tickStatus, 60000);
+
+/* --- GSAP parallax + reveals (enhancement only) --- */
+if (window.gsap && window.ScrollTrigger && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll(".parallax-wrap img").forEach(img => {
+    gsap.fromTo(img, { yPercent: -6 }, {
+      yPercent: 6, ease: "none",
+      scrollTrigger: { trigger: img.closest("figure"), start: "top bottom", end: "bottom top", scrub: true }
+    });
+  });
+  document.querySelectorAll(".reveal").forEach(el => {
+    gsap.from(el, {
+      opacity: 0, y: 36, filter: "blur(8px)", duration: .9, ease: "power3.out",
+      scrollTrigger: { trigger: el, start: "top 88%" }
+    });
+  });
+}
+
+/* --- magnetic primary button (fine pointers only) --- */
+if (!reduced && window.matchMedia("(pointer:fine)").matches) {
+  document.querySelectorAll(".magnetic").forEach(btn => {
+    btn.addEventListener("mousemove", e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * .18 + "px," +
+        (e.clientY - r.top - r.height / 2) * .28 + "px)";
+    });
+    btn.addEventListener("mouseleave", () => btn.style.transform = "");
+  });
+}
+
+/* --- reservation form -> WhatsApp --- */
+document.getElementById("reserveForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const err = document.getElementById("formError");
+  if (!f.get("name") || !f.get("phone") || !f.get("date") || !f.get("time")) {
+    err.textContent = "Please add your name, phone, date and time so we can hold the table.";
+    err.hidden = false; return;
+  }
+  err.hidden = true;
+  const lines = [
+    "Hello " + CONFIG.businessName + ", I would like to reserve a table.",
+    "Name: " + f.get("name"),
+    "Phone: " + f.get("phone"),
+    "Date: " + f.get("date") + " at " + f.get("time"),
+    "Guests: " + f.get("guests"),
+    "Occasion: " + f.get("occasion")
+  ];
+  if (f.get("notes")) lines.push("Notes: " + f.get("notes"));
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+});

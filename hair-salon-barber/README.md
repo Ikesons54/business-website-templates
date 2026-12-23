@@ -1,27 +1,19 @@
-# Sharp Line — barbershop & braiding studio template
+# Osu Fade & Braid Co. — barbershop, braids & wigs template (Osu, Accra, Ghana)
 
-A one-page website for a barbershop with a braiding studio, set in Surulere, Lagos. It has a ruled price list in naira, the barbers and stylists by name, walk-in and appointment information, opening hours, and a booking form that opens WhatsApp with the booking already written out. No payment is taken on the site.
+A single-page website for a barbershop with a braiding and wig studio on Oxford Street, Osu, Accra: GH₵ price list, named barbers and stylists, walk-in vs appointment guidance, MoMo payment, and a WhatsApp booking form.
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts.
+**UI / stack:** bold kinetic poster typography, yellow/black colour blocking, a marquee price strip and rotated sticker badges. GSAP ScrollTrigger drives the kinetic type and parallax; Alpine.js powers the price-list tabs (barbering / braiding / wigs) and the "build your visit" estimator. Versions are pinned; content stays visible if a CDN fails.
 
 ## Make it yours
 
-Open `script.js` and edit the `CONFIG` block at the top:
+Open `script.js`. The `CONFIG` block at the top holds the business name, phone (+233 placeholder), WhatsApp number (international format, digits only), email, address and opening hours. Edit those values and the page updates everywhere they appear; the booking form composes a WhatsApp message from `CONFIG.whatsapp`.
 
-- `businessName`, `phone`, `whatsapp` (country code + number, digits only, e.g. `2348012345678`), `email`, `address`
-- `hoursShort` / `hoursSunday` — the one-line summary in the hero
-- `hours` — the opening-hours table
+Prices are ordinary HTML in `index.html` (and mirrored in the estimator options). Replace the stock photos (Pexels and Unsplash) with your own chair photos when you have them.
 
-The page fills in the name, contact details and hours from `CONFIG`, and every WhatsApp link and the booking form use `CONFIG.whatsapp`. Prices, services and staff names are written directly in `index.html` — edit the text there (the booking form's service list is in `index.html` too, so keep the two in step).
-
-Photos are from Pexels; swap the image URLs in `index.html` for your own shop photos when you have them.
-
-## Run it locally
+## Run locally
 
 Open `index.html` in a browser, or serve the folder:
 
-```sh
-python3 -m http.server 8000
-```
+    python3 -m http.server 8000
 
-Then visit `http://localhost:8000`.
+Then visit http://localhost:8000. To publish, upload the folder to any static host.

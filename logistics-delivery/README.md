@@ -1,36 +1,46 @@
-# TransRoute Logistics — website template
+# DuneLink Logistics — website template (v5)
 
-A one-page website for a logistics company in Apapa, Lagos: services
-(same-day dispatch, interstate haulage, warehousing, clearing support),
-a published rate table in naira, coverage areas and route days, how
-booking and waybill tracking work, and a quote form that opens WhatsApp
-with the details filled in. No payment is taken on the page.
+A one-page website for a Dubai logistics company based in Al Quoz with a
+Jebel Ali cross-dock: same-day Dubai courier, next-day UAE delivery with
+cash on delivery, GCC road freight (Saudi, Qatar, Oman, Kuwait, Bahrain)
+and warehousing/fulfilment. Published AED rate table, a live estimate
+calculator, and a quote form that opens WhatsApp.
 
-Plain HTML, CSS and JavaScript. No build step and no dependencies beyond
-Google Fonts and the Pexels photographs.
+## Stack (multiple UI patterns, pinned CDN versions)
+
+- **Animated SVG beam route map** — schematic Dubai/GCC routes with
+  dash-flow paths and moving pulse dots (paused for
+  `prefers-reduced-motion`), plus canvas dust particles in the hero.
+- **Alpine.js 3.14.8** rate calculator (destination + weight + parcels +
+  service → AED estimate incl. 5% VAT, labelled as an estimate). If
+  Alpine fails to load, the static rate table below it still answers the
+  question.
+- **Chart.js 4.4.9** bar chart of the 5 kg cost per zone, drawn from the
+  same `window.RATES` data as the calculator and table — change the
+  rates in one place in `index.html` and all three stay in sync
+  (update the static table rows to match).
+- **GSAP 3.12.7 + ScrollTrigger** blur/fade scroll reveals; content is
+  visible by default, so nothing is hidden if the CDN fails.
+- Spotlight cards, animated border beam, shimmer buttons, marquee,
+  magnetic button, number ticker — all reduced-motion aware.
+- Photography mixed from **Pexels and Unsplash** (credited in the footer).
 
 ## Make it yours
 
-1. Open `script.js` and edit the `CONFIG` block at the top — business name,
-   phone, WhatsApp number, email, address and hours. The page reads these
-   values and fills them in everywhere they appear, including the WhatsApp
-   button and the quote form.
-2. Edit services, rates and routes in `index.html`.
+1. Edit the `CONFIG` block at the top of `script.js` — business name,
+   phone, WhatsApp number, email, address, hours. Placeholders use the
+   +971 format; replace before publishing.
+2. Edit `window.RATES` in `index.html` for your tariff, and mirror the
+   numbers in the static rate table.
 3. Colours are the variables at the top of `style.css`.
 
-The phone and WhatsApp numbers in `CONFIG` are placeholders; replace them
-before publishing. The rates and routes are sample copy — swap in the real
-ones before taking bookings from the page.
+Rates and copy are samples. Add your trade licence details before
+publishing.
 
 ## Run it locally
-
-Open `index.html` in a browser, or serve the folder:
 
 ```
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000. To publish, upload the folder to any
-static host (GitHub Pages, Vercel, Netlify).
-
-Photography via Pexels.
+Then visit http://localhost:8000. Deploy the folder to any static host.

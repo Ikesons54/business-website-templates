@@ -1,83 +1,35 @@
-# Business Website Templates
+# Business Website Templates — Ghana & UAE
 
-Thirteen standalone website templates for Nigerian local businesses. Each one
-is plain HTML, CSS and JavaScript in a single folder — no build step, no
-framework, no dependencies beyond Google Fonts and sample photographs.
+Thirteen standalone website templates for local businesses in **Ghana** and the **UAE**. Each template is a specific sample business with its own UI paradigm, live effects and front-end stack — no shared layout system across the set.
 
-Rather than generic layouts with placeholder text, each template is modelled
-on one specific business, with copy and naira prices written the way that
-business would write them: what a repair costs, how booking works, what a
-retainer covers. The idea is that you start from something that already reads
-like a real business, then change the details to yours.
+| # | Template | Sample business | Market | Stack / signature effects |
+|---|---|---|---|---|
+| 01 | `phone-shop/` | Al Ras Mobile Exchange, Deira | Dubai, UAE · AED | Tailwind + Alpine + GSAP; bento grid, border beams, stock filter, trade-in estimator |
+| 02 | `lash-beauty-studio/` | Noor Lash Studio, Dubai Marina | Dubai, UAE · AED | Swiper + Lottie; soft luxury, before/after slider, floating booking card |
+| 03 | `hair-salon-barber/` | Osu Fade & Braid Co., Osu | Accra, Ghana · GH₵ | GSAP + Alpine; kinetic poster type, marquee prices, visit estimator |
+| 04 | `restaurant-food/` | Efua's Table, East Legon | Accra, Ghana · GH₵ | GSAP + Alpine; editorial menu tabs, parallax, dish marquee |
+| 05 | `fashion-clothing/` | Nhyira Atelier, Osu | Accra, Ghana · GH₵ | Swiper + GSAP; horizontal kente/ankara lookbook |
+| 06 | `perfume-cosmetics/` | Layl Oud House, Deira | Dubai, UAE · AED | Three.js + GSAP; dark aurora, orbiting notes, order calculator |
+| 07 | `church-ministry/` | Anidaso Chapel, East Legon | Accra, Ghana | Vanilla + Lottie; light-ray hero, live Sunday countdown |
+| 08 | `school-training/` | Sankofa Ridge Academy, Madina | Accra, Ghana · GH₵ | Tailwind + Alpine + Chart.js; bento, admissions stepper |
+| 09 | `clinic-pharmacy-health/` | Marina Gate Clinic & Pharmacy, JLT | Dubai, UAE · AED | Alpine tabs, SVG pulse line, live open/closed status |
+| 10 | `real-estate-rentals/` | Safa Living Properties, Business Bay | Dubai, UAE · AED | Tailwind + Alpine + Swiper; filterable spotlight listings |
+| 11 | `logistics-delivery/` | DuneLink Logistics, Al Quoz | Dubai, UAE · AED | Alpine + Chart.js + GSAP; animated route beams, rate calculator |
+| 12 | `construction-engineering/` | Meridian Works Contracting | Dubai & Abu Dhabi, UAE · AED | Alpine + GSAP; blueprint index, cursor photo preview |
+| 13 | `events-photography/` | Kwame Asante Photography | Accra, Ghana · GH₵ | Swiper; full-bleed gallery, expanding accordion, film-strip marquee |
 
-## The templates
+## Using a template
 
-| # | Business | Trade | City | Folder |
-|---|----------|-------|------|--------|
-| 01 | Northbridge Mobile | Phone shop & repairs | Ikeja, Lagos | [`phone-shop/`](phone-shop/) |
-| 02 | Studio Eleven | Lash & beauty studio | Lekki, Lagos | [`lash-beauty-studio/`](lash-beauty-studio/) |
-| 03 | Sharp Line | Barbers & braiding | Surulere, Lagos | [`hair-salon-barber/`](hair-salon-barber/) |
-| 04 | Kaya Kitchen | Restaurant | Yaba, Lagos | [`restaurant-food/`](restaurant-food/) |
-| 05 | Adaeze Studio | Fashion & tailoring | Victoria Island, Lagos | [`fashion-clothing/`](fashion-clothing/) |
-| 06 | Oud & Amber | Perfume & cosmetics | Maitama, Abuja | [`perfume-cosmetics/`](perfume-cosmetics/) |
-| 07 | Grace Assembly | Church | Bodija, Ibadan | [`church-ministry/`](church-ministry/) |
-| 08 | New Haven Academy | School | Enugu | [`school-training/`](school-training/) |
-| 09 | Riverside Clinic & Pharmacy | Clinic & pharmacy | Port Harcourt | [`clinic-pharmacy-health/`](clinic-pharmacy-health/) |
-| 10 | Cornerstone Realty | Real estate | Lekki, Lagos | [`real-estate-rentals/`](real-estate-rentals/) |
-| 11 | TransRoute Logistics | Delivery & haulage | Apapa, Lagos | [`logistics-delivery/`](logistics-delivery/) |
-| 12 | Stonebridge Construction | Construction | Abuja | [`construction-engineering/`](construction-engineering/) |
-| 13 | Tunde Adeyemi Photography | Events photography | Lagos | [`events-photography/`](events-photography/) |
+Each folder is standalone: `index.html`, `style.css`, `script.js`, `README.md`. Open `index.html` in a browser or deploy the folder to any static host (Vercel, Netlify, GitHub Pages). Some templates load pinned libraries (Tailwind, Alpine, GSAP, Swiper, Three.js, Chart.js, Lottie) from CDNs, with fallbacks so content stays visible if a CDN fails.
 
-The root `index.html` is a gallery linking to all thirteen.
+To make it yours, edit the `CONFIG` block at the top of `script.js` — business name, phone, WhatsApp number, email, address and hours drive the contact details and the WhatsApp enquiry/booking form. Ghana templates use +233 / GH₵ / MoMo conventions; UAE templates use +971 / AED / WhatsApp-first booking.
 
-## Customising a template
+**Sample content warning:** business names, prices, listings, fees, doctors and contact numbers are realistic samples, not real businesses. Replace them — and check any licence/registration details (e.g. DHA, RERA) — before publishing.
 
-Each folder contains `index.html`, `style.css`, `script.js` and a short
-`README.md` for that template.
+## Photography
 
-1. Open `script.js` in the template's folder. The `CONFIG` block at the top
-   holds the business name, phone number, WhatsApp number, email, address and
-   opening hours. Edit those values and the page updates everywhere they
-   appear — header, footer, call links, the floating WhatsApp button and the
-   enquiry forms, which open in WhatsApp with the visitor's details already
-   written into the message.
-2. Edit `index.html` to replace the sample services, prices and copy with
-   your own, and swap the photographs for your own. Keep the alt text accurate
-   to each new image.
-3. Adjust colours and type in `style.css` if you want a different look. Each
-   template uses two or three colours and a serif/sans pairing from Google
-   Fonts, set as variables at the top of the file.
+Mixed professional free stock: Pexels, Unsplash and Wikimedia Commons, credited in each template's footer. Check per-item licences for Wikimedia/Openverse images before commercial launch.
 
-The phone and WhatsApp numbers in every template are placeholders
-(`+234 800 000 0000`). Replace them before publishing. Prices, names and copy
-are realistic samples written for the model business — treat them as a
-starting point, not as your own figures.
+## Gallery
 
-## Running and deploying
-
-To view a template locally, open its `index.html` in a browser, or serve the
-repository root:
-
-```sh
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000` for the gallery.
-
-To publish, deploy the folder (or the whole repository) to any static host:
-
-- **GitHub Pages** — push the repository, then enable Pages for the branch in
-  the repository settings.
-- **Vercel** — import the repository; no build settings are needed, as there
-  is nothing to build.
-
-## Photographs
-
-Sample photography is from [Pexels](https://www.pexels.com) and is credited in
-each template's footer. Replace it with photographs of your own business,
-premises and work before using a template for a real business.
-
-## Licence
-
-MIT — see [`LICENSE`](LICENSE). Use these templates for your own business or
-for clients, and change them as you need.
+The root `index.html` is a filterable index (All / Ghana / UAE) linking to all 13 templates. `vercel.json` keeps trailing slashes so each template folder resolves its own assets.

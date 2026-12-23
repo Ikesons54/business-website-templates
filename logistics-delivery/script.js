@@ -1,158 +1,145 @@
 // ===== EDIT YOUR BUSINESS DETAILS HERE =====
-// Change these values and the page updates itself: every element with a
-// data-config attribute shows the matching value, and all WhatsApp links
-// and the quote form are built from the whatsapp number.
 const CONFIG = {
-  businessName: "TransRoute Logistics",
-  phone: "+234 800 000 0000",
-  whatsapp: "2348000000000",
-  email: "dispatch@transroute.example.ng",
-  address: "Warehouse 7, Burma Road, Apapa, Lagos",
-  hours: "Depot: Mon–Sat 7am–7pm. Dispatch cut-off 3pm for same-day Lagos."
+  businessName: "DuneLink Logistics",
+  phoneDisplay: "+971 50 123 4568",      // placeholder — replace before publishing
+  phoneHref: "tel:+971501234568",
+  whatsapp: "971501234568",               // placeholder, digits only, country code first
+  email: "ops@dunelink.example",
+  address: "Al Quoz Industrial Area 3, Dubai",
+  hours: "Sat–Thu 8am–8pm · Friday closed",
 };
-// ===========================================
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-(function () {
-  "use strict";
+document.querySelectorAll("[data-config]").forEach((el) => {
+  const k = el.dataset.config;
+  if (k === "phone") { el.textContent = CONFIG.phoneDisplay; el.href = CONFIG.phoneHref; }
+  else if (k === "email") { el.textContent = CONFIG.email; el.href = "mailto:" + CONFIG.email; }
+  else if (CONFIG[k]) el.textContent = CONFIG[k];
+});
+document.querySelectorAll("[data-wa-link]").forEach((a) => {
+  a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
+    encodeURIComponent("Hello " + CONFIG.businessName + " dispatch, I have a shipment to book.");
+});
 
-  // Inject CONFIG values into the page.
-  document.querySelectorAll("[data-config]").forEach(function (el) {
-    var key = el.getAttribute("data-config");
-    if (CONFIG[key]) el.textContent = CONFIG[key];
+const menuBtn = document.querySelector("[data-menu-btn]"), nav = document.getElementById("nav");
+menuBtn?.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+nav?.addEventListener("click", (e) => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+
+// WhatsApp quote form
+document.querySelector("[data-wa-form]")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const lines = [
+    "Hello " + CONFIG.businessName + ", I would like a confirmed quote.",
+    "Name/company: " + (f.get("name") || ""),
+    "Pickup: " + (f.get("pickup") || ""),
+    "Delivery: " + (f.get("dropoff") || ""),
+    f.get("kg") ? "Weight: " + f.get("kg") + " kg" : "",
+    f.get("parcels") ? "Parcels: " + f.get("parcels") : "",
+    "Service: " + (f.get("service") || ""),
+    f.get("notes") ? "Contents/notes: " + f.get("notes") : "",
+  ].filter(Boolean);
+  open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+});
+
+// Route-map pulses pause for reduced motion (SMIL)
+const routeMap = document.querySelector("[data-route-map]");
+if (routeMap && reduced && routeMap.pauseAnimations) routeMap.pauseAnimations();
+
+// Canvas dust/route particles in the hero
+const canvas = document.getElementById("dust");
+if (canvas && !reduced) {
+  const ctx = canvas.getContext("2d");
+  let w, h, pts = [];
+  const resize = () => {
+    w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight;
+    pts = Array.from({ length: Math.min(70, w / 16) }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: .25 + Math.random() * .7, vy: (Math.random() - .5) * .25,
+      r: .8 + Math.random() * 1.8,
+    }));
+  };
+  resize(); addEventListener("resize", resize);
+  (function frame() {
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(255,178,94,.55)";
+    pts.forEach((p) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x > w + 4) { p.x = -4; p.y = Math.random() * h; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    });
+    requestAnimationFrame(frame);
+  })();
+}
+
+// Spotlight cards + magnetic button (hover devices only)
+if (matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".spot").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
   });
-  document.querySelectorAll("[data-config-href]").forEach(function (el) {
-    var key = el.getAttribute("data-config-href");
-    if (key === "phone") el.href = "tel:" + CONFIG.phone.replace(/[^+\d]/g, "");
-    if (key === "email") el.href = "mailto:" + CONFIG.email;
+  if (!reduced) document.querySelectorAll(".magnetic").forEach((b) => {
+    b.addEventListener("pointermove", (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`;
+    });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
   });
+}
 
-  // WhatsApp links (floating button and any other marked link).
-  document.querySelectorAll("[data-wa-link]").forEach(function (el) {
-    var msg = el.getAttribute("data-wa-message") ||
-      ("Hello " + CONFIG.businessName + ", I would like a delivery quote.");
-    el.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+// Number ticker (count of rate zones on this page)
+document.querySelectorAll("[data-ticker]").forEach((el) => {
+  const end = +el.dataset.ticker;
+  if (reduced || !end) { el.textContent = end; return; }
+  const t0 = performance.now();
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / 900);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+});
+
+// Chart.js: 5 kg standard cost per zone, from the same RATES table
+const chartEl = document.getElementById("rateChart");
+if (chartEl && window.Chart && window.RATES) {
+  const zones = Object.values(window.RATES);
+  new Chart(chartEl, {
+    type: "bar",
+    data: {
+      labels: zones.map((z) => z.label.replace(" (", "\n(")),
+      datasets: [{
+        label: "5 kg, 1 parcel, incl. VAT (AED)",
+        data: zones.map((z) => +((z.base + 4 * z.perKg) * 1.05).toFixed(2)),
+        backgroundColor: zones.map((_, i) => i === 0 ? "#ff6b1a" : "rgba(255,178,94,.75)"),
+        borderRadius: 6,
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      animation: reduced ? false : { duration: 900 },
+      plugins: { legend: { labels: { color: "#c9c0b2" } },
+        tooltip: { callbacks: { label: (c) => " AED " + c.parsed.y.toFixed(2) } } },
+      scales: {
+        x: { ticks: { color: "#c9c0b2", maxRotation: 55, minRotation: 35, font: { size: 10 } }, grid: { color: "rgba(255,255,255,.05)" } },
+        y: { ticks: { color: "#c9c0b2", callback: (v) => "AED " + v }, grid: { color: "rgba(255,255,255,.08)" } },
+      },
+    },
   });
+}
 
-  // Footer year.
-  document.querySelectorAll("[data-year]").forEach(function (el) {
-    el.textContent = new Date().getFullYear();
+// GSAP scroll reveals (content is visible without it — no hidden default state)
+if (window.gsap && window.ScrollTrigger && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray(".sec-head, .bento-card, .steps li, .photo-row figure, .faq details").forEach((el, i) => {
+    gsap.from(el, {
+      y: 26, opacity: 0, filter: "blur(6px)", duration: .75, ease: "power3.out",
+      delay: (i % 3) * .07,
+      scrollTrigger: { trigger: el, start: "top 88%" },
+    });
   });
-
-  // Sticky header gains a shadow once the page scrolls.
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("scrolled", window.scrollY > 8);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
-  // Mobile navigation.
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.getElementById("site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("open")) {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open menu");
-        toggle.setAttribute("aria-label", "Open menu");
-        toggle.focus();
-      }
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open menu");
-      }
-    });
-  }
-
-  // Gentle fade/rise as sections come into view.
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: "0px 0px 8% 0px" });
-    revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 3) * 70 + "ms";
-      io.observe(el);
-    });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  // Quote form -> WhatsApp message to the dispatch desk.
-  var form = document.getElementById("quote-form");
-  if (form) {
-    form.addEventListener("input", function (e) {
-      if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
-    });
-    var dateInput = form.querySelector("[name='date']");
-    if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var error = document.getElementById("form-error");
-      var data = new FormData(form);
-      var name = (data.get("name") || "").trim();
-      var from = (data.get("from") || "").trim();
-      var to = (data.get("to") || "").trim();
-      var item = (data.get("item") || "").trim();
-      var weight = data.get("weight") || "";
-
-      if (!name || !from || !to || !item || !weight) {
-        if (error) {
-          error.textContent = "Please add your name, pickup and delivery areas, the item and its approximate weight.";
-          error.hidden = false;
-        }
-        var firstInvalid = null;
-        form.querySelectorAll("[required]").forEach(function (field) {
-          var empty = !(field.value || "").trim();
-          if (empty) {
-            field.setAttribute("aria-invalid", "true");
-            if (!firstInvalid) firstInvalid = field;
-          } else {
-            field.removeAttribute("aria-invalid");
-          }
-        });
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
-      if (error) error.hidden = true;
-
-      var lines = [
-        "Hello " + CONFIG.businessName + ", I would like a quote.",
-        "",
-        "Name: " + name,
-        "Pickup from: " + from,
-        "Deliver to: " + to,
-        "Item: " + item,
-        "Approx. weight: " + weight,
-        "Service: " + data.get("service")
-      ];
-      if (data.get("date")) lines.push("Preferred pickup date: " + data.get("date"));
-      if ((data.get("notes") || "").trim()) {
-        lines.push("", "Notes: " + data.get("notes").trim());
-      }
-
-      window.open(
-        "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")),
-        "_blank", "noopener"
-      );
-    });
-  }
-})();
+}

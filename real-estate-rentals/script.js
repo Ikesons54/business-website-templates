@@ -1,165 +1,105 @@
 // ===== EDIT YOUR BUSINESS DETAILS HERE =====
-// Change these values and the page updates itself: every element with a
-// data-config attribute shows the matching value, and all WhatsApp links
-// and the inspection form are built from the whatsapp number.
 const CONFIG = {
-  businessName: "Cornerstone Realty",
-  phone: "+234 800 000 0000",
-  whatsapp: "2348000000000",
-  email: "hello@cornerstonerealty.example.ng",
-  address: "Suite 4, 22 Admiralty Way, Lekki Phase 1, Lagos",
-  hours: "Office: Mon–Sat 9am–6pm. Inspections by appointment, including Sundays."
+  businessName: "Safa Living Properties",
+  phoneDisplay: "+971 50 123 4567",      // placeholder — replace before publishing
+  phoneHref: "tel:+971501234567",
+  whatsapp: "971501234567",               // placeholder, digits only, country code first
+  email: "hello@safaliving.example",
+  address: "Bay Avenue, Business Bay, Dubai",
+  hours: "Sat–Thu 9am–7pm · Friday closed",
 };
-// ===========================================
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-(function () {
-  "use strict";
+// Fill CONFIG values + WhatsApp links
+document.querySelectorAll("[data-config]").forEach((el) => {
+  const k = el.dataset.config;
+  if (k === "phone") { el.textContent = CONFIG.phoneDisplay; el.href = CONFIG.phoneHref; }
+  else if (k === "email") { el.textContent = CONFIG.email; el.href = "mailto:" + CONFIG.email; }
+  else if (CONFIG[k]) el.textContent = CONFIG[k];
+});
+document.querySelectorAll("[data-wa-link]").forEach((a) => {
+  a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
+    encodeURIComponent("Hello " + CONFIG.businessName + ", I am looking for a home in Dubai.");
+});
 
-  // Inject CONFIG values into the page.
-  document.querySelectorAll("[data-config]").forEach(function (el) {
-    var key = el.getAttribute("data-config");
-    if (CONFIG[key]) el.textContent = CONFIG[key];
-  });
-  document.querySelectorAll("[data-config-href]").forEach(function (el) {
-    var key = el.getAttribute("data-config-href");
-    if (key === "phone") el.href = "tel:" + CONFIG.phone.replace(/[^+\d]/g, "");
-    if (key === "email") el.href = "mailto:" + CONFIG.email;
-  });
+// Mobile menu
+const menuBtn = document.querySelector("[data-menu-btn]"), nav = document.getElementById("nav");
+menuBtn?.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+nav?.addEventListener("click", (e) => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
 
-  // WhatsApp links (floating button and any other marked link).
-  document.querySelectorAll("[data-wa-link]").forEach(function (el) {
-    var msg = el.getAttribute("data-wa-message") ||
-      ("Hello " + CONFIG.businessName + ", I would like to ask about a listing.");
-    el.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
-  });
+// Listing link pre-selects the booking form
+const select = document.querySelector("[data-listing-select]");
+document.querySelectorAll("[data-listing]").forEach((a) => a.addEventListener("click", () => {
+  if (select) select.value = a.dataset.listing;
+}));
 
-  // Footer year.
-  document.querySelectorAll("[data-year]").forEach(function (el) {
-    el.textContent = new Date().getFullYear();
-  });
+// WhatsApp inspection form
+document.querySelector("[data-wa-form]")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const lines = [
+    "Hello " + CONFIG.businessName + ", I would like to book an inspection.",
+    "Name: " + (f.get("name") || ""),
+    "Home: " + (f.get("listing") || ""),
+    f.get("day") ? "Preferred day: " + f.get("day") : "",
+    "Time: " + (f.get("time") || ""),
+    f.get("notes") ? "Notes: " + f.get("notes") : "",
+  ].filter(Boolean);
+  open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+});
 
-  // Sticky header gains a shadow once the page scrolls.
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("scrolled", window.scrollY > 8);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
-  // Mobile navigation.
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.getElementById("site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("open")) {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open menu");
-        toggle.setAttribute("aria-label", "Open menu");
-        toggle.focus();
-      }
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open menu");
-      }
-    });
-  }
-
-  // Gentle fade/rise as sections come into view.
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: "0px 0px 8% 0px" });
-    revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 3) * 30 + "ms";
-      io.observe(el);
-    });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  // "Book an inspection" links pre-select that listing in the form.
-  var propertySelect = document.getElementById("f-property");
-  document.querySelectorAll("[data-listing]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      if (propertySelect) propertySelect.value = link.getAttribute("data-listing");
+// Spotlight cards (cursor-tracking radial; touch devices simply skip it)
+if (matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".spot").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
     });
   });
-
-  // Inspection form -> WhatsApp message to the agency.
-  var form = document.getElementById("inspection-form");
-  if (form) {
-    form.addEventListener("input", function (e) {
-      if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
+  // Magnetic buttons
+  if (!reduced) document.querySelectorAll(".magnetic").forEach((b) => {
+    b.addEventListener("pointermove", (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`;
     });
-    var dateInput = form.querySelector("[name='date']");
-    if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+}
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var error = document.getElementById("form-error");
-      var data = new FormData(form);
-      var name = (data.get("name") || "").trim();
-      var property = data.get("property") || "";
-      var date = data.get("date") || "";
-      var time = data.get("time") || "";
+// Blur/fade reveal + number tickers (counts are of things on this page)
+const io = new IntersectionObserver((es) => es.forEach((en) => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add("in"); io.unobserve(en.target);
+  en.target.querySelectorAll?.("[data-ticker]").forEach(tick);
+  if (en.target.dataset?.ticker) tick(en.target);
+}), { threshold: .18 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+function tick(el) {
+  const end = +el.dataset.ticker; if (reduced || !end) { el.textContent = end; return; }
+  const t0 = performance.now();
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / 900);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
 
-      if (!name || !property || !date || !time) {
-        if (error) {
-          error.textContent = "Please add your name, the property, and a preferred date and time.";
-          error.hidden = false;
-        }
-        var firstInvalid = null;
-        form.querySelectorAll("[required]").forEach(function (field) {
-          var empty = !(field.value || "").trim();
-          if (empty) {
-            field.setAttribute("aria-invalid", "true");
-            if (!firstInvalid) firstInvalid = field;
-          } else {
-            field.removeAttribute("aria-invalid");
-          }
-        });
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
-      if (error) error.hidden = true;
+// Gentle hero parallax
+const heroImg = document.querySelector(".hero-media img");
+if (heroImg && !reduced) addEventListener("scroll", () => {
+  const y = Math.min(scrollY, 600);
+  heroImg.style.transform = `scale(1.06) translateY(${y * .06}px)`;
+}, { passive: true });
 
-      var lines = [
-        "Hello " + CONFIG.businessName + ", I would like to book an inspection.",
-        "",
-        "Name: " + name,
-        "Property: " + property,
-        "Preferred date: " + date,
-        "Preferred time: " + time
-      ];
-      if ((data.get("budget") || "").trim()) {
-        lines.push("Budget: " + data.get("budget").trim());
-      }
-      if ((data.get("message") || "").trim()) {
-        lines.push("", data.get("message").trim());
-      }
-
-      window.open(
-        "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")),
-        "_blank", "noopener"
-      );
-    });
-  }
-})();
+// Swiper featured gallery (graceful if the CDN fails: slides stay readable)
+if (window.Swiper) new Swiper("[data-swiper]", {
+  loop: true, speed: reduced ? 0 : 650, spaceBetween: 16,
+  autoplay: reduced ? false : { delay: 5200, disableOnInteraction: true },
+  pagination: { el: ".swiper-pagination", clickable: true },
+  navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+  keyboard: { enabled: true },
+});

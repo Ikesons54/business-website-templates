@@ -1,381 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cornerstone Realty — Homes in Lekki, Ikoyi and Ajah, Lagos</title>
-<meta name="description" content="Cornerstone Realty, Lekki Phase 1. Current listings for rent, sale, short-let and land across Lekki, Ikoyi, Victoria Island and Ajah, with agency fees stated plainly.">
-<meta name="theme-color" content="#1c1a16">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safa Living Properties — Homes to rent, buy and short-let in Dubai</title>
+<meta name="description" content="Safa Living Properties, Business Bay, Dubai. Apartments and villas to rent, buy and short-let in Business Bay, JVC, Dubai Marina and Al Barsha. AED prices, cheques and fees stated plainly.">
+<meta property="og:title" content="Safa Living Properties — Dubai">
+<meta property="og:description" content="Rent, buy and short-let homes in Business Bay, JVC, Dubai Marina and Al Barsha. AED prices, Ejari help, WhatsApp inspections.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_NG">
-<meta property="og:site_name" content="Cornerstone Realty">
-<meta property="og:title" content="Cornerstone Realty — Homes in Lekki, Ikoyi and Ajah, Lagos">
-<meta property="og:description" content="Current listings for rent, sale, short-let and land on the Lekki–Ajah corridor, with the full cost shown before you inspect.">
-<meta property="og:image" content="https://images.pexels.com/photos/8134845/pexels-photo-8134845.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231c1a16'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f7f3ec' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://images.pexels.com/photos/28350358/pexels-photo-28350358.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3a3a'/%3E%3Cpath d='M18 44V26l14-9 14 9v18h-9V31H27v13z' fill='%23d9b878'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js");</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": "Cornerstone Realty",
-  "description": "Estate agency in Lekki Phase 1, Lagos. Sales, rentals, short-let and land across Lekki, Ikoyi, Victoria Island and Ajah.",
-  "telephone": "+234 800 000 0000",
-  "email": "hello@cornerstonerealty.example.ng",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Suite 4, 22 Admiralty Way",
-    "addressLocality": "Lekki Phase 1, Lagos",
-    "addressCountry": "NG"
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "opens": "09:00",
-    "closes": "18:00"
-  },
-  "areaServed": ["Lekki", "Ikoyi", "Victoria Island", "Ajah", "Ibeju-Lekki"]
-}
-</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{ink:'#16302e'},fontFamily:{serif:['Fraunces','serif'],sans:['Outfit','sans-serif']}}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Safa Living Properties","telephone":"+971501234567","email":"hello@safaliving.example","address":{"@type":"PostalAddress","streetAddress":"Bay Avenue, Business Bay","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":["Business Bay","Jumeirah Village Circle","Dubai Marina","Al Barsha"],"currenciesAccepted":"AED","openingHours":"Mo-Sa 09:00-19:00"}</script>
 </head>
-<body id="top">
-<a class="skip-link" href="#main">Skip to main content</a>
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Cornerstone Realty — home">
-      <span class="brand-name" data-config="businessName">Cornerstone Realty</span>
-      <span class="brand-sub">Lekki Phase 1 · Lagos</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span class="nav-toggle-label">Menu</span>
-      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
-    </button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="#listings">Current listings</a>
-      <a href="#areas">Areas we cover</a>
-      <a href="#inspections">Inspections &amp; fees</a>
-      <a class="nav-cta" href="#book">Book an inspection</a>
-    </nav>
-  </div>
+<body class="font-sans text-ink antialiased">
+<a class="skip" href="#listings">Skip to listings</a>
+<header class="site-head">
+<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span><span>Safa Living<small>Properties · Dubai</small></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav" data-menu-btn>Menu</button>
+<nav id="nav" class="nav" aria-label="Main"><a href="#listings">Listings</a><a href="#areas">Areas</a><a href="#how">How renting works</a><a href="#faq">Questions</a><a class="nav-cta" href="#book">Book an inspection</a></nav>
 </header>
+<main id="top">
+<section class="hero">
+<div class="hero-media"><img src="https://images.pexels.com/photos/28350358/pexels-photo-28350358.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Towers along the Dubai Marina canal under a clear sky" width="1600" height="1067" fetchpriority="high">
+<p class="hero-cap">Dubai Marina canal — two of the homes below are on this waterway.</p></div>
+<div class="hero-card reveal">
+<p class="eyebrow">Business Bay · JVC · Dubai Marina · Al Barsha</p>
+<h1>Homes in Dubai, priced the way you will actually pay.</h1>
+<p class="lede">Rent per year and how many cheques. Sale price and service charge. Short-let per night, cleaning in the open. No &ldquo;price on request&rdquo;.</p>
+<div class="hero-actions"><a class="btn shimmer" href="#listings">Browse 10 homes</a>
+<a class="btn btn-ghost magnetic" data-wa-link href="https://wa.me/971501234567" target="_blank" rel="noopener">WhatsApp us</a></div>
+<ul class="hero-facts"><li><strong data-ticker="4">4</strong> areas covered</li><li><strong data-ticker="10">10</strong> homes listed below</li><li>Inspections Sat–Thu, evenings too</li></ul>
+</div></section>
 
-<main id="main" tabindex="-1">
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Business Bay</span><span>Bay Avenue</span><span>Jumeirah Village Circle</span><span>Dubai Marina</span><span>Marina Walk</span><span>Al Barsha 1</span><span>Near Mall of the Emirates</span><span>Business Bay Metro</span><span>Business Bay</span><span>Bay Avenue</span><span>Jumeirah Village Circle</span><span>Dubai Marina</span><span>Marina Walk</span><span>Al Barsha 1</span><span>Near Mall of the Emirates</span><span>Business Bay Metro</span></div></div>
 
-  <section class="intro wrap" aria-labelledby="intro-title">
-    <div class="intro-text">
-      <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>Sales · Rentals · Short-let · Land</p>
-      <h1 id="intro-title">Homes on the Lekki axis, listed with the <em>full cost.</em></h1>
-      <p class="lede">We are a small agency on Admiralty Way. Every listing below shows the rent or price, the service charge where there is one, and what our fee is — before you come out for an inspection, not after.</p>
-      <p class="intro-actions">
-        <a class="btn btn-primary" href="#book">Book an inspection</a>
-        <a class="text-link" href="#listings">See current listings <span aria-hidden="true">↓</span></a>
-      </p>
-      <dl class="intro-meta">
-        <div>
-          <dt>Office</dt>
-          <dd data-config="address">Suite 4, 22 Admiralty Way, Lekki Phase 1, Lagos</dd>
-        </div>
-        <div>
-          <dt>Hours</dt>
-          <dd data-config="hours">Office: Mon–Sat 9am–6pm. Inspections by appointment, including Sundays.</dd>
-        </div>
-      </dl>
-    </div>
-    <figure class="intro-photo">
-      <img src="https://images.pexels.com/photos/8134845/pexels-photo-8134845.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A modern two-storey detached duplex with a paved forecourt and balcony" width="1600" height="1067" fetchpriority="high">
-      <figcaption><span class="fig-ref">CR—01</span> Chevron, Lekki — the 4-bed detached duplex listed first below, front elevation.</figcaption>
-    </figure>
-  </section>
+<section class="wrap section" aria-labelledby="feat-h">
+<div class="sec-head reveal"><p class="eyebrow">Start here</p><h2 id="feat-h">Three homes worth seeing first</h2></div>
+<div class="swiper featured reveal" data-swiper><div class="swiper-wrapper">
+<article class="swiper-slide feat-slide"><figure><img src="https://images.pexels.com/photos/6492397/pexels-photo-6492397.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Living and dining room of the two-bedroom Marina apartment" loading="lazy" width="1200" height="800"></figure>
+<div><p class="tag">For rent · Dubai Marina</p><h3>2-bed on Marina Walk</h3><p>AED 145,000 / year · 2 cheques · 1,180 sq ft</p><a href="#book" data-listing="2-bed on Marina Walk, Dubai Marina (rent)">Book an inspection</a></div></article>
+<article class="swiper-slide feat-slide"><figure><img src="https://images.pexels.com/photos/34378029/pexels-photo-34378029.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Private pool and palm planting at the Al Barsha villa" loading="lazy" width="1200" height="800"></figure>
+<div><p class="tag">Short-let · Al Barsha</p><h3>4-bed villa with pool</h3><p>AED 1,450 / night · minimum 2 nights · cleaning AED 350</p><a href="#book" data-listing="4-bed villa with pool, Al Barsha (short-let)">Check your dates</a></div></article>
+<article class="swiper-slide feat-slide"><figure><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=75" alt="Bright open-plan living room of the Business Bay apartment for sale" loading="lazy" width="1200" height="800"></figure>
+<div><p class="tag">For sale · Business Bay</p><h3>2-bed above Bay Avenue</h3><p>AED 2,150,000 · service charge AED 18 / sq ft / year</p><a href="#book" data-listing="2-bed above Bay Avenue, Business Bay (sale)">Book a viewing</a></div></article>
+</div><div class="swiper-pagination"></div>
+<button class="swiper-button-prev" aria-label="Previous featured home"></button>
+<button class="swiper-button-next" aria-label="Next featured home"></button></div>
+</section>
 
-  <section id="listings" class="section wrap" aria-labelledby="listings-title">
-    <div class="section-head reveal">
-      <p class="section-eyebrow">On our books now</p>
-      <div class="section-head-row">
-        <h2 id="listings-title">Current listings</h2>
-        <p>Availability changes quickly; message us to confirm a property is still open before you travel. Prices are as the owners have set them.</p>
-      </div>
-    </div>
+<section class="wrap section" id="listings" aria-labelledby="list-h" x-data="{area:'all',type:'all',band:'all',beds:0,match(el){return (this.area==='all'||el.dataset.area===this.area)&&(this.type==='all'||el.dataset.type===this.type)&&(this.band==='all'||el.dataset.band===this.band)&&(+el.dataset.beds>=this.beds)},get count(){return [...this.$refs.grid.children].filter(el=>this.match(el)).length}}">
+<div class="sec-head reveal"><p class="eyebrow">Current listings</p><h2 id="list-h">Filter by area, type and price</h2>
+<p>Prices are as listed: rent per year, sale price, or short-let per night. Agency fee and deposit are under <a href="#how">How renting works</a> — nothing added later in secret.</p></div>
+<div class="filters reveal">
+<div class="chip-row" role="group" aria-label="Area">
+<button type="button" class="chip" :class="{on:area==='all'}" @click="area='all'">All areas</button>
+<button type="button" class="chip" :class="{on:area==='business-bay'}" @click="area='business-bay'">Business Bay</button>
+<button type="button" class="chip" :class="{on:area==='jvc'}" @click="area='jvc'">JVC</button>
+<button type="button" class="chip" :class="{on:area==='marina'}" @click="area='marina'">Dubai Marina</button>
+<button type="button" class="chip" :class="{on:area==='al-barsha'}" @click="area='al-barsha'">Al Barsha</button></div>
+<div class="chip-row" role="group" aria-label="Type">
+<button type="button" class="chip" :class="{on:type==='all'}" @click="type='all'">Rent, sale &amp; short-let</button>
+<button type="button" class="chip" :class="{on:type==='rent'}" @click="type='rent'">For rent</button>
+<button type="button" class="chip" :class="{on:type==='sale'}" @click="type='sale'">For sale</button>
+<button type="button" class="chip" :class="{on:type==='shortlet'}" @click="type='shortlet'">Short-let</button></div>
+<label class="filter-field">Price as listed<select x-model="band"><option value="all">Any price</option><option value="low">Up to AED 100,000</option><option value="mid">AED 100,001 – 1,000,000</option><option value="high">Over AED 1,000,000</option></select></label>
+<label class="filter-field">Bedrooms<select x-model.number="beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+<p class="result-count" aria-live="polite"><span x-text="count">10</span> homes match</p>
+</div>
+<div class="grid" x-ref="grid">
+<article class="card spot" data-area="business-bay" data-type="rent" data-band="low" data-beds="1" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/6585764/pexels-photo-6585764.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Living room with dark sofa and wood-panelled TV wall" loading="lazy" width="900" height="600"><span class="badge">For rent</span></figure>
+<div class="card-body"><p class="tag">Business Bay · near Business Bay Metro</p><h3>1-bed in a Bay Avenue tower</h3><p class="price">AED 85,000 <span>/ year · 4 cheques</span></p>
+<ul class="specs"><li>1 bed</li><li>2 bath</li><li>780 sq ft</li><li>1 parking</li></ul><p>Unfurnished, chiller included in the rent. Deposit 5%. Ejari registration AED 220, paid by tenant at the typing centre.</p>
+<a class="card-link" href="#book" data-listing="1-bed Bay Avenue tower, Business Bay (rent)">Book an inspection</a></div></article>
+<article class="card spot" data-area="jvc" data-type="rent" data-band="low" data-beds="0" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/6436741/pexels-photo-6436741.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Studio living space with corner sofa and wall-mounted TV" loading="lazy" width="900" height="600"><span class="badge">For rent</span></figure>
+<div class="card-body"><p class="tag">Jumeirah Village Circle · District 12</p><h3>Furnished studio, low-rise block</h3><p class="price">AED 42,000 <span>/ year · 4 cheques</span></p>
+<ul class="specs"><li>Studio</li><li>1 bath</li><li>420 sq ft</li><li>Balcony</li></ul><p>Furnished as photographed, deposit 10%. Ten minutes' walk to Circle Mall; bus F36 to Mall of the Emirates Metro.</p>
+<a class="card-link" href="#book" data-listing="Furnished studio District 12, JVC (rent)">Book an inspection</a></div></article>
+<article class="card spot beam" data-area="marina" data-type="rent" data-band="mid" data-beds="2" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/6492397/pexels-photo-6492397.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Living and dining room with teal curtains in the Marina apartment" loading="lazy" width="900" height="600"><span class="badge">For rent</span></figure>
+<div class="card-body"><p class="tag">Dubai Marina · Marina Walk</p><h3>2-bed on Marina Walk</h3><p class="price">AED 145,000 <span>/ year · 2 cheques</span></p>
+<ul class="specs"><li>2 bed</li><li>3 bath</li><li>1,180 sq ft</li><li>Canal view</li></ul><p>Unfurnished. Landlord will consider 4 cheques at AED 150,000 — stated here so you can decide before viewing.</p>
+<a class="card-link" href="#book" data-listing="2-bed on Marina Walk, Dubai Marina (rent)">Book an inspection</a></div></article>
+<article class="card spot" data-area="al-barsha" data-type="rent" data-band="mid" data-beds="3" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/8134845/pexels-photo-8134845.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Modern two-storey villa with paved forecourt and balcony" loading="lazy" width="900" height="600"><span class="badge">For rent</span></figure>
+<div class="card-body"><p class="tag">Al Barsha 1 · behind Mall of the Emirates</p><h3>3-bed villa with majlis</h3><p class="price">AED 185,000 <span>/ year · 2 cheques</span></p>
+<ul class="specs"><li>3 bed + maid's</li><li>4 bath</li><li>2,400 sq ft</li><li>2 parking</li></ul><p>Private garden, DEWA in tenant's name. Housing fee is 5% of rent, added to the DEWA bill monthly.</p>
+<a class="card-link" href="#book" data-listing="3-bed villa with majlis, Al Barsha (rent)">Book an inspection</a></div></article>
+<article class="card spot" data-area="business-bay" data-type="sale" data-band="high" data-beds="2" x-show="match($el)">
+<figure><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=75" alt="Bright open-plan living room with large windows" loading="lazy" width="900" height="600"><span class="badge badge-sale">For sale</span></figure>
+<div class="card-body"><p class="tag">Business Bay · Bay Avenue</p><h3>2-bed above Bay Avenue</h3><p class="price">AED 2,150,000</p>
+<ul class="specs"><li>2 bed</li><li>3 bath</li><li>1,250 sq ft</li><li>Vacant</li></ul><p>Service charge AED 18 / sq ft / year (AED 22,500). DLD transfer fee 4% + AED 580 admin, paid by buyer.</p>
+<a class="card-link" href="#book" data-listing="2-bed above Bay Avenue, Business Bay (sale)">Book a viewing</a></div></article>
+<article class="card spot" data-area="marina" data-type="sale" data-band="high" data-beds="3" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/7512046/pexels-photo-7512046.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Wide beige living room with TV wall in the Marina apartment" loading="lazy" width="900" height="600"><span class="badge badge-sale">For sale</span></figure>
+<div class="card-body"><p class="tag">Dubai Marina · high floor</p><h3>3-bed, full canal view</h3><p class="price">AED 4,900,000</p>
+<ul class="specs"><li>3 bed</li><li>4 bath</li><li>2,100 sq ft</li><li>2 parking</li></ul><p>Service charge AED 21 / sq ft / year. Tenanted until March; rent AED 210,000 / year if you want it as an investment.</p>
+<a class="card-link" href="#book" data-listing="3-bed full canal view, Dubai Marina (sale)">Book a viewing</a></div></article>
+<article class="card spot" data-area="jvc" data-type="sale" data-band="mid" data-beds="1" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/6782363/pexels-photo-6782363.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Open-plan living room and kitchen in the JVC apartment" loading="lazy" width="900" height="600"><span class="badge badge-sale">For sale</span></figure>
+<div class="card-body"><p class="tag">Jumeirah Village Circle · District 10</p><h3>1-bed, park-facing</h3><p class="price">AED 820,000</p>
+<ul class="specs"><li>1 bed</li><li>2 bath</li><li>690 sq ft</li><li>Pool &amp; gym</li></ul><p>Service charge AED 13 / sq ft / year (AED 8,970). Currently rented at AED 58,000 / year, 4 cheques.</p>
+<a class="card-link" href="#book" data-listing="1-bed park-facing District 10, JVC (sale)">Book a viewing</a></div></article>
+<article class="card spot" data-area="marina" data-type="shortlet" data-band="low" data-beds="1" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/5998023/pexels-photo-5998023.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Sofa with blue cushions in the furnished Marina short-let" loading="lazy" width="900" height="600"><span class="badge badge-short">Short-let</span></figure>
+<div class="card-body"><p class="tag">Dubai Marina · JBR side</p><h3>Furnished 1-bed, weekly stays</h3><p class="price">AED 850 <span>/ night · min. 3 nights</span></p>
+<ul class="specs"><li>1 bed</li><li>2 bath</li><li>820 sq ft</li><li>Sleeps 3</li></ul><p>Cleaning AED 250 per stay, tourism dirham AED 15 / night. Weekly rate AED 5,200. Check-in from 3pm, self check-in by lockbox.</p>
+<a class="card-link" href="#book" data-listing="Furnished 1-bed short-let, Dubai Marina">Check your dates</a></div></article>
+<article class="card spot" data-area="al-barsha" data-type="shortlet" data-band="low" data-beds="4" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/34378029/pexels-photo-34378029.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Private pool with palm planting at the villa" loading="lazy" width="900" height="600"><span class="badge badge-short">Short-let</span></figure>
+<div class="card-body"><p class="tag">Al Barsha 1</p><h3>4-bed villa with pool</h3><p class="price">AED 1,450 <span>/ night · min. 2 nights</span></p>
+<ul class="specs"><li>4 bed</li><li>5 bath</li><li>3,600 sq ft</li><li>Sleeps 8</li></ul><p>Cleaning AED 350 per stay, refundable deposit AED 2,000. Friday–Saturday nights AED 1,650.</p>
+<a class="card-link" href="#book" data-listing="4-bed villa with pool, Al Barsha (short-let)">Check your dates</a></div></article>
+<article class="card spot" data-area="business-bay" data-type="shortlet" data-band="low" data-beds="1" x-show="match($el)">
+<figure><img src="https://images.pexels.com/photos/6588582/pexels-photo-6588582.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bedroom with sheer curtains in the Business Bay short-let" loading="lazy" width="900" height="600"><span class="badge badge-short">Short-let</span></figure>
+<div class="card-body"><p class="tag">Business Bay · canal side</p><h3>1-bed for work trips</h3><p class="price">AED 650 <span>/ night · min. 2 nights</span></p>
+<ul class="specs"><li>1 bed</li><li>2 bath</li><li>740 sq ft</li><li>Desk &amp; fast Wi-Fi</li></ul><p>Cleaning AED 200 per stay, tourism dirham AED 15 / night. Monthly rate AED 14,500, bills included.</p>
+<a class="card-link" href="#book" data-listing="1-bed work-trip short-let, Business Bay">Check your dates</a></div></article>
 
-    <article class="listing listing-feature reveal">
-      <figure>
-        <img src="https://images.pexels.com/photos/8134821/pexels-photo-8134821.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="The same duplex seen through its open gate, across the paved compound" loading="lazy" width="1200" height="800">
-        <figcaption><span class="fig-ref">CR—01</span> Gated entrance and paved compound, same house as above.</figcaption>
-      </figure>
-      <div class="listing-body">
-        <p class="listing-top"><span class="status">For sale</span><span class="listing-area">Chevron, Lekki</span></p>
-        <h3>4-bed detached duplex with BQ, Chevron</h3>
-        <p class="listing-price">₦180,000,000</p>
-        <dl class="spec-grid">
-          <div><dt>Beds</dt><dd>4</dd></div>
-          <div><dt>Baths</dt><dd>5</dd></div>
-          <div><dt>Plot</dt><dd>450 sqm</dd></div>
-          <div><dt>Title</dt><dd>Governor’s consent</dd></div>
-        </dl>
-        <p class="listing-desc">Detached duplex in a gated close off Chevron Drive, with a fitted kitchen, family lounge upstairs and a one-room boys’ quarter. The close has a residents’ association; estate levy is paid by the owner until the end of the year.</p>
-        <a class="listing-link" href="#book" data-listing="4-bed detached duplex with BQ, Chevron — ₦180m (for sale)">Book an inspection <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
+</div>
+<div class="empty" x-show="count===0" style="display:none"><h3>No home matches that combination</h3>
+<p>Try a wider price band, or message us — new instructions come in most weeks and not everything reaches this page.</p>
+<button type="button" class="btn" @click="area='all';type='all';band='all';beds=0">Show all homes</button></div>
+<noscript><p class="note">Filters need JavaScript; all ten homes are shown above.</p></noscript>
+</section>
 
-    <div class="listing-pair">
-      <article class="listing reveal">
-        <figure>
-          <img src="https://images.pexels.com/photos/6588582/pexels-photo-6588582.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bedroom in the serviced short-let apartment" loading="lazy" width="1200" height="800">
-        </figure>
-        <div class="listing-body">
-          <p class="listing-top"><span class="status">Short-let</span><span class="listing-area">Lekki Phase 1</span></p>
-          <h3>2-bed serviced apartment, off Admiralty Way</h3>
-          <p class="listing-price">₦85,000 <span>per night</span></p>
-          <dl class="spec-grid">
-            <div><dt>Beds</dt><dd>2</dd></div>
-            <div><dt>Baths</dt><dd>2</dd></div>
-            <div><dt>Sleeps</dt><dd>4</dd></div>
-            <div><dt>Power</dt><dd>Generator &amp; inverter</dd></div>
-          </dl>
-          <p class="listing-desc">Furnished flat five minutes from the office, cleaned between guests, with a fitted kitchen and workspace. Minimum stay two nights; a refundable caution deposit of ₦50,000 applies.</p>
-          <a class="listing-link" href="#book" data-listing="2-bed short-let apartment, Lekki Phase 1 — ₦85,000/night">Check dates <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
+<section class="wrap section" id="areas" aria-labelledby="areas-h">
+<div class="sec-head reveal"><p class="eyebrow">Where we work</p><h2 id="areas-h">Four areas, known street by street</h2></div>
+<div class="bento">
+<article class="bento-card bento-wide spot reveal"><figure><img src="https://images.unsplash.com/photo-1528702748617-c64d49f918af?auto=format&fit=crop&w=900&q=75" alt="Dubai Marina towers seen from the beach" loading="lazy" width="900" height="600"></figure>
+<div><h3>Dubai Marina</h3><p>Canal towers and JBR beach. Expect AED 130,000–160,000 / year for a good 2-bed; service charges are the thing to check before you fall for a view.</p></div></article>
+<article class="bento-card spot reveal"><h3>Business Bay</h3><p>Next to Downtown, on the Red Line Metro. 1-beds from about AED 80,000 / year; chiller arrangements vary by tower — stated per listing.</p></article>
+<article class="bento-card spot reveal"><h3>JVC</h3><p>Quieter, newer low-rise blocks and park-facing units. Studios from about AED 40,000 / year; you will want a car or the F36 bus.</p></article>
+<article class="bento-card spot reveal"><h3>Al Barsha</h3><p>Villas and low-rise flats behind Mall of the Emirates. Family-sized, school runs are short, Metro one stop from the mall.</p></article>
+<article class="bento-card bento-cta reveal"><h3>Not sure which area fits?</h3><p>Tell us your workplace and budget on WhatsApp and we will say honestly which of the four gives you the shortest commute.</p><a class="btn shimmer" data-wa-link href="https://wa.me/971501234567" target="_blank" rel="noopener">Ask on WhatsApp</a></article>
+</div></section>
 
-      <article class="listing reveal">
-        <figure>
-          <img src="https://images.pexels.com/photos/14076243/pexels-photo-14076243.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A metal gate opening onto dry, level land with scrub at the edges" loading="lazy" width="1200" height="800">
-        </figure>
-        <div class="listing-body">
-          <p class="listing-top"><span class="status">Land</span><span class="listing-area">Ibeju-Lekki</span></p>
-          <h3>Dry plots near the Lekki Free Trade Zone</h3>
-          <p class="listing-price">₦18,000,000 <span>per plot</span></p>
-          <dl class="spec-grid">
-            <div><dt>Plot size</dt><dd>600 sqm</dd></div>
-            <div><dt>Survey</dt><dd>Registered</dd></div>
-            <div><dt>Title</dt><dd>C of O in process</dd></div>
-            <div><dt>Allocation</dt><dd>Instant, on full payment</dd></div>
-          </dl>
-          <p class="listing-desc">Table-dry land in a gated layout, about ten minutes from the Dangote refinery axis. Plots are beaconed on allocation; we will walk the boundaries with you and your surveyor before you pay.</p>
-          <a class="listing-link" href="#book" data-listing="Land, Ibeju-Lekki — ₦18m per 600 sqm plot">Book a site visit <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-    </div>
+<section class="band" id="how" aria-labelledby="how-h"><div class="wrap section">
+<div class="sec-head reveal"><p class="eyebrow">No surprises</p><h2 id="how-h">How renting works, in plain numbers</h2></div>
+<ol class="steps">
+<li class="reveal"><strong>1 · Inspect</strong><p>Book below or on WhatsApp. We meet you at the building, Saturday to Thursday, evenings included. Friday viewings by arrangement.</p></li>
+<li class="reveal"><strong>2 · Reserve</strong><p>Emirates ID and passport copy. Reservation deposit held against the first cheque and receipted the same day.</p></li>
+<li class="reveal"><strong>3 · Contract &amp; Ejari</strong><p>Tenancy contract signed, then registered on Ejari (AED 220 at a typing centre). You need the Ejari certificate for DEWA and family visas.</p></li>
+<li class="reveal"><strong>4 · Cheques &amp; fees</strong><p>Rent paid in post-dated cheques — the number is on each listing. Agency fee 5% of annual rent + 5% VAT, minimum AED 5,000 + VAT. Deposit 5% unfurnished, 10% furnished, refundable.</p></li>
+</ol>
+<p class="note reveal">Buying instead? Our fee is 2% of the price + VAT. Dubai Land Department transfer fee is 4% + AED 580. Short-lets are licensed holiday homes; tourism dirham shown per listing.</p>
+</div></section>
 
-    <div class="listing-index reveal">
-      <h3 class="index-title">Also on our books</h3>
-      <ul>
-        <li>
-          <span class="index-ref" aria-hidden="true">CR—04</span>
-          <div class="index-main">
-            <p class="listing-top"><span class="status">For rent</span><span class="listing-area">Osapa London</span></p>
-            <h4>3-bed terrace, Osapa London</h4>
-            <p class="spec-line">3 beds · 4 baths · Service charge ₦600,000/yr</p>
-            <p class="index-note">Terrace in a serviced estate with treated water and estate security. Rent is for one year; the landlord will consider two years upfront at the same rate.</p>
-          </div>
-          <div class="index-side">
-            <p class="listing-price">₦4,500,000 <span>per year</span></p>
-            <a class="listing-link" href="#book" data-listing="3-bed terrace, Osapa London — ₦4.5m/yr (for rent)">Book an inspection <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-        <li>
-          <span class="index-ref" aria-hidden="true">CR—05</span>
-          <div class="index-main">
-            <p class="listing-top"><span class="status">For rent</span><span class="listing-area">Ikate</span></p>
-            <h4>2-bed flat, Ikate Elegushi</h4>
-            <p class="spec-line">2 beds · 3 baths · Service charge ₦400,000/yr</p>
-            <p class="index-note">Block of six flats, all rooms en-suite, prepaid meter. Suitable for a young family or two working adults sharing.</p>
-          </div>
-          <div class="index-side">
-            <p class="listing-price">₦2,800,000 <span>per year</span></p>
-            <a class="listing-link" href="#book" data-listing="2-bed flat, Ikate Elegushi — ₦2.8m/yr (for rent)">Book an inspection <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-        <li>
-          <span class="index-ref" aria-hidden="true">CR—06</span>
-          <div class="index-main">
-            <p class="listing-top"><span class="status">For sale</span><span class="listing-area">Ajah</span></p>
-            <h4>3-bed semi-detached duplex, Sangotedo</h4>
-            <p class="spec-line">3 beds · 4 baths · 300 sqm · Registered deed</p>
-            <p class="index-note">Newly finished duplex in a small estate off Monastery Road. Fitted wardrobes and kitchen; water and estate roads already in place.</p>
-          </div>
-          <div class="index-side">
-            <p class="listing-price">₦65,000,000</p>
-            <a class="listing-link" href="#book" data-listing="3-bed semi-detached duplex, Sangotedo — ₦65m (for sale)">Book an inspection <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
+<section class="wrap section book" id="book" aria-labelledby="book-h">
+<div class="book-copy reveal"><p class="eyebrow">Inspections</p><h2 id="book-h">Book an inspection</h2>
+<p>Fill this in and it opens WhatsApp with the details ready to send. We reply within working hours (Sat–Thu, 9am–7pm) to confirm a time — usually the same day.</p>
+<ul class="contact-list"><li>Office: <span data-config="address">Bay Avenue, Business Bay, Dubai</span></li>
+<li>Phone / WhatsApp: <a data-config="phone" href="tel:+971501234567">+971 50 123 4567</a></li>
+<li>Email: <a data-config="email" href="mailto:hello@safaliving.example">hello@safaliving.example</a></li></ul></div>
+<form class="form reveal" data-wa-form>
+<label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Mariam Al Falasi"></label>
+<label>Home you want to see<select name="listing" data-listing-select><option>Not sure yet — advise me</option>
+<option>1-bed Bay Avenue tower, Business Bay (rent)</option>
+<option>Furnished studio District 12, JVC (rent)</option>
+<option>2-bed on Marina Walk, Dubai Marina (rent)</option>
+<option>3-bed villa with majlis, Al Barsha (rent)</option>
+<option>2-bed above Bay Avenue, Business Bay (sale)</option>
+<option>3-bed full canal view, Dubai Marina (sale)</option>
+<option>1-bed park-facing District 10, JVC (sale)</option>
+<option>Furnished 1-bed short-let, Dubai Marina</option>
+<option>4-bed villa with pool, Al Barsha (short-let)</option>
+<option>1-bed work-trip short-let, Business Bay</option>
+</select></label>
+<div class="form-row"><label>Preferred day<input type="date" name="day"></label>
+<label>Time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening after 6pm</option></select></label></div>
+<label>Anything we should know<textarea name="notes" rows="3" placeholder="Move-in date, cheques you can offer, parking, pets…"></textarea></label>
+<button class="btn shimmer" type="submit">Send on WhatsApp</button>
+<p class="form-note">Opens WhatsApp with your message filled in. Nothing is sent until you press send there.</p>
+</form></section>
 
-  <section id="areas" class="section section-tint" aria-labelledby="areas-title">
-    <div class="wrap areas-grid">
-      <div class="reveal">
-        <p class="section-eyebrow">Coverage</p>
-        <h2 id="areas-title">Areas we cover</h2>
-        <p class="areas-lede">We stay on the Lekki–Ajah corridor and the island, where we can inspect a property ourselves before listing it. If you are looking outside these areas, we will say so rather than send you to someone we do not know.</p>
-      </div>
-      <ul class="area-list reveal">
-        <li><span>Lekki Phase 1</span></li>
-        <li><span>Ikate &amp; Osapa London</span></li>
-        <li><span>Chevron &amp; Agungi</span></li>
-        <li><span>Ikoyi</span></li>
-        <li><span>Victoria Island</span></li>
-        <li><span>Ajah &amp; Sangotedo</span></li>
-        <li><span>Ibeju-Lekki <small>(land)</small></span></li>
-        <li><span>Oniru &amp; Maroko</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="inspections" class="section wrap" aria-labelledby="inspections-title">
-    <div class="section-head reveal">
-      <p class="section-eyebrow">Process &amp; fees</p>
-      <h2 id="inspections-title">How inspections work, and what we charge</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <p class="step-num">01</p>
-        <h3>Tell us what you are looking for</h3>
-        <p>Use the form below or WhatsApp us your budget, preferred areas and move-in date. We will confirm which listings are still available and send you the total cost of each — rent, service charge, legal and agency — before you come out.</p>
-      </div>
-      <div class="step reveal">
-        <p class="step-num">02</p>
-        <h3>We inspect together</h3>
-        <p>Inspections are by appointment, Monday to Saturday, and Sundays for clients coming from outside Lagos. We do not charge an inspection fee, and we will not take you to properties outside the budget you gave us.</p>
-      </div>
-      <div class="step reveal">
-        <p class="step-num">03</p>
-        <h3>Paperwork before payment</h3>
-        <p>For rentals, you see the tenancy agreement before paying. For purchases, we share the title documents for your lawyer to verify, and payment goes to the owner or the owner’s lawyer — never to an agent’s personal account.</p>
-      </div>
-    </div>
-
-    <div class="fees reveal">
-      <div class="fees-head">
-        <h3>Our fees, stated plainly</h3>
-        <p>No inspection fee. Nothing beyond the figures below.</p>
-      </div>
-      <dl class="fee-table">
-        <div>
-          <dt>Rentals</dt>
-          <dd><strong>10% of one year’s rent</strong> agency fee. Legal fee (to the landlord’s lawyer) is typically 10% as well; we confirm the exact figure per property.</dd>
-        </div>
-        <div>
-          <dt>Sales</dt>
-          <dd><strong>5% of the purchase price</strong>, paid by the buyer on completion.</dd>
-        </div>
-        <div>
-          <dt>Short-let</dt>
-          <dd><strong>No agency fee.</strong> The nightly rate and caution deposit are all you pay.</dd>
-        </div>
-        <div>
-          <dt>Land</dt>
-          <dd><strong>5% agency fee.</strong> Survey and deed costs are separate and itemised before payment.</dd>
-        </div>
-      </dl>
-      <p class="fees-warning">If anyone asks you for money outside these terms in our name, call the office number on this page before paying.</p>
-    </div>
-  </section>
-
-  <section id="book" class="section section-dark" aria-labelledby="book-title">
-    <div class="wrap form-grid">
-      <div class="reveal">
-        <p class="section-eyebrow eyebrow-light">Inspections</p>
-        <h2 id="book-title">Book an inspection</h2>
-        <p class="form-intro">Tell us which property, or describe what you are looking for, and the form opens WhatsApp with your message ready. We reply during office hours to agree a time.</p>
-        <dl class="contact-facts">
-          <div><dt>Office</dt><dd data-config="address">Suite 4, 22 Admiralty Way, Lekki Phase 1, Lagos</dd></div>
-          <div><dt>Phone</dt><dd><a data-config="phone" data-config-href="phone" href="#">Call us</a></dd></div>
-          <div><dt>Email</dt><dd><a data-config="email" data-config-href="email" href="mailto:hello@cornerstonerealty.example.ng">hello@cornerstonerealty.example.ng</a></dd></div>
-          <div><dt>Hours</dt><dd data-config="hours">Office: Mon–Sat 9am–6pm. Inspections by appointment, including Sundays.</dd></div>
-        </dl>
-      </div>
-      <form id="inspection-form" class="form reveal" novalidate>
-        <p class="form-title">Inspection request</p>
-        <div class="field">
-          <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-hint">
-          <p class="hint" id="f-name-hint">As you would like us to address you on WhatsApp.</p>
-        </div>
-        <div class="field">
-          <label for="f-property">Property you want to see <span class="req" aria-hidden="true">*</span></label>
-          <select id="f-property" name="property" required>
-            <option value="">Choose one</option>
-            <option>4-bed detached duplex with BQ, Chevron — ₦180m (for sale)</option>
-            <option>3-bed terrace, Osapa London — ₦4.5m/yr (for rent)</option>
-            <option>2-bed flat, Ikate Elegushi — ₦2.8m/yr (for rent)</option>
-            <option>2-bed short-let apartment, Lekki Phase 1 — ₦85,000/night</option>
-            <option>3-bed semi-detached duplex, Sangotedo — ₦65m (for sale)</option>
-            <option>Land, Ibeju-Lekki — ₦18m per 600 sqm plot</option>
-            <option>Something else — I will describe it below</option>
-          </select>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-date">Preferred date <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-date" name="date" type="date" required>
-          </div>
-          <div class="field">
-            <label for="f-time">Preferred time <span class="req" aria-hidden="true">*</span></label>
-            <select id="f-time" name="time" required>
-              <option value="">Choose one</option>
-              <option>Morning (9am – 12pm)</option>
-              <option>Afternoon (12pm – 4pm)</option>
-              <option>Evening (4pm – 6pm)</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-budget">Budget <span class="optional">(optional)</span></label>
-          <input id="f-budget" name="budget" type="text" placeholder="e.g. Up to ₦5m/yr, Lekki or Ikate">
-        </div>
-        <div class="field">
-          <label for="f-message">Anything else we should know <span class="optional">(optional)</span></label>
-          <textarea id="f-message" name="message" rows="3" placeholder="Move-in date, must-haves, questions about fees…"></textarea>
-        </div>
-        <p class="form-error" id="form-error" role="alert" hidden></p>
-        <button class="btn btn-primary btn-block" type="submit">Send inspection request on WhatsApp</button>
-        <p class="form-note">Opens WhatsApp with your message filled in. Nothing is sent until you press send there.</p>
-      </form>
-    </div>
-  </section>
-
+<section class="wrap section" id="faq" aria-labelledby="faq-h">
+<div class="sec-head reveal"><p class="eyebrow">Questions</p><h2 id="faq-h">Asked at almost every viewing</h2></div>
+<div class="faq">
+<details class="reveal"><summary>Can I pay in more cheques?</summary><p>Sometimes. Landlords who accept 4 cheques instead of 2 often price it higher — where that is the case, both prices are on the listing.</p></details>
+<details class="reveal"><summary>What is Ejari and who pays?</summary><p>Ejari is the official registration of your tenancy contract with the Dubai Land Department. AED 220 at a typing centre, paid by the tenant; needed for DEWA and family visas.</p></details>
+<details class="reveal"><summary>Are bills included in the rent?</summary><p>Usually not. DEWA plus the 5% housing fee are in the tenant's name. Chiller varies by building and is stated per listing. Short-let prices include bills.</p></details>
+<details class="reveal"><summary>Do you work Fridays?</summary><p>The office is closed Friday, in line with the UAE weekend. Inspections run Saturday to Thursday; a Friday viewing can sometimes be arranged if you message before Thursday evening.</p></details>
+</div></section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <p class="footer-name" data-config="businessName">Cornerstone Realty</p>
-      <p class="footer-tag">Sales · Rentals · Short-let · Land</p>
-      <p data-config="address">Suite 4, 22 Admiralty Way, Lekki Phase 1, Lagos</p>
-    </div>
-    <div>
-      <h3 class="footer-head">Contact</h3>
-      <p><a data-config="phone" data-config-href="phone" href="#">Call us</a></p>
-      <p><a data-config="email" data-config-href="email" href="mailto:hello@cornerstonerealty.example.ng">hello@cornerstonerealty.example.ng</a></p>
-      <p data-config="hours">Office: Mon–Sat 9am–6pm. Inspections by appointment, including Sundays.</p>
-    </div>
-    <div>
-      <h3 class="footer-head">Explore</h3>
-      <nav aria-label="Footer">
-        <a href="#listings">Current listings</a>
-        <a href="#areas">Areas we cover</a>
-        <a href="#inspections">Inspections &amp; fees</a>
-        <a href="#book">Book an inspection</a>
-      </nav>
-    </div>
-  </div>
-  <div class="wrap footer-base">
-    <p>© <span data-year>2026</span> <span data-config="businessName">Cornerstone Realty</span>. Listing prices are set by owners and can change; confirm before inspection.</p>
-    <p>Photography via Pexels.</p>
-  </div>
-</footer>
-
-<a class="wa-float" data-wa-link data-wa-message="Hello Cornerstone Realty, I would like to ask about a listing." href="#" target="_blank" rel="noopener" aria-label="Message Cornerstone Realty on WhatsApp">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
-  <span>WhatsApp us</span>
-</a>
-
-<script src="script.js"></script>
-</body>
-</html>
+<footer class="footer"><div class="wrap footer-grid">
+<div><p class="brand-foot">Safa Living Properties</p><p>Bay Avenue, Business Bay, Dubai, UAE<br><span data-config="hours">Sat–Thu 9am–7pm · Friday closed</span></p></div>
+<div><p><a data-config="phone" href="tel:+971501234567">+971 50 123 4567</a><br><a data-config="email" href="mailto:hello@safaliving.example">hello@safaliving.example</a></p></div>
+<p class="credits">Photography: Pexels and Unsplash. Listings are sample copy for this template — replace with live instructions and add your RERA broker card number before publishing.</p>
+</div></footer>
+<a class="wa-float" data-wa-link href="https://wa.me/971501234567" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5 0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.6-4.7-4.3-.1-.2 0-.4.1-.5l.6-.7c.2-.2.2-.4.1-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1 1.1 2.4 3.1 4.6 5.6 5.9 1.9 1 2.7 1.1 3.6.9.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+<script defer src="script.js"></script>
+</body></html>

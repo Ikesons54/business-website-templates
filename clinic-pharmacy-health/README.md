@@ -1,36 +1,11 @@
-# Riverside Clinic & Pharmacy — website template
+# Marina Gate Clinic & Pharmacy — Clinic Template (JLT, Dubai, UAE)
 
-A one-page website for a clinic and pharmacy in GRA Phase 2, Port Harcourt:
-departments and clinic days, doctors, opening hours (clinic and pharmacy),
-HMO note, what to bring for a first visit, and an appointment form that
-opens WhatsApp with the details filled in. No payment is taken on the page.
+Clean clinical UI with an animated SVG pulse/heartbeat line, Alpine.js department tabs (days, doctors, AED sample fees), sticky booking card with live open/closed status computed from published hours, mobile sticky booking bar, emergency/after-hours bar (998/999), insurance list (sample), DHA-aware copy, and separate pharmacy hours (daily till midnight). Chart.js deliberately skipped — no honest chart needed; keeps the page fast and trustworthy.
 
-Plain HTML, CSS and JavaScript. No build step and no dependencies beyond
-Google Fonts and the Pexels photographs.
+## Customise
+- Edit `CONFIG` at the top of `script.js` (name, +971 phone, WhatsApp mobile, email, address).
+- Replace doctors, AED sample fees, insurance networks and the DHA licence placeholder before publishing.
+- Photos: Pexels samples (captioned, no readable pharmacy branding) plus JLT Park by Guilhem Vellut, CC BY 2.0, via Wikimedia Commons.
 
-## Make it yours
-
-1. Open `script.js` and edit the `CONFIG` block at the top — business name,
-   phone, WhatsApp number, email, address and hours. The page reads these
-   values and fills them in everywhere they appear, including the WhatsApp
-   button and the appointment form.
-2. Edit the page copy (departments, doctors, clinic days, hours table) in
-   `index.html`.
-3. Colours and type are the variables at the top of `style.css` (Public Sans throughout).
-
-The phone and WhatsApp numbers in `CONFIG` are placeholders; replace them
-before publishing. The doctors' names and clinic details are sample copy —
-swap in the real ones.
-
-## Run it locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```
-python3 -m http.server 8000
-```
-
-Then visit http://localhost:8000. To publish, upload the folder to any
-static host (GitHub Pages, Vercel, Netlify).
-
-Photography via Pexels.
+## Stack
+Vanilla HTML/CSS/JS + Alpine.js (tabs, CDN pinned/deferred; panels remain readable if it fails). Google Fonts: Sora + Inter. Respects `prefers-reduced-motion` (pulse line becomes static).

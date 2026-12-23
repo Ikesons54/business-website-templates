@@ -1,28 +1,11 @@
-# New Haven Academy — school template
+# Sankofa Ridge Academy — School Template (Madina, Accra, Ghana)
 
-A one-page website for a primary and secondary school, set in New Haven, Enugu. It covers the four stages (early years, primary, junior and senior secondary) with class sizes, numbered admissions steps, term dates, per-term fees in naira, an outline school-day timetable, and a tour-booking form that opens WhatsApp with the request written out. No payment is taken on the site.
+Playful bento-grid design with colour-blocked tiles, animated number tickers (real sample facts only: class cap, lesson length, terms, clubs), an Alpine.js admissions stepper with progress bar, and a Chart.js bar chart of published class-size caps (data also printed as text for CDN-failure fallback).
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts (Fraunces + Libre Franklin). Colours and type are the variables at the top of `style.css`.
+## Customise
+- Edit `CONFIG` at the top of `script.js` (name, +233 phone, WhatsApp, email, address).
+- Replace GH₵ sample fees, term dates and photos. Fees mention MoMo/bank instalments; copy is GES/NaCCA, BECE and WASSCE aware.
+- Photos: Pexels samples (captioned) plus a Ghanaian SHS classroom photo by BAGANIAH via Wikimedia Commons.
 
-## Make it yours
-
-Open `script.js` and edit the `CONFIG` block at the top:
-
-- `businessName`, `phone`, `whatsapp` (country code + number, digits only, e.g. `2348012345678`), `email`, `address`
-- `hoursShort` — the one-line summary in the hero
-- `hours` — the office hours and tour times list
-- `terms` — the term dates table
-
-The page fills in the name, contact details, hours and term dates from `CONFIG`, and every WhatsApp link and the tour form use `CONFIG.whatsapp`. Programmes, fees, admissions steps and the timetable are written directly in `index.html` — edit the text there, and update the fees and dates each session.
-
-Photos are from Pexels; swap the image URLs in `index.html` for photos of your own school when you have them (with parents' permission for identifiable pupils).
-
-## Run it locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```sh
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
+## Stack
+Tailwind CSS (CDN) + Alpine.js (stepper) + Chart.js (caps chart), all pinned and deferred, plus a custom CSS effects layer (border beam, shimmer, reveals). If CDNs fail, content stays readable and stepper panels all show. Google Fonts: Bricolage Grotesque + Inter. Respects `prefers-reduced-motion`.

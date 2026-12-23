@@ -1,151 +1,171 @@
 /* ============================================================
    CONFIG — edit these values to make the site yours.
-   Everything marked data-config in index.html, every WhatsApp
-   link, and the enquiry form read from this block.
+   Everything marked data-config, every WhatsApp link and the
+   enquiry form are driven from here.
+   Stack: Tailwind (layout) + Alpine.js (stock filter, trade-in
+   estimator) + GSAP ScrollTrigger (reveals). If a CDN fails the
+   page stays readable: content is never hidden by default.
    ============================================================ */
 const CONFIG = {
-  businessName: "Northbridge Mobile",
-  phone: "+234 800 000 0000",
-  whatsapp: "2348000000000",
-  email: "hello@northbridgemobile.ng",
-  address: "14 Adepele Street, Computer Village, Ikeja, Lagos",
-  hours: "Mon–Sat, 9am–7pm"
+  name: "Al Ras Mobile Exchange",
+  phone: "+971 50 000 0000",          // placeholder — replace with the real number
+  whatsapp: "971500000000",           // international format, digits only
+  email: "hello@alrasmobile.example",
+  address: "Baniyas Road, Al Ras, Deira, Dubai, UAE",
+  hours: [
+    ["Monday – Thursday", "10:00am – 10:00pm"],
+    ["Friday", "2:00pm – 10:00pm"],
+    ["Saturday", "10:00am – 10:00pm"],
+    ["Sunday", "12:00pm – 10:00pm"]
+  ]
 };
 
-(function () {
-  "use strict";
-  document.documentElement.classList.add("js");
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const waLink = msg => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
 
-  function waLink(message) {
-    return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(message);
-  }
+/* --- CONFIG-driven content --- */
+document.querySelectorAll("[data-config]").forEach(el => {
+  const key = el.dataset.config;
+  if (CONFIG[key]) el.textContent = CONFIG[key];
+  if (el.dataset.configHref === "tel") el.href = "tel:" + CONFIG.phone.replace(/[^+\d]/g, "");
+  if (el.dataset.configHref === "mailto") el.href = "mailto:" + CONFIG.email;
+});
+document.querySelectorAll("[data-wa]").forEach(el => { el.href = waLink(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; });
+const hoursEl = document.querySelector("[data-config-hours]");
+if (hoursEl) hoursEl.innerHTML = CONFIG.hours.map(([d, h]) => `<li><span>${d}</span><b>${h}</b></li>`).join("");
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Inject CONFIG values into the page.
-  document.querySelectorAll("[data-config]").forEach(function (el) {
-    var key = el.getAttribute("data-config");
-    if (CONFIG[key]) el.textContent = CONFIG[key];
+/* --- Mobile menu --- */
+const menuBtn = document.getElementById("menuBtn"), mobileNav = document.getElementById("mobileNav");
+menuBtn.addEventListener("click", () => {
+  const open = mobileNav.classList.toggle("hidden") === false;
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  mobileNav.classList.add("hidden"); menuBtn.setAttribute("aria-expanded", "false");
+}));
+
+/* --- Alpine components (registered before Alpine boots; harmless if CDN fails) --- */
+document.addEventListener("alpine:init", () => {
+  Alpine.data("stockFilter", () => ({
+    filter: "All", q: "",
+    filters: ["All", "Apple", "Samsung", "Android", "Gadgets"],
+    match(el) {
+      const catOk = this.filter === "All" || el.dataset.cat === this.filter;
+      const qOk = !this.q || el.dataset.name.includes(this.q.trim().toLowerCase());
+      return catOk && qOk;
+    }
+  }));
+  Alpine.data("estimator", () => ({
+    base: 0, factor: 1,
+    range() {
+      if (!this.base) return "AED —";
+      const mid = this.base * this.factor;
+      const lo = Math.round(mid * 0.9 / 10) * 10, hi = Math.round(mid * 1.1 / 10) * 10;
+      return "AED " + lo.toLocaleString("en-AE") + " – " + hi.toLocaleString("en-AE");
+    }
+  }));
+});
+
+/* --- Repair tabs (vanilla, keyboard friendly) --- */
+const tabs = [...document.querySelectorAll("[data-tab]")];
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); selectTab(next);
   });
-  document.title = CONFIG.businessName + " — " + document.title.split("—").pop().trim();
+});
+function selectTab(tab) {
+  tabs.forEach(t => { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
+  document.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== tab.dataset.tab; });
+}
 
-  // Phone and email links.
-  document.querySelectorAll("[data-config-href]").forEach(function (el) {
-    var kind = el.getAttribute("data-config-href");
-    if (kind === "phone") el.href = "tel:" + CONFIG.phone.replace(/[^+0-9]/g, "");
-    if (kind === "email") el.href = "mailto:" + CONFIG.email;
+/* --- Spotlight cards: cursor-tracking radial (touch: gentle centre glow) --- */
+document.querySelectorAll(".spotlight").forEach(card => {
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+    card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
   });
+});
 
-  // WhatsApp links: data-wa holds the opening message.
-  document.querySelectorAll("[data-wa]").forEach(function (el) {
-    el.href = waLink(el.getAttribute("data-wa"));
-    el.target = "_blank";
-    el.rel = "noopener";
+/* --- Magnetic buttons (fine pointers only) --- */
+if (!reduced && window.matchMedia("(pointer:fine)").matches) {
+  document.querySelectorAll(".magnetic").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .28}px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   });
+}
 
-  // Sticky header: hairline + shadow once the page scrolls.
-  var header = document.querySelector("[data-header]");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
+/* --- Ticker: duplicate for a seamless loop --- */
+const track = document.getElementById("tickerTrack");
+if (track && !reduced) track.innerHTML += track.innerHTML;
 
-  // Mobile menu: accessible toggle, closes on link click or Escape.
-  var toggle = document.querySelector("[data-menu-toggle]");
-  var nav = document.querySelector("[data-nav]");
-  if (toggle && nav) {
-    var setMenu = function (open) {
-      toggle.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("is-open", open);
-    };
-    toggle.addEventListener("click", function () {
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+/* --- Number tickers (policy figures, animated once in view) --- */
+const counters = document.querySelectorAll("[data-count]");
+if ("IntersectionObserver" in window && !reduced) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return; io.unobserve(en.target);
+    const target = +en.target.dataset.count, t0 = performance.now();
+    (function step(t) {
+      const p = Math.min((t - t0) / 1100, 1);
+      en.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }), { threshold: .5 });
+  counters.forEach(c => { c.textContent = "0"; io.observe(c); });
+}
+
+/* --- Canvas sparkles --- */
+const canvas = document.getElementById("sparkles");
+if (canvas && !reduced) {
+  const ctx = canvas.getContext("2d"); let w, h, dots = [];
+  const resize = () => {
+    w = canvas.width = innerWidth; h = canvas.height = innerHeight;
+    dots = Array.from({ length: Math.min(70, w / 18) }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + .4,
+      s: Math.random() * .35 + .08, o: Math.random() * Math.PI * 2
+    }));
+  };
+  resize(); addEventListener("resize", resize);
+  (function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    dots.forEach(d => {
+      d.y -= d.s; if (d.y < -4) { d.y = h + 4; d.x = Math.random() * w; }
+      const a = .25 + .55 * Math.abs(Math.sin(t / 900 + d.o));
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7);
+      ctx.fillStyle = `rgba(103,232,249,${a})`; ctx.fill();
     });
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () { setMenu(false); });
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setMenu(false);
-        toggle.focus();
-      }
-    });
-  }
+    requestAnimationFrame(draw);
+  })(0);
+}
 
-  // Scrollspy: mark the nav link for the section in view.
-  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
-  if ("IntersectionObserver" in window && navLinks.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(function (link) {
-          if (link.getAttribute("href") === "#" + entry.target.id) {
-            link.setAttribute("aria-current", "true");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
-      });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    navLinks.forEach(function (link) {
-      var section = document.querySelector(link.getAttribute("href"));
-      if (section) spy.observe(section);
-    });
-  }
+/* --- GSAP ScrollTrigger reveals (progressive enhancement) --- */
+window.addEventListener("load", () => {
+  if (reduced || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray(".reveal").forEach(el => {
+    gsap.from(el, { y: 34, opacity: 0, duration: .8, ease: "power3.out",
+      scrollTrigger: { trigger: el, start: "top 88%" } });
+  });
+});
 
-  // Enquiry form -> composed WhatsApp message. No payment is taken.
-  var form = document.querySelector("[data-wa-form]");
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var firstInvalid = null;
-      form.querySelectorAll("[required]").forEach(function (field) {
-        var valid = (field.value || "").trim() !== "";
-        field.setAttribute("aria-invalid", String(!valid));
-        var error = document.getElementById(field.id + "-error");
-        if (error) error.hidden = valid;
-        if (!valid && !firstInvalid) firstInvalid = field;
-      });
-      if (firstInvalid) { firstInvalid.focus(); return; }
-
-      var lines = ["Hello " + CONFIG.businessName + ", I would like to ask about the following:", ""];
-      form.querySelectorAll("[data-label]").forEach(function (field) {
-        var value = (field.value || "").trim();
-        if (value) lines.push(field.getAttribute("data-label") + ": " + value);
-      });
-      window.open(waLink(lines.join("\n")), "_blank", "noopener");
-    });
-    // Clear the error state as soon as the field is fixed.
-    form.querySelectorAll("[required]").forEach(function (field) {
-      field.addEventListener("input", function () {
-        if ((field.value || "").trim() !== "") {
-          field.removeAttribute("aria-invalid");
-          var error = document.getElementById(field.id + "-error");
-          if (error) error.hidden = true;
-        }
-      });
-    });
-  }
-
-  // Footer year.
-  var year = document.querySelector("[data-year]");
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Quiet fade/rise on scroll, respecting reduced-motion.
-  var items = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    items.forEach(function (el) { el.classList.add("is-visible"); });
-  } else {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: "0px 0px 8% 0px" });
-    items.forEach(function (el) { observer.observe(el); });
-  }
-})();
+/* --- WhatsApp enquiry form --- */
+document.getElementById("enquiryForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const lines = [
+    `Hello ${CONFIG.name}, I'm ${f.get("name")}.`,
+    `I'd like to: ${f.get("intent")}`,
+    f.get("model") && `Device: ${f.get("model")}`,
+    f.get("area") && `Delivery area: ${f.get("area")}`,
+    f.get("details") && `Details: ${f.get("details")}`
+  ].filter(Boolean);
+  window.open(waLink(lines.join("\n")), "_blank", "noopener");
+});

@@ -1,27 +1,15 @@
-# Oud & Amber — fragrance house template
+# Layl Oud House — fragrance house template (Deira, Dubai, UAE)
 
-A one-page website for a small perfume shop, set in Maitama, Abuja. It lists a fragrance collection with top, heart and base notes and naira prices for 50ml and 100ml, oil-based attars, a plain explanation of designer decants, sample sets, a short skincare shelf, Abuja and nationwide delivery notes, and an order form that opens WhatsApp with the order written out. No payment is taken on the site.
+A one-page website for a perfume shop in Deira, Dubai: six house fragrances with top/heart/base notes and 50ml/100ml prices in AED, attar oils, bakhoor, a sample set, a short skincare shelf, delivery notes for Dubai and the other emirates, an FAQ accordion, and an order form with a live total calculator that opens WhatsApp with the order written out. No payment is taken on the site.
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts.
+**Stack:** plain HTML/CSS/JS plus Three.js (rotating gold-particle sphere and ring behind the bottle, pointer-reactive) and GSAP + ScrollTrigger reveals, loaded from pinned jsDelivr CDN versions with `defer`, plus a 2D canvas sparkle layer, animated aurora gradient, orbiting note chips, spotlight glass scent cards, family filter and an animated order total. The bottle photograph is the poster/fallback — if WebGL or a CDN fails, the page is complete without it. All motion respects `prefers-reduced-motion` (Three.js and sparkles do not start).
+
+**Photography:** Pexels (unlabelled amber bottle, attar shelf, attar oil among roses, skincare jars — no readable third-party brand labels). Replace with your own product photography before launch.
 
 ## Make it yours
 
-Open `script.js` and edit the `CONFIG` block at the top:
-
-- `businessName`, `phone`, `whatsapp` (country code + number, digits only, e.g. `2348012345678`), `email`, `address`
-- `hoursShort` — the one-line summary in the hero
-- `hours` — the opening-hours list in the order section
-
-The page fills in the name, contact details and hours from `CONFIG`, and every WhatsApp link and the order form use `CONFIG.whatsapp`. Scents, notes, prices and delivery fees are written directly in `index.html` — edit the text there (the order form's item list is in `index.html` too, so keep the two in step).
-
-Photos are from Pexels; swap the image URLs in `index.html` for your own product photos when you have them.
+Open `script.js` and edit the `CONFIG` block at the top: `businessName`, `phone`, `whatsapp` (country code + number, digits only, e.g. `971...`), `email`, `address`, `hoursShort`. The page fills in contact details from `CONFIG`; every WhatsApp link and the order form use `CONFIG.whatsapp`. Scents, notes, AED prices and delivery fees are in `index.html` — keep the order form's `data-p50`/`data-p100` prices in step with the collection cards.
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the folder:
-
-```sh
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
+Open `index.html` in a browser, or serve the folder: `python3 -m http.server 8000`, then visit `http://localhost:8000`.

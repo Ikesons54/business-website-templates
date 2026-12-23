@@ -1,26 +1,33 @@
-# Stonebridge Construction — website template
+# Meridian Works Contracting — website template (Dubai & Abu Dhabi, UAE)
 
-A one-page website for a building contractor in Abuja: a project index
-table with featured projects, services (residential builds, renovations,
-boreholes, electrical and plumbing installations), how the contract and
-staged-payment process works, and a quote request form that opens
+A one-page website for a fit-out / villa / MEP contractor in the UAE,
+styled as a blueprint drawing sheet: fine grid, mono annotations,
+dimension marks. Project index with trade filter and hover/tap photo
+previews, services with indicative AED rates, a staged contract and
+payments process that fills in as you scroll, and a quote form that opens
 WhatsApp with the details filled in. No payment is taken on the page.
 
-Plain HTML, CSS and JavaScript. No build step and no dependencies beyond
-Google Fonts and the Pexels photographs.
+Stack: plain HTML/CSS/JS plus CDN enhancements — Alpine.js (project
+filter), GSAP + ScrollTrigger (hero reveal, stage motion). Everything
+degrades gracefully if a CDN fails: content stays visible, the filter
+falls back to vanilla JS. Canvas dust particles, spotlight cards,
+animated border beam, shimmer + magnetic buttons, number tickers and a
+services-area marquee are hand-rolled. All motion respects
+`prefers-reduced-motion`.
 
 ## Make it yours
 
-1. Open `script.js` and edit the `CONFIG` block at the top — business name,
-   phone, WhatsApp number, email, address and hours. The page reads these
-   values and fills them in everywhere they appear, including the WhatsApp
-   button and the quote form.
-2. Edit the project index, project write-ups and services in `index.html`.
+1. Open `script.js` and edit the `CONFIG` block at the top — business
+   name, phone, WhatsApp number, email, address and hours. The page reads
+   these values and fills them in everywhere they appear.
+2. Edit the project index, services and rates in `index.html`. Keep the
+   `x-show` trade tags on project rows in step with the filter buttons.
 3. Colours are the variables at the top of `style.css`.
 
-The phone and WhatsApp numbers in `CONFIG` are placeholders; replace them
-before publishing. The projects are sample copy — swap in real jobs, and
-only claim CAC/COREN registration that the business actually holds.
+The phone and WhatsApp numbers are placeholders; replace them before
+publishing. Projects and AED rates are realistic samples — swap in real
+jobs and measured rates, and only claim licences, classifications or
+authority approvals the business actually holds.
 
 ## Run it locally
 
@@ -33,4 +40,5 @@ python3 -m http.server 8000
 Then visit http://localhost:8000. To publish, upload the folder to any
 static host (GitHub Pages, Vercel, Netlify).
 
-Photography via Pexels.
+Photography via Pexels and Unsplash (sample images — replace with your
+own project photography).

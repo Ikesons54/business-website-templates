@@ -1,430 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TransRoute Logistics — Dispatch, haulage and warehousing, Apapa, Lagos</title>
-<meta name="description" content="TransRoute Logistics, Apapa, Lagos. Same-day Lagos dispatch, interstate haulage, warehousing and clearing support. Published rates and a quote form via WhatsApp.">
-<meta name="theme-color" content="#171512">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuneLink Logistics — Same-day Dubai courier, GCC freight &amp; warehousing</title>
+<meta name="description" content="DuneLink Logistics, Al Quoz and Jebel Ali, Dubai. Same-day courier across Dubai, next-day UAE, GCC freight to Saudi, Qatar, Oman, Kuwait and Bahrain. AED rate table and instant estimate.">
+<meta property="og:title" content="DuneLink Logistics — Dubai">
+<meta property="og:description" content="Same-day Dubai courier, UAE next-day, GCC freight and Al Quoz warehousing. Published AED rates, WhatsApp booking.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_NG">
-<meta property="og:site_name" content="TransRoute Logistics">
-<meta property="og:title" content="TransRoute Logistics — Dispatch, haulage and warehousing, Apapa">
-<meta property="og:description" content="Same-day Lagos dispatch, interstate haulage and Apapa warehousing. Published rates; every job tracked by waybill number.">
 <meta property="og:image" content="https://images.pexels.com/photos/6169178/pexels-photo-6169178.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171512'/%3E%3Cpath d='M14 20h36v8H38v22h-9V28H14z' fill='%23f4f1ea'/%3E%3Crect x='14' y='52' width='36' height='4' fill='%23b93a08'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Cpath d='M12 40c14-16 26-16 40 0' stroke='%23ff6b1a' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='40' r='5' fill='%23fff'/%3E%3Ccircle cx='52' cy='40' r='5' fill='%23ff6b1a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js");</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "TransRoute Logistics",
-  "description": "Same-day Lagos dispatch, interstate haulage, warehousing and clearing support from Apapa, Lagos.",
-  "telephone": "+234 800 000 0000",
-  "email": "dispatch@transroute.example.ng",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Warehouse 7, Burma Road",
-    "addressLocality": "Apapa, Lagos",
-    "addressCountry": "NG"
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "opens": "07:00",
-    "closes": "19:00"
-  },
-  "areaServed": ["Lagos", "Ibadan", "Abuja", "Port Harcourt", "Kano", "Benin City", "Enugu", "Onitsha", "Kaduna"]
-}
+<script>
+/* Single source for the rate table, calculator and chart. AED, excl. VAT. */
+window.RATES = {
+  dubai:    {label:"Within Dubai", base:35,  perKg:4,  transit:"Same day (book by 2pm)"},
+  sharjah:  {label:"Sharjah / Ajman", base:45, perKg:5, transit:"Next working day"},
+  abudhabi: {label:"Abu Dhabi / Al Ain", base:55, perKg:6, transit:"Next working day"},
+  northern: {label:"RAK / Fujairah / UAQ", base:65, perKg:7, transit:"1–2 working days"},
+  oman:     {label:"Oman (Muscat)", base:140, perKg:16, transit:"2–3 working days"},
+  qatar:    {label:"Qatar (Doha)", base:165, perKg:20, transit:"2–4 working days"},
+  bahrain:  {label:"Bahrain (Manama)", base:175, perKg:22, transit:"2–4 working days"},
+  saudi:    {label:"Saudi Arabia (Riyadh)", base:180, perKg:22, transit:"3–5 working days"},
+  kuwait:   {label:"Kuwait City", base:190, perKg:24, transit:"3–5 working days"}
+};
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"DuneLink Logistics","telephone":"+971501234568","email":"ops@dunelink.example","address":{"@type":"PostalAddress","streetAddress":"Al Quoz Industrial Area 3","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":["Dubai","Sharjah","Abu Dhabi","Saudi Arabia","Qatar","Oman","Kuwait","Bahrain"],"currenciesAccepted":"AED","openingHours":"Mo-Sa 08:00-20:00"}</script>
 </head>
-<body id="top">
-<a class="skip-link" href="#main">Skip to main content</a>
+<body>
+<a class="skip" href="#calculator">Skip to rate calculator</a>
+<header class="site-head">
+<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">DL</span><span>DuneLink<small>Logistics · Dubai</small></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav" data-menu-btn>Menu</button>
+<nav id="nav" class="nav" aria-label="Main"><a href="#routes">Routes</a><a href="#calculator">Rates</a><a href="#services">Services</a><a href="#warehouse">Warehousing</a><a href="#faq">Questions</a><a class="nav-cta" href="#quote">Get a quote</a></nav>
+</header>
+<main id="top">
 
-<div class="doc-strip">
-  <div class="wrap doc-strip-inner">
-    <span class="doc-ref">DEPOT — APAPA, LAGOS</span>
-    <span data-config="hours">Depot: Mon–Sat 7am–7pm. Dispatch cut-off 3pm for same-day Lagos.</span>
-    <a data-config="phone" data-config-href="phone" href="#">Call us</a>
-  </div>
+<section class="hero">
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Al Quoz hub · Jebel Ali cross-dock</p>
+<h1>Parcels across Dubai today. Freight across the GCC this week.</h1>
+<p class="lede">Same-day courier in Dubai if you book by 2pm, next working day to Sharjah and Abu Dhabi, and consolidated road freight to Saudi, Qatar, Oman, Kuwait and Bahrain — at published AED rates.</p>
+<div class="hero-actions"><a class="btn shimmer" href="#calculator">Estimate my shipment</a>
+<a class="btn btn-ghost magnetic" data-wa-link href="https://wa.me/971501234568" target="_blank" rel="noopener">WhatsApp dispatch</a></div>
+<ul class="hero-facts"><li><strong>2pm</strong> same-day cut-off, Sat–Thu</li><li><strong data-ticker="9">9</strong> rate zones below</li><li>Cash on delivery available in the UAE</li></ul>
+</div>
+<figure class="hero-media">
+<img src="https://images.pexels.com/photos/6169178/pexels-photo-6169178.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Courier wheeling boxed goods to a van at the loading bay" width="1200" height="800" fetchpriority="high">
+<figcaption>Loading for the afternoon Dubai run. Book by 2pm and your parcel is on a van like this one.</figcaption>
+</figure>
+</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Deira</span><span>Business Bay</span><span>Jebel Ali</span><span>DIP</span><span>Sharjah Industrial</span><span>Abu Dhabi</span><span>Al Ain</span><span>Ras Al Khaimah</span><span>Riyadh</span><span>Doha</span><span>Muscat</span><span>Kuwait City</span><span>Manama</span><span>Deira</span><span>Business Bay</span><span>Jebel Ali</span><span>DIP</span><span>Sharjah Industrial</span><span>Abu Dhabi</span><span>Al Ain</span><span>Ras Al Khaimah</span><span>Riyadh</span><span>Doha</span><span>Muscat</span><span>Kuwait City</span><span>Manama</span></div></div>
+
+<section class="wrap section" id="routes" aria-labelledby="routes-h">
+<div class="sec-head"><p class="eyebrow">Route map</p><h2 id="routes-h">One hub in Al Quoz, nine rate zones</h2>
+<p>Schematic, not to scale. UAE runs leave daily Saturday to Thursday; GCC consolidations leave Jebel Ali on Sunday, Tuesday and Thursday evenings.</p></div>
+<div class="map-card beam">
+<svg class="route-map" viewBox="0 0 800 420" role="img" aria-label="Schematic route map from the Al Quoz hub in Dubai to UAE cities and GCC capitals" data-route-map>
+<defs><linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#ff6b1a"/><stop offset="1" stop-color="#ffb25e"/></linearGradient></defs>
+<g class="routes" fill="none" stroke="url(#beamg)" stroke-width="2">
+<path id="r-jebel" d="M340 225 Q295 255 252 262"/><path id="r-sharjah" d="M340 225 Q385 185 405 150"/>
+<path id="r-abudhabi" d="M340 225 Q265 285 205 305"/><path id="r-rak" d="M340 225 Q425 155 465 92"/>
+<path id="r-riyadh" d="M340 225 Q200 160 92 118"/><path id="r-doha" d="M340 225 Q285 130 252 66"/>
+<path id="r-muscat" d="M340 225 Q470 285 565 305"/><path id="r-kuwait" d="M340 225 Q215 105 122 44"/>
+<path id="r-manama" d="M340 225 Q255 135 196 78"/>
+</g>
+<g class="pulses" fill="#ffd9ae">
+<circle r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#r-sharjah"/></animateMotion></circle>
+<circle r="4"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#r-abudhabi"/></animateMotion></circle>
+<circle r="4"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#r-riyadh"/></animateMotion></circle>
+<circle r="4"><animateMotion dur="5.2s" repeatCount="indefinite"><mpath href="#r-doha"/></animateMotion></circle>
+<circle r="4"><animateMotion dur="5.6s" repeatCount="indefinite"><mpath href="#r-muscat"/></animateMotion></circle>
+<circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#r-jebel"/></animateMotion></circle>
+</g>
+<g class="nodes" font-family="IBM Plex Mono,monospace" font-size="13">
+<g><circle cx="340" cy="225" r="9" class="hub"/><text x="340" y="252" text-anchor="middle" class="hub-label">AL QUOZ HUB</text></g>
+<g><circle cx="252" cy="262" r="5"/><text x="252" y="288" text-anchor="middle">Jebel Ali</text></g>
+<g><circle cx="405" cy="150" r="5"/><text x="405" y="136" text-anchor="middle">Sharjah</text></g>
+<g><circle cx="205" cy="305" r="5"/><text x="205" y="331" text-anchor="middle">Abu Dhabi</text></g>
+<g><circle cx="465" cy="92" r="5"/><text x="465" y="78" text-anchor="middle">RAK</text></g>
+<g><circle cx="92" cy="118" r="5"/><text x="92" y="104" text-anchor="middle">Riyadh</text></g>
+<g><circle cx="252" cy="66" r="5"/><text x="252" y="52" text-anchor="middle">Doha</text></g>
+<g><circle cx="565" cy="305" r="5"/><text x="565" y="331" text-anchor="middle">Muscat</text></g>
+<g><circle cx="122" cy="44" r="5"/><text x="122" y="30" text-anchor="middle">Kuwait</text></g>
+<g><circle cx="196" cy="78" r="4"/><text x="160" y="70" text-anchor="middle">Manama</text></g>
+</g></svg>
+<ul class="map-legend"><li><span class="dot dot-hub"></span>Hub / cross-dock</li><li><span class="dot"></span>Daily UAE run</li><li>GCC departures Sun · Tue · Thu</li><li>Friday: no departures (UAE weekend)</li></ul>
+</div>
+</section>
+
+<section class="wrap section" id="calculator" aria-labelledby="calc-h">
+<div class="sec-head"><p class="eyebrow">Published rates</p><h2 id="calc-h">Estimate it before you message us</h2>
+<p>Base rate covers the first kilogram. Extra parcels AED 12 each. 5% VAT added at the end. This is an estimate from the table below — the confirmed price is what dispatch quotes on WhatsApp after seeing dimensions.</p></div>
+
+<div class="calc-grid">
+<div class="calc beam" x-data="{dest:'dubai',kg:5,parcels:1,service:'standard',
+  get r(){return window.RATES[this.dest]},
+  get mult(){return this.service==='express'?1.6:this.service==='economy'?0.85:1},
+  get subtotal(){return (this.r.base + Math.max(0,this.kg-1)*this.r.perKg + Math.max(0,this.parcels-1)*12) * this.mult},
+  get total(){return this.subtotal*1.05},
+  fmt(n){return 'AED '+n.toLocaleString('en-AE',{minimumFractionDigits:2,maximumFractionDigits:2})}}">
+<form class="calc-form" @submit.prevent>
+<label>Destination
+<select x-model="dest">
+<option value="dubai">Within Dubai</option><option value="sharjah">Sharjah / Ajman</option>
+<option value="abudhabi">Abu Dhabi / Al Ain</option><option value="northern">RAK / Fujairah / UAQ</option>
+<option value="oman">Oman (Muscat)</option><option value="qatar">Qatar (Doha)</option>
+<option value="bahrain">Bahrain (Manama)</option><option value="saudi">Saudi Arabia (Riyadh)</option>
+<option value="kuwait">Kuwait City</option></select></label>
+<label>Weight: <output x-text="kg+' kg'">5 kg</output>
+<input type="range" min="1" max="100" step="1" x-model.number="kg"></label>
+<div class="form-row">
+<label>Exact weight (kg)<input type="number" min="1" max="1000" x-model.number="kg"></label>
+<label>Parcels<input type="number" min="1" max="50" x-model.number="parcels"></label></div>
+<label>Service
+<select x-model="service">
+<option value="standard">Standard</option>
+<option value="express">Express / priority (×1.6)</option>
+<option value="economy">Economy consolidation (×0.85, GCC)</option></select></label>
+</form>
+<div class="calc-out" aria-live="polite">
+<p class="calc-label">Estimated total incl. 5% VAT</p>
+<p class="calc-total" x-text="fmt(total)">AED 53.55</p>
+<p class="calc-detail"><span x-text="r.label">Within Dubai</span> · <span x-text="kg+' kg'">5 kg</span> · <span x-text="parcels+' parcel(s)'">1 parcel(s)</span><br>
+Transit: <strong x-text="r.transit">Same day (book by 2pm)</strong><br>
+<span x-text="'Base AED '+r.base+' incl. first kg, then AED '+r.perKg+'/kg'">Base AED 35 incl. first kg, then AED 4/kg</span></p>
+<a class="btn shimmer" href="#quote" data-quote-link>Book this shipment</a>
+</div>
 </div>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="TransRoute Logistics — home">
-      <span class="brand-name" data-config="businessName">TransRoute Logistics</span>
-      <span class="brand-sub">Dispatch · Haulage · Warehousing</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span class="nav-toggle-label">Menu</span>
-      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
-    </button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#rates">Rates</a>
-      <a href="#coverage">Coverage</a>
-      <a href="#how">How it works</a>
-      <a class="nav-cta" href="#quote">Get a quote</a>
-    </nav>
-  </div>
-</header>
+<div class="chart-card">
+<h3>What 5 kg costs, zone by zone</h3>
+<p class="note">Standard service, one parcel, incl. VAT — drawn from the same rate table as the calculator.</p>
+<div class="chart-box"><canvas id="rateChart" role="img" aria-label="Bar chart of the cost of shipping five kilograms to each zone"></canvas></div>
+<noscript><p class="note">Chart needs JavaScript; the table below has the same numbers.</p></noscript>
+</div>
+</div>
 
-<main id="main" tabindex="-1">
+<div class="table-scroll"><table class="rates">
+<caption>Rate table — AED, excluding VAT. Base includes first kilogram.</caption>
+<thead><tr><th scope="col">Destination</th><th scope="col">Base (1 kg)</th><th scope="col">Each extra kg</th><th scope="col">5 kg incl. VAT</th><th scope="col">Transit</th></tr></thead>
+<tbody>
+<tr><td>Within Dubai</td><td>35</td><td>4</td><td>53.55</td><td>Same day, book by 2pm</td></tr>
+<tr><td>Sharjah / Ajman</td><td>45</td><td>5</td><td>68.25</td><td>Next working day</td></tr>
+<tr><td>Abu Dhabi / Al Ain</td><td>55</td><td>6</td><td>82.95</td><td>Next working day</td></tr>
+<tr><td>RAK / Fujairah / UAQ</td><td>65</td><td>7</td><td>97.65</td><td>1–2 working days</td></tr>
+<tr><td>Oman (Muscat)</td><td>140</td><td>16</td><td>214.20</td><td>2–3 working days</td></tr>
+<tr><td>Qatar (Doha)</td><td>165</td><td>20</td><td>257.25</td><td>2–4 working days</td></tr>
+<tr><td>Bahrain (Manama)</td><td>175</td><td>22</td><td>276.15</td><td>2–4 working days</td></tr>
+<tr><td>Saudi Arabia (Riyadh)</td><td>180</td><td>22</td><td>281.40</td><td>3–5 working days</td></tr>
+<tr><td>Kuwait City</td><td>190</td><td>24</td><td>300.30</td><td>3–5 working days</td></tr>
+</tbody></table></div>
+<p class="note">Volumetric weight applies to bulky parcels (L×W×H cm ÷ 5000). GCC prices exclude destination customs duties and taxes, which the receiver pays unless you ask us to quote DDP. Dedicated van within Dubai: AED 220 for up to 3 hours.</p>
+</section>
 
-  <section class="intro wrap" aria-labelledby="intro-title">
-    <div class="intro-grid">
-      <div>
-        <p class="kicker"><span class="kicker-block" aria-hidden="true"></span>Apapa depot — Lagos &amp; interstate routes</p>
-        <h1 id="intro-title">We move it, and we can tell you <span class="h-accent">where it is.</span></h1>
-        <p class="lede">Same-day dispatch across Lagos, trucks on the Abuja, Port Harcourt and Kano routes every week, and pallet space in our Apapa warehouse. Every job gets a waybill number; send it to us on WhatsApp and we will tell you exactly where your goods are.</p>
-        <p class="intro-actions">
-          <a class="btn btn-primary" href="#quote">Get a quote</a>
-          <a class="btn btn-plain" href="#rates">See the rate table</a>
-        </p>
-      </div>
-      <figure class="intro-photo">
-        <img src="https://images.pexels.com/photos/6169178/pexels-photo-6169178.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A depot worker wheeling boxed goods to a van outside the warehouse" width="1600" height="1067" fetchpriority="high">
-        <figcaption><span class="fig-ref">TR—DEPOT</span> Loading at Apapa before the day&rsquo;s dispatch.</figcaption>
-      </figure>
-    </div>
+<section class="wrap section" id="services" aria-labelledby="svc-h">
+<div class="sec-head"><p class="eyebrow">Services</p><h2 id="svc-h">What the vans and trucks actually do</h2></div>
+<div class="bento">
+<article class="bento-card spot"><p class="mono">SVC—01</p><h3>Same-day Dubai courier</h3><p>Book by 2pm Saturday to Thursday, delivered by 9pm. Documents to DIFC, parts to Jebel Ali, e-commerce orders to JVC — one flat zone rate, no surge pricing.</p><p class="price-line">From AED 35 + VAT</p></article>
+<article class="bento-card spot"><p class="mono">SVC—02</p><h3>UAE next-day &amp; COD</h3><p>Sharjah, Ajman, Abu Dhabi and Al Ain next working day; northern emirates in 1–2. Cash on delivery collected and remitted to your bank account twice a week.</p><p class="price-line">From AED 45 + VAT</p></article>
+<article class="bento-card spot"><p class="mono">SVC—03</p><h3>GCC road freight</h3><p>Consolidated departures from Jebel Ali Sunday, Tuesday and Thursday evenings. We prepare the export declaration; you get the truck number and border-crossing updates on WhatsApp.</p><p class="price-line">From AED 140 + VAT</p></article>
+<article class="bento-card bento-wide spot">
+<figure><img src="https://images.pexels.com/photos/6407553/pexels-photo-6407553.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Delivery van loaded with labelled cardboard boxes" loading="lazy" width="900" height="600"></figure>
+<div><p class="mono">SVC—04</p><h3>Dedicated van &amp; multi-drop</h3><p>A van and driver for your route only — retail restocking, event kit, office moves within Dubai. AED 220 for up to 3 hours, AED 60 per extra hour, fuel and Salik included.</p></div>
+</article>
+</div>
+</section>
 
-    <ul class="route-strip reveal" aria-label="Interstate departure days">
-      <li><span class="route-code">LOS → IB</span><span class="route-days">Daily</span></li>
-      <li><span class="route-code">LOS → ABJ</span><span class="route-days">Mon · Wed · Fri</span></li>
-      <li><span class="route-code">LOS → PH</span><span class="route-days">Tue · Fri</span></li>
-      <li><span class="route-code">LOS → BEN</span><span class="route-days">Tue · Thu · Sat</span></li>
-      <li><span class="route-code">LOS → KAN</span><span class="route-days">Thu</span></li>
-    </ul>
+<section class="wrap section" id="warehouse" aria-labelledby="wh-h">
+<div class="sec-head"><p class="eyebrow">Warehousing</p><h2 id="wh-h">Storage in Al Quoz, fulfilment if you want it</h2>
+<p>Pallet storage from AED 140 per pallet per month, pick-and-pack from AED 6 per order plus courier rate. Stock counts shared on a sheet you can check any time — no portal login to forget.</p></div>
+<div class="photo-row">
+<figure class="spot"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=75" alt="Warehouse floor stacked with parcels ready for dispatch" loading="lazy" width="900" height="600"><figcaption>Parcel staging before the evening sort.</figcaption></figure>
+<figure class="spot"><img src="https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Forklift moving palletised goods inside the warehouse" loading="lazy" width="900" height="600"><figcaption>Forklift loading included with pallet storage.</figcaption></figure>
+<figure class="spot"><img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=75" alt="Tall racking aisle in a distribution warehouse" loading="lazy" width="900" height="600"><figcaption>Racked pallet positions, Al Quoz Industrial 3.</figcaption></figure>
+</div>
+<figure class="wide-photo"><img src="https://images.pexels.com/photos/2800121/pexels-photo-2800121.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Truck trailers parked in rows at a freight yard, seen from above" loading="lazy" width="1600" height="900">
+<figcaption>GCC trailers staged for the Thursday evening departure from Jebel Ali.</figcaption></figure>
+</section>
 
-    <dl class="intro-facts reveal">
-      <div><dt>Depot</dt><dd data-config="address">Warehouse 7, Burma Road, Apapa, Lagos</dd></div>
-      <div><dt>Phone</dt><dd><a data-config="phone" data-config-href="phone" href="#">Call us</a></dd></div>
-      <div><dt>Email</dt><dd><a data-config="email" data-config-href="email" href="mailto:dispatch@transroute.example.ng">dispatch@transroute.example.ng</a></dd></div>
-      <div><dt>Hours</dt><dd data-config="hours">Depot: Mon–Sat 7am–7pm. Dispatch cut-off 3pm for same-day Lagos.</dd></div>
-    </dl>
-  </section>
+<section class="band" aria-labelledby="how-h"><div class="wrap section">
+<div class="sec-head"><p class="eyebrow">How it runs</p><h2 id="how-h">From WhatsApp message to proof of delivery</h2></div>
+<ol class="steps">
+<li><strong>1 · Book</strong><p>Send pickup and drop-off areas, weight and a photo of the parcel on WhatsApp. Dispatch confirms price and a pickup window.</p></li>
+<li><strong>2 · Pickup</strong><p>Driver collects, weighs and labels at your door. You get the waybill number before the van leaves.</p></li>
+<li><strong>3 · Sort &amp; linehaul</strong><p>Parcels are scanned at Al Quoz; GCC freight consolidates at Jebel Ali for the next departure.</p></li>
+<li><strong>4 · Delivery</strong><p>Receiver signs or shares the delivery code. Photo proof of delivery comes back to you on WhatsApp the same evening.</p></li>
+</ol></div></section>
 
-  <section id="services" class="section wrap" aria-labelledby="services-title">
-    <div class="section-head reveal">
-      <p class="section-ref">Section 01</p>
-      <h2 id="services-title">Services</h2>
-    </div>
-    <ol class="service-rows">
-      <li class="reveal">
-        <span class="row-ref">S-01</span>
-        <div>
-          <h3>Same-day Lagos dispatch</h3>
-          <p>Motorcycle and van dispatch across Lagos for documents, parcels and shop deliveries. Book before 3pm and it is delivered the same day; after 3pm it goes first thing next morning. The rider calls the receiver on arrival — no “come and meet me at the junction” unless the estate gate requires it.</p>
-        </div>
-        <span class="row-note">From ₦3,500</span>
-      </li>
-      <li class="reveal">
-        <span class="row-ref">S-02</span>
-        <div>
-          <h3>Interstate haulage</h3>
-          <p>Shared loads and dedicated trucks to Abuja, Port Harcourt, Kano, Ibadan and Benin City. Palletised goods, building materials, generators, furniture and shop stock. We weigh and measure at the depot in front of you, and the waybill shows both figures.</p>
-        </div>
-        <span class="row-note">Per kg / per trip</span>
-      </li>
-      <li class="reveal">
-        <span class="row-ref">S-03</span>
-        <div>
-          <h3>Warehousing</h3>
-          <p>Pallet and floor space in Apapa, five minutes from the port gates. Short-term holding for cleared containers, overflow stock for traders, and pick-and-pack for sellers who dispatch with us. Stock counts sent on WhatsApp every Friday.</p>
-        </div>
-        <span class="row-note">Per pallet / month</span>
-      </li>
-      <li class="reveal">
-        <span class="row-ref">S-04</span>
-        <div>
-          <h3>Clearing support</h3>
-          <p>We work alongside licensed clearing agents at Apapa and Tin Can: haulage from the terminal, examination support, and delivery to your warehouse once your container is released. We do not clear goods ourselves and will not quote you a duty figure — that is your agent’s job.</p>
-        </div>
-        <span class="row-note">On request</span>
-      </li>
-    </ol>
-    <div class="photo-row">
-      <figure class="reveal">
-        <img src="https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A forklift moving palletised goods inside the warehouse" loading="lazy" width="1200" height="800">
-        <figcaption><span class="fig-ref">TR—WH</span> Pallet storage at Burma Road; forklift loading included.</figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="https://images.pexels.com/photos/5025639/pexels-photo-5025639.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Staff checking stacked parcels in at the warehouse" loading="lazy" width="900" height="600">
-        <figcaption><span class="fig-ref">TR—DSP</span> Parcels are checked in and counted before dispatch.</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="wrap section book" id="quote" aria-labelledby="quote-h">
+<div class="book-copy"><p class="eyebrow">Quote &amp; booking</p><h2 id="quote-h">Get a confirmed price</h2>
+<p>Fill this in and it opens WhatsApp with the shipment details ready. Dispatch replies Sat–Thu, 8am–8pm. For same-day Dubai, message before 2pm.</p>
+<ul class="contact-list">
+<li>Hub: <span data-config="address">Al Quoz Industrial Area 3, Dubai</span></li>
+<li>Phone / WhatsApp: <a data-config="phone" href="tel:+971501234568">+971 50 123 4568</a></li>
+<li>Email: <a data-config="email" href="mailto:ops@dunelink.example">ops@dunelink.example</a></li>
+<li><span data-config="hours">Sat–Thu 8am–8pm · Friday closed</span></li></ul></div>
+<form class="form" data-wa-form>
+<label>Your name / company<input name="name" required autocomplete="name" placeholder="e.g. Sara — Bloom Cosmetics LLC"></label>
+<div class="form-row">
+<label>Pickup area<input name="pickup" required placeholder="e.g. Al Quoz 3, Dubai"></label>
+<label>Delivery area / city<input name="dropoff" required placeholder="e.g. Al Majaz, Sharjah"></label></div>
+<div class="form-row">
+<label>Weight (kg)<input type="number" name="kg" min="0.1" step="0.1" placeholder="5"></label>
+<label>Parcels<input type="number" name="parcels" min="1" placeholder="1"></label></div>
+<label>Service<select name="service"><option>Same-day Dubai</option><option>UAE next-day</option><option>GCC freight</option><option>Dedicated van</option><option>Warehousing / fulfilment</option></select></label>
+<label>What is inside?<textarea name="notes" rows="3" placeholder="Contents, dimensions, fragile or not, COD amount if any…"></textarea></label>
+<button class="btn shimmer" type="submit">Send on WhatsApp</button>
+<p class="form-note">Opens WhatsApp with your message filled in. Nothing is sent until you press send there.</p>
+</form></section>
 
-  <section id="rates" class="section section-tint" aria-labelledby="rates-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="section-ref">Section 02</p>
-        <div class="section-head-row">
-          <h2 id="rates-title">Rate table</h2>
-          <p>Guide rates for standard goods. The final figure depends on weight, volume and the exact addresses — the quote form below gets you a firm price before we collect anything.</p>
-        </div>
-      </div>
-      <div class="table-scroll reveal" tabindex="0" role="region" aria-label="Rate table">
-        <table>
-          <caption class="visually-hidden">Guide rates for Lagos dispatch, interstate haulage and warehousing, in naira.</caption>
-          <thead>
-            <tr><th scope="col">Route / service</th><th scope="col">Basis</th><th scope="col" class="num">Rate</th><th scope="col">Transit</th></tr>
-          </thead>
-          <tbody>
-            <tr class="group-row"><th scope="rowgroup" colspan="4">Lagos dispatch</th></tr>
-            <tr>
-              <th scope="row">Lagos mainland <span class="row-sub">Ikeja, Surulere, Yaba, Apapa</span></th>
-              <td data-label="Basis">Per trip, up to 5 kg</td>
-              <td class="num" data-label="Rate"><span class="from">from</span> ₦3,500</td>
-              <td data-label="Transit"><span class="chip chip-fast">Same day</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Lagos Island &amp; Lekki–Ajah</th>
-              <td data-label="Basis">Per trip, up to 5 kg</td>
-              <td class="num" data-label="Rate"><span class="from">from</span> ₦5,000</td>
-              <td data-label="Transit"><span class="chip chip-fast">Same day</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Extra weight, Lagos dispatch</th>
-              <td data-label="Basis">Per additional kg</td>
-              <td class="num" data-label="Rate">₦400</td>
-              <td data-label="Transit"><span class="dash" aria-hidden="true">—</span></td>
-            </tr>
-            <tr class="group-row"><th scope="rowgroup" colspan="4">Interstate — shared loads</th></tr>
-            <tr>
-              <th scope="row"><span class="route-code">LOS → IB</span> Lagos → Ibadan</th>
-              <td data-label="Basis">Per kg, shared load</td>
-              <td class="num" data-label="Rate">₦250<span class="per"> /kg</span></td>
-              <td data-label="Transit"><span class="chip">Next day</span></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="route-code">LOS → ABJ</span> Lagos → Abuja</th>
-              <td data-label="Basis">Per kg, shared load</td>
-              <td class="num" data-label="Rate">₦450<span class="per"> /kg</span></td>
-              <td data-label="Transit"><span class="chip">2–3 days</span></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="route-code">LOS → PH</span> Lagos → Port Harcourt</th>
-              <td data-label="Basis">Per kg, shared load</td>
-              <td class="num" data-label="Rate">₦500<span class="per"> /kg</span></td>
-              <td data-label="Transit"><span class="chip">2–3 days</span></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="route-code">LOS → KAN</span> Lagos → Kano</th>
-              <td data-label="Basis">Per kg, shared load</td>
-              <td class="num" data-label="Rate">₦650<span class="per"> /kg</span></td>
-              <td data-label="Transit"><span class="chip">3–4 days</span></td>
-            </tr>
-            <tr class="group-row"><th scope="rowgroup" colspan="4">Dedicated &amp; storage</th></tr>
-            <tr>
-              <th scope="row">Dedicated 5-tonne truck, Lagos → Abuja</th>
-              <td data-label="Basis">Per trip</td>
-              <td class="num" data-label="Rate"><span class="from">from</span> ₦850,000</td>
-              <td data-label="Transit"><span class="chip">2 days</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Warehousing, Apapa</th>
-              <td data-label="Basis">Per pallet space / month</td>
-              <td class="num" data-label="Rate">₦35,000</td>
-              <td data-label="Transit"><span class="dash" aria-hidden="true">—</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note reveal"><strong>Minimum charge</strong> on interstate shared loads is ₦10,000. Fragile and high-value goods are charged on declared value; tell us what it is worth and we will price the cover into the quote rather than argue about it later.</p>
-    </div>
-  </section>
-
-  <section id="coverage" class="section wrap" aria-labelledby="coverage-title">
-    <div class="section-head reveal">
-      <p class="section-ref">Section 03</p>
-      <h2 id="coverage-title">Coverage</h2>
-    </div>
-    <div class="coverage-grid">
-      <div class="reveal">
-        <h3 class="coverage-title">Lagos dispatch zones</h3>
-        <ul class="route-list">
-          <li><span class="route-name">Apapa &amp; Ajegunle</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone A</span></li>
-          <li><span class="route-name">Surulere, Yaba, Ebute Metta</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone A</span></li>
-          <li><span class="route-name">Ikeja, Maryland, Ogba</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone B</span></li>
-          <li><span class="route-name">Lagos Island, Victoria Island, Ikoyi</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone B</span></li>
-          <li><span class="route-name">Lekki Phase 1 to Ajah</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone C</span></li>
-          <li><span class="route-name">Ikorodu, Badagry, Epe</span><span class="leader" aria-hidden="true"></span><span class="zone zone-alt">Next day</span></li>
-        </ul>
-      </div>
-      <div class="reveal">
-        <h3 class="coverage-title">Interstate routes</h3>
-        <ul class="route-list">
-          <li><span class="route-name"><span class="route-code">LOS → IB</span> Lagos → Ibadan</span><span class="leader" aria-hidden="true"></span><span class="zone">Daily</span></li>
-          <li><span class="route-name"><span class="route-code">LOS → BEN</span> Lagos → Benin City</span><span class="leader" aria-hidden="true"></span><span class="zone">Tue, Thu, Sat</span></li>
-          <li><span class="route-name"><span class="route-code">LOS → ABJ</span> Lagos → Abuja</span><span class="leader" aria-hidden="true"></span><span class="zone">Mon, Wed, Fri</span></li>
-          <li><span class="route-name"><span class="route-code">LOS → PH</span> Lagos → Port Harcourt</span><span class="leader" aria-hidden="true"></span><span class="zone">Tue, Fri</span></li>
-          <li><span class="route-name">Lagos → Enugu &amp; Onitsha</span><span class="leader" aria-hidden="true"></span><span class="zone">Wed, Sat</span></li>
-          <li><span class="route-name">Lagos → Kano &amp; Kaduna</span><span class="leader" aria-hidden="true"></span><span class="zone">Thu</span></li>
-        </ul>
-        <p class="coverage-note">Departures leave the depot in the evening. Goods for a route must be checked in by <strong>4pm</strong> on the departure day.</p>
-      </div>
-    </div>
-    <figure class="wide-photo reveal">
-      <img src="https://images.pexels.com/photos/2800121/pexels-photo-2800121.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Interstate truck trailers parked in rows at the depot, seen from above" loading="lazy" width="1200" height="800">
-      <figcaption><span class="fig-ref">TR—FLEET</span> The depot yard, with interstate trailers parked in rows.</figcaption>
-    </figure>
-  </section>
-
-  <section id="how" class="section section-dark" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="section-ref ref-light">Section 04</p>
-        <h2 id="how-title">How it works</h2>
-      </div>
-      <ol class="steps">
-        <li class="reveal">
-          <span class="step-num">01</span>
-          <div>
-            <h3>Book</h3>
-            <p>Send the quote form below, or WhatsApp us the pickup address, destination, what the item is and roughly what it weighs. We reply with a firm price and a pickup window.</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="step-num">02</span>
-          <div>
-            <h3>Pickup and waybill</h3>
-            <p>Our rider or driver collects, checks the goods with you, and issues a waybill number on the spot. That number is your receipt and your tracking reference — keep the photo of it we send you.</p>
-          </div>
-        </li>
-        <li class="reveal">
-          <span class="step-num">03</span>
-          <div>
-            <h3>Track by waybill number</h3>
-            <p>Message us the waybill number on WhatsApp at any point and we reply with where the goods are: collected, loaded, on the road, arrived at the destination depot, or out for delivery. The receiver gets a call before final delivery.</p>
-          </div>
-        </li>
-      </ol>
-      <ul class="track-states reveal" aria-label="Waybill tracking states">
-        <li>Collected</li>
-        <li>Loaded</li>
-        <li>On the road</li>
-        <li>Arrived at depot</li>
-        <li>Out for delivery</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="quote" class="section wrap" aria-labelledby="quote-title">
-    <div class="form-grid">
-      <div class="reveal">
-        <p class="section-ref">Section 05</p>
-        <h2 id="quote-title">Request a quote</h2>
-        <p class="form-intro">Fill in the waybill-style form and it opens WhatsApp with the details ready to send. We reply with a firm price during depot hours; nothing is collected until you accept the quote.</p>
-        <p class="form-intro">Moving a full load, or shipping every week? Call <a data-config="phone" data-config-href="phone" href="#">Call us</a> and ask for the operations desk.</p>
-        <p class="note">For a tracking enquiry, just WhatsApp us your <strong>waybill number</strong> — no form needed.</p>
-      </div>
-      <form id="quote-form" class="form reveal" novalidate>
-        <div class="form-head">
-          <p class="form-title">Quote request</p>
-          <p class="form-ref" aria-hidden="true">FORM TR-Q1 · APAPA</p>
-        </div>
-        <div class="field">
-          <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-from">Pickup from <span class="label-sub">(area &amp; city)</span> <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-from" name="from" type="text" placeholder="e.g. Alaba Market, Lagos" required>
-          </div>
-          <div class="field">
-            <label for="f-to">Deliver to <span class="label-sub">(area &amp; city)</span> <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-to" name="to" type="text" placeholder="e.g. Wuse 2, Abuja" required>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-item">What is the item? <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-item" name="item" type="text" placeholder="e.g. 10 cartons of shoes" required>
-          </div>
-          <div class="field">
-            <label for="f-weight">Approx. weight <span class="req" aria-hidden="true">*</span></label>
-            <select id="f-weight" name="weight" required aria-describedby="f-weight-hint">
-              <option value="">Choose one</option>
-              <option>Under 5 kg</option>
-              <option>5 – 20 kg</option>
-              <option>20 – 100 kg</option>
-              <option>100 – 500 kg</option>
-              <option>Over 500 kg / full load</option>
-            </select>
-            <p class="hint" id="f-weight-hint">A rough figure is fine — we weigh at pickup.</p>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-date">Preferred pickup date <span class="optional">(optional)</span></label>
-            <input id="f-date" name="date" type="date">
-          </div>
-          <div class="field">
-            <label for="f-service">Service</label>
-            <select id="f-service" name="service">
-              <option>Same-day Lagos dispatch</option>
-              <option>Interstate haulage (shared load)</option>
-              <option>Dedicated truck</option>
-              <option>Warehousing</option>
-              <option>Clearing support / port haulage</option>
-              <option>Not sure — advise me</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-notes">Notes <span class="label-sub">(fragile, value, access, timing)</span></label>
-          <textarea id="f-notes" name="notes" rows="3" placeholder="e.g. Fragile — glassware. Declared value ₦400,000. Gate closes 6pm."></textarea>
-        </div>
-        <p class="form-error" id="form-error" role="alert" hidden></p>
-        <button class="btn btn-primary btn-block" type="submit">Send quote request on WhatsApp</button>
-        <p class="form-note">Opens WhatsApp with the details filled in. Nothing is sent until you press send there.</p>
-      </form>
-    </div>
-  </section>
-
+<section class="wrap section" id="faq" aria-labelledby="faq-h">
+<div class="sec-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Before you book</h2></div>
+<div class="faq">
+<details><summary>What is the same-day cut-off?</summary><p>2pm, Saturday to Thursday, for delivery by 9pm within Dubai. After 2pm we can usually still do an express run at the express rate — ask dispatch. Friday there are no departures, in line with the UAE weekend.</p></details>
+<details><summary>How is volumetric weight worked out?</summary><p>Length × width × height in centimetres, divided by 5000. We charge on whichever is higher, actual or volumetric. Send dimensions with your booking and the quote will already include it.</p></details>
+<details><summary>Who pays customs on GCC shipments?</summary><p>By default the receiver pays destination duties and taxes. If you want one all-in price for your customer, ask for a DDP quote before the truck leaves.</p></details>
+<details><summary>Do you collect cash on delivery?</summary><p>Yes, within the UAE. COD amounts are remitted to your bank account on Mondays and Thursdays, with a statement listing every waybill.</p></details>
+</div></section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <p class="footer-name" data-config="businessName">TransRoute Logistics</p>
-      <p class="footer-tag">Dispatch · Haulage · Warehousing</p>
-      <p data-config="address">Warehouse 7, Burma Road, Apapa, Lagos</p>
-    </div>
-    <div>
-      <h3 class="footer-head">Contact</h3>
-      <p><a data-config="phone" data-config-href="phone" href="#">Call us</a></p>
-      <p><a data-config="email" data-config-href="email" href="mailto:dispatch@transroute.example.ng">dispatch@transroute.example.ng</a></p>
-      <p data-config="hours">Depot: Mon–Sat 7am–7pm. Dispatch cut-off 3pm for same-day Lagos.</p>
-    </div>
-    <div>
-      <h3 class="footer-head">Explore</h3>
-      <nav aria-label="Footer">
-        <a href="#services">Services</a>
-        <a href="#rates">Rates</a>
-        <a href="#coverage">Coverage</a>
-        <a href="#how">How it works</a>
-        <a href="#quote">Get a quote</a>
-      </nav>
-    </div>
-  </div>
-  <div class="wrap footer-base">
-    <p>© <span data-year>2026</span> <span data-config="businessName">TransRoute Logistics</span>. Rates are guides; the confirmed quote is the price you pay.</p>
-    <p>Photography via Pexels.</p>
-  </div>
-</footer>
-
-<a class="wa-float" data-wa-link data-wa-message="Hello TransRoute Logistics, I would like a delivery quote." href="#" target="_blank" rel="noopener" aria-label="Message TransRoute Logistics on WhatsApp">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
-  <span>WhatsApp us</span>
-</a>
-
-<script src="script.js"></script>
-</body>
-</html>
+<footer class="footer"><div class="wrap footer-grid">
+<div><p class="brand-foot">DuneLink Logistics</p><p>Al Quoz Industrial Area 3, Dubai, UAE<br>Cross-dock: Jebel Ali Free Zone</p></div>
+<div><p><a data-config="phone" href="tel:+971501234568">+971 50 123 4568</a><br><a data-config="email" href="mailto:ops@dunelink.example">ops@dunelink.example</a></p></div>
+<p class="credits">Photography: Pexels and Unsplash. Rates are sample copy for this template — replace with your live tariff and trade licence details before publishing.</p>
+</div></footer>
+<a class="wa-float" data-wa-link href="https://wa.me/971501234568" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5 0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.6-4.7-4.3-.1-.2 0-.4.1-.5l.6-.7c.2-.2.2-.4.1-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1 1.1 2.4 3.1 4.6 5.6 5.9 1.9 1 2.7 1.1 3.6.9.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script defer src="script.js"></script>
+</body></html>
