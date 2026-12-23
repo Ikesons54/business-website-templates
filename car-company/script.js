@@ -47,7 +47,24 @@ function inBand(price, band) {
   const [lo, hi] = band.split("-").map(Number);
   return price >= lo && (hi === 0 || price < hi);
 }
-function applyFilters() {
+// GSAP's scroll-reveal (gsap.from below) renders cards at opacity:0 until
+// their ScrollTrigger fires. Filtering moves matching cards up the page
+// without those triggers firing, leaving a blank grid — so any card shown
+// by a user filter/search is forced to its revealed state immediately.
+function forceCardVisible(c) {
+  c.classList.add("in");
+  c.dataset.revealed = "1";
+  if (window.gsap) {
+    window.gsap.killTweensOf(c);
+    window.gsap.set(c, { clearProps: "opacity,transform" });
+  }
+  if (window.ScrollTrigger) {
+    window.ScrollTrigger.getAll().forEach((st) => { if (st.trigger === c) st.kill(); });
+  }
+  c.style.opacity = "";
+  c.style.transform = "";
+}
+function applyFilters(forceReveal = false) {
   let shown = 0;
   cards.forEach((c) => {
     const ok = (state.body === "all" || c.dataset.body === state.body) &&
@@ -57,10 +74,19 @@ function applyFilters() {
       (state.q === "" || c.dataset.search.toLowerCase().includes(state.q));
     c.hidden = !ok;
     c.style.display = ok ? "" : "none";
-    if (ok) shown++;
+    if (ok) {
+      shown++;
+      if (forceReveal) forceCardVisible(c);
+    }
   });
   if (countEl) countEl.textContent = shown + " of " + cards.length + " cars";
+  // Empty state has no reveal/GSAP state; .show alone controls it.
   emptyEl?.classList.toggle("show", shown === 0);
+  // Grid height changed; keep remaining ScrollTriggers (hero parallax,
+  // not-yet-shown cards) aligned with the new layout.
+  if (forceReveal && window.ScrollTrigger) {
+    requestAnimationFrame(() => window.ScrollTrigger.refresh());
+  }
 }
 document.querySelectorAll("[data-filter-group]").forEach((group) => {
   const key = group.dataset.filterGroup;
@@ -68,12 +94,12 @@ document.querySelectorAll("[data-filter-group]").forEach((group) => {
     group.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
     chip.setAttribute("aria-pressed", "true");
     state[key] = chip.dataset.value;
-    applyFilters();
+    applyFilters(true);
   }));
 });
 document.querySelector("[data-search]")?.addEventListener("input", (e) => {
   state.q = e.target.value.trim().toLowerCase();
-  applyFilters();
+  applyFilters(true);
 });
 applyFilters();
 
