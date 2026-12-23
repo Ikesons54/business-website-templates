@@ -29,7 +29,7 @@
   --space-2: 1rem;
   --space-3: 1.75rem;
   --space-4: 2.75rem;
-  --space-5: clamp(4.5rem, 9vw, 7.5rem);
+  --space-5: clamp(3rem, 6vw, 4.75rem);
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --max: 1120px;
   --header-h: 5rem;
@@ -247,13 +247,15 @@ figcaption {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: clamp(1.5rem, 4vw, 3.5rem);
   margin-top: var(--space-5);
-  padding-bottom: 3rem;
+  padding-bottom: 2rem;
 }
 .photo-pair img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover;
 }
-.photo-pair .offset { transform: translateY(3rem); }
+/* Landscape close-up in a portrait slot: bias the crop to the client's eye. */
+.photo-pair img.lash-closeup { object-position: 72% center; }
+.photo-pair .offset { transform: translateY(2rem); }
 
 /* ---------- Editorial sections ---------- */
 
@@ -382,7 +384,7 @@ figcaption {
 
 /* ---------- Reveal (JS-gated so content shows without JS) ---------- */
 
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js .reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */

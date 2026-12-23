@@ -2,8 +2,8 @@
    Marcellus (display) + Jost light (text); notes typeset as a spec sheet. */
 :root{
   --bg:#17120e; --panel:#201913; --panel-2:#261e16;
-  --cream:#ede3d0; --muted:#c8b699; --faint:#a08c6e;
-  --brass:#c9a25e; --brass-dark:#a9823f; --rule:#3a2f22; --rule-soft:#2c2318;
+  --cream:#ede3d0; --muted:#c8b699; --faint:#bfae8f;
+  --brass:#d8b36a; --brass-dark:#c49a4e; --rule:#3a2f22; --rule-soft:#2c2318;
   --serif:"Marcellus",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
   --pad:clamp(1.25rem,6vw,5rem); --max:1280px;
   --ease:cubic-bezier(.22,.61,.21,1);
@@ -42,14 +42,14 @@ section{scroll-margin-top:5rem}
 
 /* Hero — full-height split, image left, copy held low-right */
 .hero{display:grid}
-@media(min-width:940px){.hero{grid-template-columns:1.05fr .95fr;min-height:calc(100vh - 73px)}}
+@media(min-width:940px){.hero{grid-template-columns:1.05fr .95fr;min-height:min(760px,calc(100svh - 73px))}}
 .hero-photo{margin:0;display:flex;flex-direction:column}
 .hero-photo .img-frame{flex:1;aspect-ratio:4/3}
-@media(min-width:940px){.hero-photo .img-frame{aspect-ratio:auto;min-height:560px}}
-.hero-photo img{object-position:center 42%}
+@media(min-width:940px){.hero-photo .img-frame{aspect-ratio:auto;min-height:480px}}
+.hero-photo img{object-position:center 45%}
 .hero-photo figcaption{padding:.75rem var(--pad) 0}
 @media(min-width:940px){.hero-photo figcaption{padding-bottom:1.1rem}}
-.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(2.8rem,7vw,5.5rem) var(--pad) clamp(2.8rem,6vw,4.5rem) clamp(1.25rem,5vw,4.5rem)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(2.2rem,5vw,4rem) var(--pad) clamp(2.2rem,4vw,3.2rem) clamp(1.25rem,5vw,4.5rem)}
 .hero h1{font-size:clamp(2.5rem,5.2vw,4.3rem);line-height:1.1;letter-spacing:.01em;margin-bottom:1.6rem;max-width:11ch}
 .lede{font-size:1.13rem;color:var(--muted);max-width:29rem;margin-bottom:2.4rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 2rem}
@@ -61,15 +61,15 @@ section{scroll-margin-top:5rem}
 .hero-note{color:var(--muted);font-size:.92rem;margin:0;padding-top:1.4rem;border-top:1px solid var(--rule-soft);max-width:29rem;font-variant-numeric:tabular-nums}
 
 /* Sections */
-.section{padding:clamp(3.5rem,8vw,6.5rem) var(--pad);border-top:1px solid var(--rule)}
+.section{padding:clamp(2.8rem,6vw,4.5rem) var(--pad);border-top:1px solid var(--rule)}
 .section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
-.section-head{max-width:42rem;margin:0 auto clamp(2.5rem,5vw,4rem);margin-left:max(0px,calc((100% - var(--max))/2))}
+.section-head{max-width:42rem;margin:0 auto clamp(2rem,4vw,3rem);margin-left:max(0px,calc((100% - var(--max))/2))}
 .section-head h2{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.12;margin-bottom:1.2rem}
 .section-head p{color:var(--muted)}
 .section-head p:last-child{margin-bottom:0}
 
 /* Scent list — spec-sheet rows */
-.scent{display:grid;gap:1.2rem;padding:clamp(2rem,4vw,2.8rem) 0;border-top:1px solid var(--rule)}
+.scent{display:grid;gap:1.2rem;padding:clamp(1.6rem,3vw,2.2rem) 0;border-top:1px solid var(--rule)}
 .scent:last-child{border-bottom:1px solid var(--rule)}
 @media(min-width:900px){.scent{grid-template-columns:1fr 11rem;gap:4rem}}
 .scent h3{font-size:clamp(1.7rem,3vw,2.2rem);letter-spacing:.03em;margin-bottom:.7rem;display:flex;align-items:baseline;gap:1.1rem}
@@ -86,7 +86,7 @@ section{scroll-margin-top:5rem}
 .scent-price small{display:block;font-size:.64rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-bottom:.15rem}
 
 /* Panels */
-.two-col{display:grid;gap:2.5rem;margin-top:clamp(3rem,6vw,4.5rem)}
+.two-col{display:grid;gap:2.2rem;margin-top:clamp(2.2rem,4vw,3.2rem)}
 @media(min-width:860px){.two-col{grid-template-columns:1fr 1fr;gap:4.5rem}}
 .panel{border-top:1px solid var(--brass);padding-top:1.7rem}
 .panel h3{font-size:1.55rem;margin-bottom:.9rem}
@@ -95,14 +95,15 @@ section{scroll-margin-top:5rem}
 .panel-price{color:var(--cream);font-size:1.05rem;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 
 /* Photos */
-.photo-pair{display:grid;gap:clamp(1.2rem,3vw,2.2rem);margin-top:clamp(3rem,6vw,4.5rem);align-items:start}
+.photo-pair{display:grid;gap:clamp(1.2rem,3vw,2.2rem);margin-top:clamp(2.2rem,4vw,3.2rem);align-items:start}
 @media(min-width:760px){.photo-pair{grid-template-columns:1.45fr 1fr}}
 .photo-pair figure,.wide-photo{margin:0}
 .photo-pair figure:first-child .img-frame{aspect-ratio:4/3}
-.photo-pair figure:last-child{margin-top:clamp(0rem,4vw,3.5rem)}
+.photo-pair figure:last-child{margin-top:clamp(0rem,3vw,2rem)}
 .photo-pair figure:last-child .img-frame{aspect-ratio:4/5}
-.wide-photo{margin-top:clamp(2.5rem,5vw,4rem)}
-.wide-photo .img-frame{aspect-ratio:16/8}
+.wide-photo{margin-top:clamp(2rem,4vw,3rem)}
+.wide-photo .img-frame{aspect-ratio:16/9}
+.wide-photo img{object-position:center 55%}
 
 /* Skincare shelf — dotted leaders */
 .shelf{list-style:none;margin:0;padding:0;max-width:56rem}
@@ -136,15 +137,15 @@ section{scroll-margin-top:5rem}
 .small-note{color:var(--muted);font-size:.9rem;margin:0;text-align:center}
 
 /* Footer */
-.site-footer{padding:clamp(3rem,7vw,5rem) var(--pad) 2.4rem;border-top:1px solid var(--rule)}
-.footer-name{font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:.16em;text-transform:uppercase;text-align:center;margin-bottom:2.6rem}
+.site-footer{padding:clamp(2.4rem,5vw,3.6rem) var(--pad) 2.2rem;border-top:1px solid var(--rule)}
+.footer-name{font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:.16em;text-transform:uppercase;text-align:center;margin-bottom:1.8rem}
 .footer-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.5rem 3rem;border-top:1px solid var(--rule-soft);padding-top:1.9rem;max-width:var(--max);margin:0 auto}
 .footer-cols p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.75}
 .credit{font-size:.82rem;color:var(--faint)}
 
 .wa-float{position:fixed;right:1.1rem;bottom:1.1rem;z-index:40;width:56px;height:56px;border-radius:50%;background:#1e7a46;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5);text-decoration:none;transition:background .2s,transform .2s var(--ease)}
 .wa-float:hover{background:#16603a;color:#fff;transform:translateY(-2px)}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .reveal.is-visible{opacity:1;transform:none}
 
 @media (max-width:860px){

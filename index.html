@@ -21,8 +21,8 @@
     --paper: #f6f3ec;
     --paper-deep: #eee8db;
     --ink: #1a1713;
-    --muted: #5b554b;        /* on paper: ~6.6:1 */
-    --rust: #96401c;         /* on paper: ~5.9:1 */
+    --muted: #524c42;        /* on paper: ~7.7:1 */
+    --rust: #8a3a18;         /* on paper: ~7.0:1 */
     --rust-bright: #e08a5f;  /* on ink only */
     --line: #d9d2c2;
     --line-dark: #38322a;
@@ -74,7 +74,7 @@
 
   .masthead {
     display: grid; grid-template-columns: 1fr; gap: 2rem;
-    padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(2.25rem, 5vw, 4rem);
+    padding-block: clamp(2.25rem, 5.5vw, 4rem) clamp(1.75rem, 4vw, 3rem);
   }
   .masthead-kicker {
     margin: 0 0 1.25rem;
@@ -145,8 +145,8 @@
       "num main arrow"
       "num thumb thumb";
     align-items: start;
-    gap: 0.9rem 1.1rem;
-    padding: 1.5rem 0.9rem;
+    gap: 0.7rem 1.1rem;
+    padding: 1.1rem 0.9rem;
     text-decoration: none;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
@@ -160,7 +160,7 @@
   .row-main { grid-area: main; min-width: 0; transition: transform 0.3s ease; }
   .name {
     display: block;
-    font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    font-family: var(--serif); font-size: clamp(1.55rem, 2.8vw, 2.15rem);
     line-height: 1.08; letter-spacing: -0.005em;
   }
   .trade {
@@ -170,7 +170,7 @@
     transition: color 0.3s ease;
   }
   .desc {
-    display: block; margin-top: 0.55rem;
+    display: block; margin-top: 0.4rem;
     color: var(--muted); font-size: 0.97rem; max-width: 34rem;
     transition: color 0.3s ease;
   }
@@ -184,7 +184,7 @@
   }
   .thumb-wrap {
     grid-area: thumb; overflow: hidden; background: var(--paper-deep);
-    width: min(11rem, 52vw);
+    width: min(9rem, 46vw);
   }
   .thumb {
     width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
@@ -216,8 +216,8 @@
   }
 
   /* Footer */
-  .site-footer { background: var(--ink); color: var(--paper); margin-top: clamp(3.5rem, 8vw, 6rem); }
-  .footer-inner { padding-block: clamp(3rem, 7vw, 5rem) 2.5rem; }
+  .site-footer { background: var(--ink); color: var(--paper); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+  .footer-inner { padding-block: clamp(2.5rem, 5vw, 4rem) 2.25rem; }
   .footer-kicker {
     margin: 0 0 1rem;
     font-family: var(--mono); font-size: 0.72rem;
@@ -267,17 +267,17 @@
   }
   .footer-base p { margin: 0; }
 
-  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.45s ease, transform 0.45s ease; }
   .reveal.is-visible { opacity: 1; transform: none; }
 
   @media (min-width: 820px) {
     .masthead { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 3rem; }
     .masthead-side { padding-bottom: 0.6rem; }
     .row-link {
-      grid-template-columns: 3.5rem minmax(0, 1fr) auto clamp(8.5rem, 15vw, 12rem) 2rem;
+      grid-template-columns: 3.5rem minmax(0, 1fr) auto clamp(7.5rem, 12vw, 9.5rem) 2rem;
       grid-template-areas: "num main city thumb arrow";
       align-items: center;
-      padding-block: 1.6rem;
+      padding-block: 1.05rem;
     }
     .city { display: block; }
     .thumb-wrap { width: 100%; }
@@ -379,7 +379,7 @@
             <span class="desc">Cuts and shaves on one side of the shop, braiding and weaves on the other.</span>
           </span>
           <span class="city">Surulere, Lagos</span>
-          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A client with long braids smiling in a salon" width="480" height="360" loading="lazy" style="object-position: 78% 25%;"></span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A woman with long braids smiling against a yellow backdrop" width="480" height="360" loading="lazy" style="object-position: 78% 25%;"></span>
           <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
       </li>
@@ -505,7 +505,7 @@
             <span class="desc">New builds, renovations and finishing work, priced from a site visit and a written quote.</span>
           </span>
           <span class="city">Abuja</span>
-          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/1078879/pexels-photo-1078879.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A site engineer in a hard hat on a building site" width="480" height="360" loading="lazy"></span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/1078879/pexels-photo-1078879.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A site engineer in a hard hat speaking on a radio" width="480" height="360" loading="lazy" style="object-position: 15% 30%;"></span>
           <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
       </li>
@@ -610,7 +610,7 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
+  }, { threshold: 0.02, rootMargin: "0px" });
   els.forEach(function (el) { observer.observe(el); });
 })();
 </script>

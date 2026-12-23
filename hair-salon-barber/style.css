@@ -8,7 +8,7 @@
   --card: #fffdf8;
   --ink: #181410;
   --ink-soft: #35302a;
-  --muted: #5c5347;
+  --muted: #52493d;
   --red: #b3271e;
   --red-dark: #8f1d16;
   --rule: #d8cdb8;
@@ -27,7 +27,7 @@
   --space-2: 1rem;
   --space-3: 1.75rem;
   --space-4: 2.75rem;
-  --space-5: clamp(4rem, 8vw, 6.5rem);
+  --space-5: clamp(3rem, 6vw, 4.75rem);
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --max: 1220px;
   --header-h: 4.75rem;
@@ -171,20 +171,20 @@ main, .site-footer {
   scroll-margin-top: calc(var(--header-h) + 0.5rem);
 }
 
-.section-head { max-width: 44rem; margin-bottom: var(--space-4); }
+.section-head { max-width: 44rem; margin-bottom: var(--space-3); }
 .section-head h2 { margin-bottom: var(--space-2); }
 .section-head p { margin: 0; color: var(--muted); max-width: 38rem; }
 .section-head .kicker { margin-bottom: var(--space-2); }
 
 /* ---------- Hero ---------- */
 
-.hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 var(--space-5); border-bottom: 1px solid var(--rule); }
+.hero { padding: clamp(2rem, 4.5vw, 3.5rem) 0 var(--space-5); border-bottom: 1px solid var(--rule); }
 .hero-top {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: end;
-  margin-bottom: var(--space-4);
+  margin-bottom: 2.25rem;
 }
 .hero-red { color: var(--red); }
 .lede { font-size: var(--text-lede); line-height: 1.55; margin: 0 0 var(--space-3); max-width: 26rem; }
@@ -205,7 +205,7 @@ main, .site-footer {
 
 .hero-photo img {
   display: block; width: 100%; height: auto;
-  aspect-ratio: 21 / 10; object-fit: cover; object-position: center 32%;
+  aspect-ratio: 21 / 10; object-fit: cover; object-position: center 18%;
   filter: saturate(0.94);
 }
 figcaption {
@@ -216,7 +216,7 @@ figcaption {
 
 .hero-strip {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: var(--space-4) 0 0;
+  margin: 2rem 0 0;
   border-top: 3px solid var(--ink);
 }
 .hero-strip div { padding: 1.1rem 1.5rem 0 0; }
@@ -263,7 +263,7 @@ figcaption {
   grid-template-columns: 1fr 1.15fr 1fr;
   gap: clamp(1rem, 3vw, 2rem);
   align-items: start;
-  margin-top: var(--space-5);
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
 }
 .photo-row img {
   display: block; width: 100%; height: auto;
@@ -423,7 +423,7 @@ figcaption {
 
 /* ---------- Reveal (JS-gated so content shows without JS) ---------- */
 
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.45s ease, transform 0.45s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */

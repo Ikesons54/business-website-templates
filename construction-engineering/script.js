@@ -86,9 +86,9 @@ const CONFIG = {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05 });
     revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 3) * 70 + "ms";
+      el.style.transitionDelay = (i % 3) * 40 + "ms";
       io.observe(el);
     });
   } else {

@@ -112,7 +112,7 @@ if ("IntersectionObserver" in window &&
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.05, rootMargin: "0px 0px 8% 0px" });
   revealEls.forEach(function (el) { observer.observe(el); });
 } else {
   revealEls.forEach(function (el) { el.classList.add("is-visible"); });

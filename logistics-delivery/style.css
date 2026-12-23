@@ -126,8 +126,8 @@ figcaption{font-size:.88rem;color:var(--muted);padding-top:.65rem;display:flex;g
 .intro-facts a:hover{color:var(--orange);border-color:var(--orange)}
 
 /* ---------- Sections ---------- */
-.section{padding:4rem 0}
-@media(min-width:900px){.section{padding:5.4rem 0}}
+.section{padding:3.25rem 0}
+@media(min-width:900px){.section{padding:4.25rem 0}}
 .section-tint{background:var(--paper-2)}
 .section-dark{background:var(--ink);color:#e3dcc9}
 .section-dark h2,.section-dark h3{color:#f4f1ea}
@@ -207,7 +207,7 @@ thead th.num{text-align:right}
 .zone-alt{color:var(--ink)}
 .coverage-note{color:var(--muted);margin-top:1.15rem}
 .coverage-note strong{color:var(--ink)}
-.wide-photo{margin-top:3rem;overflow:hidden}
+.wide-photo{margin-top:2.4rem;overflow:hidden}
 .wide-photo img{width:100%;aspect-ratio:16/8;object-fit:cover;transition:transform .9s cubic-bezier(.2,.6,.2,1)}
 .wide-photo:hover img{transform:scale(1.02)}
 @media(max-width:680px){.wide-photo img{aspect-ratio:4/3}}
@@ -246,7 +246,7 @@ label{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;font-weight
 .hint{margin:0;font-size:.86rem;color:var(--muted)}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid #b3a888;width:100%;min-height:50px;padding:.72rem .9rem;border-radius:0;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
 textarea{min-height:auto;resize:vertical}
-input::placeholder,textarea::placeholder{color:#8a8171}
+input::placeholder,textarea::placeholder{color:#6b6252}
 input:focus,select:focus,textarea:focus{outline:none;background:#fff;border-color:var(--orange);box-shadow:0 0 0 3px rgba(185,58,8,.2)}
 input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--error);box-shadow:0 0 0 3px rgba(156,28,28,.15)}
 .form-error{color:var(--error);font-weight:700;margin:0;background:#fbeeee;border:1.5px solid #e5b8b8;padding:.8rem 1rem;position:relative}
@@ -275,7 +275,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .wa-float:hover{background:var(--wa-dark);color:#fff;transform:translateY(-2px)}
 
 /* ---------- Reveal ---------- */
-.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.6,.2,1)}
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
 .js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

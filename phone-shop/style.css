@@ -30,7 +30,7 @@
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
-  --space-5: clamp(3.5rem, 7vw, 6rem);
+  --space-5: clamp(2.75rem, 5.5vw, 4.25rem);
   --gutter: clamp(1.25rem, 4.5vw, 3.5rem);
   --max: 1240px;
   --header-h: 4.5rem;
@@ -239,7 +239,7 @@ main, .site-footer {
 
 .hero-img img {
   display: block; width: 100%; height: auto;
-  aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%;
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: 82% center; /* keep the phone in his hands inside the portrait crop */
 }
 figcaption {
   font-size: var(--text-sm); color: var(--muted);
@@ -304,7 +304,7 @@ td.num { font-weight: 600; white-space: nowrap; }
   display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 3; object-fit: cover;
 }
-.stock-photos .offset { transform: translateY(2rem); }
+.stock-photos .offset { transform: translateY(1.25rem); }
 
 .two-col {
   display: grid; grid-template-columns: 1fr 1fr;
@@ -439,7 +439,7 @@ td.num { font-weight: 600; white-space: nowrap; }
 
 /* ---------- Reveal (JS-gated so content shows without JS) ---------- */
 
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */

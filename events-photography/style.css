@@ -162,6 +162,9 @@ a { color: inherit; }
   margin: 0 auto;
 }
 .hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
   padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) clamp(2rem, 5vw, 3.5rem);
   display: flex;
   flex-direction: column;
@@ -183,7 +186,8 @@ a { color: inherit; }
 h1 {
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(3rem, 9vw, 6.25rem);
+  /* Sized to its column: "Photographed" must never run under the frame. */
+  font-size: clamp(2.9rem, 9vw, 5rem);
   line-height: 1.0;
   letter-spacing: -0.015em;
   margin: 0 0 1.75rem;
@@ -240,7 +244,7 @@ h1 em { font-style: italic; font-weight: 400; }
 }
 .hero-meta dd { margin: 0; font-size: 0.95rem; font-weight: 500; }
 
-.hero-frame { margin: 0; }
+.hero-frame { margin: 0; position: relative; z-index: 0; min-width: 0; }
 .hero-frame img {
   width: 100%;
   height: 100%;
@@ -266,7 +270,7 @@ h1 em { font-style: italic; font-weight: 400; }
 .intro, .work, .coverage, .booking {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) 0;
+  padding: clamp(2.75rem, 6vw, 4.5rem) var(--gutter) 0;
   scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 
@@ -525,7 +529,7 @@ h2 {
 /* ---------- Enquiry (dark room) ---------- */
 
 .enquiry {
-  margin-top: clamp(4rem, 10vw, 8rem);
+  margin-top: clamp(3rem, 7vw, 5rem);
   background: var(--ink);
   color: var(--bone);
   scroll-margin-top: var(--header-h);
@@ -533,7 +537,7 @@ h2 {
 .enquiry-inner {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: clamp(3.5rem, 9vw, 7rem) var(--gutter);
+  padding: clamp(2.75rem, 6vw, 4.5rem) var(--gutter);
   display: grid;
   grid-template-columns: 1fr;
   gap: clamp(2.5rem, 6vw, 5rem);
@@ -714,14 +718,14 @@ h2 {
 .whatsapp-button svg { width: 1.6rem; height: 1.6rem; fill: currentColor; }
 
 /* Scroll reveal: a quiet fade and rise, nothing more */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity 0.35s ease, transform 0.35s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Wider screens ---------- */
 
 @media (min-width: 720px) {
   .frame-pair { grid-template-columns: 1fr 1fr; }
-  .frame-offset { margin-top: clamp(3rem, 7vw, 6rem); }
+  .frame-offset { margin-top: clamp(2rem, 5vw, 3.5rem); }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(2rem, 4vw, 3.5rem); }
   .terms { grid-template-columns: repeat(4, 1fr); }
   .work-close { grid-template-columns: 1fr auto; align-items: end; gap: 2rem; }
@@ -736,6 +740,8 @@ h2 {
     align-items: stretch;
   }
   .hero-copy { padding-right: clamp(2rem, 4vw, 4rem); }
+  /* In the two-column hero the headline tracks the narrower copy column. */
+  .hero h1 { font-size: clamp(3.1rem, 5.2vw, 4.4rem); }
   .hero-frame { display: flex; flex-direction: column; }
   .hero-frame img { flex: 1; aspect-ratio: auto; min-height: 34rem; }
   .hero-frame figcaption { padding-inline: 0.25rem; }
