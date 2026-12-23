@@ -38,6 +38,33 @@ if (hoursBox) {
 }
 document.title = CONFIG.businessName + " — Fragrance House, Maitama, Abuja";
 
+/* Mobile menu: toggle, close on link click or Escape. */
+var toggle = document.querySelector(".menu-toggle");
+var nav = document.getElementById("site-nav");
+if (toggle && nav) {
+  function setMenu(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  toggle.addEventListener("click", function () {
+    setMenu(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setMenu(false); });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+}
+
+/* Footer year. */
+var year = document.querySelector("[data-year]");
+if (year) year.textContent = new Date().getFullYear();
+
 /* Order form: compose a WhatsApp message, no payment taken. */
 var form = document.getElementById("order-form");
 var errorBox = document.getElementById("form-error");
@@ -49,9 +76,14 @@ form.addEventListener("submit", function (event) {
   var delivery = document.getElementById("f-delivery").value;
   var area = document.getElementById("f-area").value.trim();
   var notes = document.getElementById("f-notes").value.trim();
+  var nameField = document.getElementById("f-name");
+  var itemField = document.getElementById("f-item");
+  if (!name) nameField.setAttribute("aria-invalid", "true"); else nameField.removeAttribute("aria-invalid");
+  if (!item) itemField.setAttribute("aria-invalid", "true"); else itemField.removeAttribute("aria-invalid");
   if (!name || !item) {
     errorBox.textContent = "Please add your name and choose what you would like.";
     errorBox.hidden = false;
+    (name ? itemField : nameField).focus();
     return;
   }
   errorBox.hidden = true;

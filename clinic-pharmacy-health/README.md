@@ -16,7 +16,7 @@ Google Fonts and the Pexels photographs.
    button and the appointment form.
 2. Edit the page copy (departments, doctors, clinic days, hours table) in
    `index.html`.
-3. Colours are the variables at the top of `style.css`.
+3. Colours and type are the variables at the top of `style.css` (Public Sans throughout).
 
 The phone and WhatsApp numbers in `CONFIG` are placeholders; replace them
 before publishing. The doctors' names and clinic details are sample copy —

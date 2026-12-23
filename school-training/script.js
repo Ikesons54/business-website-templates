@@ -45,24 +45,64 @@ if (hoursBox) {
 var termsBody = document.querySelector("[data-config-terms]");
 if (termsBody) {
   termsBody.innerHTML = CONFIG.terms.map(function (row) {
-    return "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td></tr>";
+    return '<tr><th scope="row">' + row[0] + '</th><td class="num">' + row[1] + "</td></tr>";
   }).join("");
 }
+document.querySelectorAll("[data-year]").forEach(function (el) {
+  el.textContent = new Date().getFullYear();
+});
 document.title = CONFIG.businessName + " — Primary & Secondary School, Enugu";
+
+/* Mobile menu: toggle, close on link, close on Escape. */
+var navToggle = document.querySelector(".nav-toggle");
+var siteNav = document.getElementById("site-nav");
+if (navToggle && siteNav) {
+  var setNav = function (open) {
+    siteNav.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  navToggle.addEventListener("click", function () {
+    setNav(!siteNav.classList.contains("open"));
+  });
+  siteNav.addEventListener("click", function (event) {
+    if (event.target.tagName === "A") setNav(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && siteNav.classList.contains("open")) {
+      setNav(false);
+      navToggle.focus();
+    }
+  });
+}
 
 /* Tour form: compose a WhatsApp message, no payment taken. */
 var form = document.getElementById("tour-form");
 var errorBox = document.getElementById("form-error");
 form.addEventListener("submit", function (event) {
   event.preventDefault();
-  var parent = document.getElementById("f-parent").value.trim();
-  var childAge = document.getElementById("f-child").value.trim();
-  var classLevel = document.getElementById("f-class").value;
+  var parentEl = document.getElementById("f-parent");
+  var childEl = document.getElementById("f-child");
+  var classEl = document.getElementById("f-class");
+  var parent = parentEl.value.trim();
+  var childAge = childEl.value.trim();
+  var classLevel = classEl.value;
   var when = document.getElementById("f-when").value;
   var notes = document.getElementById("f-notes").value.trim();
-  if (!parent || !childAge || !classLevel) {
-    errorBox.textContent = "Please add your name, your child's age, and the class you are considering.";
+
+  [parentEl, childEl, classEl].forEach(function (el) {
+    el.removeAttribute("aria-invalid");
+  });
+  var age = Number(childAge);
+  var ageValid = childAge !== "" && age >= 2 && age <= 18;
+  var firstInvalid = !parent ? parentEl : (!ageValid ? childEl : (!classLevel ? classEl : null));
+  if (firstInvalid) {
+    if (!parent) parentEl.setAttribute("aria-invalid", "true");
+    if (!ageValid) childEl.setAttribute("aria-invalid", "true");
+    if (!classLevel) classEl.setAttribute("aria-invalid", "true");
+    errorBox.textContent = "Please add your name, your child's age (2 to 18), and the class you are considering.";
     errorBox.hidden = false;
+    firstInvalid.focus();
     return;
   }
   errorBox.hidden = true;

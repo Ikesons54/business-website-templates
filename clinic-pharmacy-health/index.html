@@ -5,30 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Riverside Clinic &amp; Pharmacy — GRA Phase 2, Port Harcourt</title>
 <meta name="description" content="Riverside Clinic &amp; Pharmacy in GRA Phase 2, Port Harcourt. General practice, paediatrics, dental, laboratory and pharmacy. Opening hours, clinic days and appointments by WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Riverside Clinic &amp; Pharmacy — GRA Phase 2, Port Harcourt">
+<meta property="og:description" content="General practice, paediatrics, dental, laboratory and pharmacy under one roof. Clinic and pharmacy opening hours, doctors and appointments by WhatsApp.">
+<meta property="og:image" content="https://images.pexels.com/photos/4266936/pexels-photo-4266936.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b4f4a'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "Riverside Clinic & Pharmacy",
+  "description": "Neighbourhood clinic and pharmacy in GRA Phase 2, Port Harcourt: general practice, paediatrics, dental, laboratory and dispensary.",
+  "email": "reception@riversideclinic.example.ng",
+  "telephone": "+234 800 000 0000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "14 Tombia Street, GRA Phase 2",
+    "addressLocality": "Port Harcourt",
+    "addressRegion": "Rivers State",
+    "addressCountry": "NG"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "20:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+  ],
+  "medicalSpecialty": ["GeneralPractice", "Pediatric", "Dentistry"]
+}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div class="emergency-bar" role="region" aria-label="Emergency and after-hours line">
-  <p><strong>Emergency / after-hours line:</strong>
-    <a data-config="phone" data-config-href="phone" href="#">Call us</a>
-    <span class="emergency-note">Answered by the duty nurse overnight. For a life-threatening emergency, go to the nearest hospital emergency unit first.</span>
-  </p>
+  <div class="wrap emergency-inner">
+    <p class="emergency-main">
+      <span class="emergency-label">Emergency / after-hours</span>
+      <a class="emergency-phone" data-config="phone" data-config-href="phone" href="#">Call us</a>
+    </p>
+    <p class="emergency-note">Answered by the duty nurse overnight. For a life-threatening emergency, go to the nearest hospital emergency unit first.</p>
+  </div>
 </div>
 
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">+</span>
-      <span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path fill="currentColor" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+      </span>
+      <span class="brand-text">
         <span class="brand-name" data-config="businessName">Riverside Clinic &amp; Pharmacy</span>
         <span class="brand-sub">GRA Phase 2, Port Harcourt</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>Menu
+    </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="#departments">Departments</a>
       <a href="#doctors">Doctors</a>
@@ -39,12 +91,11 @@
   </div>
 </header>
 
-<main id="top">
-
-  <section class="intro wrap">
+<main id="main">
+  <section class="intro wrap" id="top" aria-labelledby="hero-heading">
     <div class="intro-text reveal">
-      <p class="kicker">Clinic &amp; pharmacy · GRA Phase 2</p>
-      <h1>A neighbourhood clinic, with the pharmacy under the same roof.</h1>
+      <p class="kicker"><span class="kicker-rule" aria-hidden="true"></span>Clinic &amp; pharmacy · GRA Phase 2</p>
+      <h1 id="hero-heading">A neighbourhood clinic, with the pharmacy under the same roof.</h1>
       <p class="lede">Riverside looks after families in GRA, D-Line, Woji and the surrounding streets — general practice, children's health, dental care, basic laboratory tests and a dispensary that stays open after the consulting rooms close.</p>
       <p class="intro-actions">
         <a class="btn btn-primary" href="#appointment">Book an appointment</a>
@@ -54,28 +105,31 @@
         <div><dt>Find us</dt><dd data-config="address">14 Tombia Street, GRA Phase 2, Port Harcourt, Rivers State</dd></div>
         <div><dt>Reception</dt><dd><a data-config="phone" data-config-href="phone" href="#">Call us</a></dd></div>
         <div><dt>Email</dt><dd><a data-config="email" data-config-href="email" href="mailto:reception@riversideclinic.example.ng">reception@riversideclinic.example.ng</a></dd></div>
+        <div><dt>Hours</dt><dd data-config="hours">Clinic: Mon–Sat 8am–8pm, Sun 10am–4pm. Pharmacy: Mon–Sat 8am–10pm, Sun 10am–8pm.</dd></div>
       </dl>
     </div>
     <figure class="intro-photo reveal">
       <img src="https://images.pexels.com/photos/4266936/pexels-photo-4266936.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A doctor listening to a patient's chest with a stethoscope during a consultation" width="1600" height="1067" fetchpriority="high">
-      <figcaption>Consultations run by appointment, with walk-in slots held each morning.</figcaption>
+      <figcaption>Consultations run by appointment, with walk-in slots held each morning. Last walk-in registration is 30 minutes before closing.</figcaption>
     </figure>
   </section>
 
-  <section id="departments" class="section wrap">
+  <section id="departments" class="section wrap" aria-labelledby="departments-heading">
     <div class="section-head reveal">
-      <h2>Departments and clinic days</h2>
+      <p class="kicker"><span class="kicker-num">01</span> Departments</p>
+      <h2 id="departments-heading">Departments and clinic days</h2>
       <p>Clinic days are the days a doctor for that department is in the building. The pharmacy and laboratory run every day we are open.</p>
     </div>
-    <div class="table-scroll reveal">
-      <table>
-        <thead><tr><th scope="col">Department</th><th scope="col">What we handle</th><th scope="col">Clinic days</th></tr></thead>
+    <div class="table-wrap reveal">
+      <table class="dept-table">
+        <caption class="visually-hidden">Departments, what each handles, and clinic days</caption>
+        <thead><tr><th scope="col">Department</th><th scope="col">What we handle</th><th scope="col" class="num">Clinic days</th></tr></thead>
         <tbody>
-          <tr><th scope="row">General practice</th><td>Fever and malaria testing, blood pressure and diabetes reviews, minor injuries, referrals to specialists where needed.</td><td>Mon – Sat</td></tr>
-          <tr><th scope="row">Paediatrics</th><td>Child health checks, immunisations on the national schedule, growth monitoring, treatment of common childhood illness.</td><td>Tue, Thu, Sat</td></tr>
-          <tr><th scope="row">Dental</th><td>Check-ups, scaling and polishing, fillings and extractions. Braces and implants are referred out.</td><td>Mon, Wed, Fri</td></tr>
-          <tr><th scope="row">Laboratory</th><td>Malaria parasite test, full blood count, blood sugar, urinalysis, pregnancy test, Widal screening. Most results the same day.</td><td>Mon – Sun</td></tr>
-          <tr><th scope="row">Pharmacy</th><td>Dispensing against our prescriptions and outside prescriptions, blood pressure checks at the counter, repeat medication for registered patients.</td><td>Mon – Sun</td></tr>
+          <tr><th scope="row">General practice</th><td data-label="What we handle">Fever and malaria testing, blood pressure and diabetes reviews, minor injuries, referrals to specialists where needed.</td><td data-label="Clinic days" class="num">Mon – Sat</td></tr>
+          <tr><th scope="row">Paediatrics</th><td data-label="What we handle">Child health checks, immunisations on the national schedule, growth monitoring, treatment of common childhood illness.</td><td data-label="Clinic days" class="num">Tue, Thu, Sat</td></tr>
+          <tr><th scope="row">Dental</th><td data-label="What we handle">Check-ups, scaling and polishing, fillings and extractions. Braces and implants are referred out.</td><td data-label="Clinic days" class="num">Mon, Wed, Fri</td></tr>
+          <tr><th scope="row">Laboratory</th><td data-label="What we handle">Malaria parasite test, full blood count, blood sugar, urinalysis, pregnancy test, Widal screening. Most results the same day.</td><td data-label="Clinic days" class="num">Mon – Sun</td></tr>
+          <tr><th scope="row">Pharmacy</th><td data-label="What we handle">Dispensing against our prescriptions and outside prescriptions, blood pressure checks at the counter, repeat medication for registered patients.</td><td data-label="Clinic days" class="num">Mon – Sun</td></tr>
         </tbody>
       </table>
     </div>
@@ -91,10 +145,11 @@
     </div>
   </section>
 
-  <section id="doctors" class="section section-tint">
+  <section id="doctors" class="section section-tint" aria-labelledby="doctors-heading">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2>Doctors</h2>
+        <p class="kicker"><span class="kicker-num">02</span> Doctors</p>
+        <h2 id="doctors-heading">Who you will see</h2>
         <p>Ask reception for a named doctor when you book, or take the first available slot.</p>
       </div>
       <ul class="doctor-list">
@@ -102,72 +157,81 @@
           <h3>Dr. Ngozi Eze</h3>
           <p class="doctor-role">General practice · Medical Director</p>
           <p>Sees adults for general consultations, hypertension and diabetes reviews.</p>
-          <p class="doctor-days">Clinic days: Mon – Fri, 9am – 4pm</p>
+          <p class="doctor-days"><span>Clinic days</span>Mon – Fri, 9am – 4pm</p>
         </li>
         <li class="reveal">
           <h3>Dr. Tamuno Briggs</h3>
           <p class="doctor-role">Paediatrics</p>
           <p>Children from birth to 16 — immunisations, growth checks and childhood illness.</p>
-          <p class="doctor-days">Clinic days: Tue, Thu, Sat, 9am – 2pm</p>
+          <p class="doctor-days"><span>Clinic days</span>Tue, Thu, Sat, 9am – 2pm</p>
         </li>
         <li class="reveal">
           <h3>Dr. Funmilayo Adeyemi</h3>
           <p class="doctor-role">Dental surgery</p>
           <p>Check-ups, scaling, fillings and extractions. Longer treatments are booked in two sittings where needed.</p>
-          <p class="doctor-days">Clinic days: Mon, Wed, Fri, 10am – 4pm</p>
+          <p class="doctor-days"><span>Clinic days</span>Mon, Wed, Fri, 10am – 4pm</p>
         </li>
       </ul>
       <p class="note reveal"><strong>HMO patients:</strong> we accept enrollees from several national and state health insurance schemes, including NHIA-accredited HMOs and Rivers State contributory health cover. Bring your HMO card and a photo ID; reception will confirm your cover and any co-payment before you see the doctor. If your plan is not one we work with, we will tell you the private fee upfront.</p>
     </div>
   </section>
 
-  <section id="hours" class="section wrap">
+  <section id="hours" class="section wrap" aria-labelledby="hours-heading">
     <div class="hours-grid">
       <div class="reveal">
-        <h2>Opening hours</h2>
-        <p data-config="hours">Clinic: Mon–Sat 8am–8pm, Sun 10am–4pm. Pharmacy: Mon–Sat 8am–10pm, Sun 10am–8pm.</p>
-        <p>Last registration for walk-in patients is 30 minutes before closing. The duty nurse answers the emergency line overnight for registered patients.</p>
+        <p class="kicker"><span class="kicker-num">03</span> Opening hours</p>
+        <h2 id="hours-heading">Clinic and pharmacy hours</h2>
+        <p class="hours-summary" data-config="hours">Clinic: Mon–Sat 8am–8pm, Sun 10am–4pm. Pharmacy: Mon–Sat 8am–10pm, Sun 10am–8pm.</p>
+        <p class="body-copy">Last registration for walk-in patients is 30 minutes before closing. The duty nurse answers the emergency line overnight for registered patients.</p>
         <figure class="hours-photo">
           <img src="https://images.pexels.com/photos/14797864/pexels-photo-14797864.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A nurse checking a patient's blood pressure" loading="lazy" width="900" height="600">
+          <figcaption>Blood pressure checks are available at the pharmacy counter without an appointment.</figcaption>
         </figure>
       </div>
       <div class="reveal">
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th scope="col">Day</th><th scope="col">Clinic</th><th scope="col">Pharmacy</th></tr></thead>
+        <div class="table-wrap">
+          <table class="hours-table">
+            <caption class="visually-hidden">Opening hours for the clinic and pharmacy by day</caption>
+            <thead><tr><th scope="col">Day</th><th scope="col" class="num">Clinic</th><th scope="col" class="num">Pharmacy</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Monday – Friday</th><td>8am – 8pm</td><td>8am – 10pm</td></tr>
-              <tr><th scope="row">Saturday</th><td>8am – 6pm</td><td>8am – 10pm</td></tr>
-              <tr><th scope="row">Sunday</th><td>10am – 4pm</td><td>10am – 8pm</td></tr>
-              <tr><th scope="row">Public holidays</th><td>10am – 4pm</td><td>10am – 8pm</td></tr>
+              <tr><th scope="row">Monday – Friday</th><td class="num">8am – 8pm</td><td class="num">8am – 10pm</td></tr>
+              <tr><th scope="row">Saturday</th><td class="num">8am – 6pm</td><td class="num">8am – 10pm</td></tr>
+              <tr><th scope="row">Sunday</th><td class="num">10am – 4pm</td><td class="num">10am – 8pm</td></tr>
+              <tr><th scope="row">Public holidays</th><td class="num">10am – 4pm</td><td class="num">10am – 8pm</td></tr>
             </tbody>
           </table>
         </div>
         <p class="note">Laboratory samples are taken until one hour before the clinic closes. Fasting blood tests are best done before 10am.</p>
+        <p class="note note-plain">After the clinic closes, the pharmacy stays open for prescriptions and repeat medication. The emergency line above is answered overnight by the duty nurse.</p>
       </div>
     </div>
   </section>
 
-  <section id="visit" class="section wrap">
-    <div class="section-head reveal"><h2>What to bring for a first visit</h2></div>
+  <section id="visit" class="section wrap" aria-labelledby="visit-heading">
+    <div class="section-head reveal">
+      <p class="kicker"><span class="kicker-num">04</span> First visit</p>
+      <h2 id="visit-heading">What to bring</h2>
+      <p>Registration takes about ten minutes. We open a folder for you at reception; on later visits, just give your name and folder number.</p>
+    </div>
     <ol class="bring-list">
       <li class="reveal"><span aria-hidden="true">1</span><div><h3>A photo ID</h3><p>National ID, driver's licence, voter's card or international passport. For children, bring the birth certificate or immunisation card.</p></div></li>
       <li class="reveal"><span aria-hidden="true">2</span><div><h3>Your HMO card, if you have one</h3><p>So reception can confirm your cover before the consultation rather than after it.</p></div></li>
       <li class="reveal"><span aria-hidden="true">3</span><div><h3>Previous results and prescriptions</h3><p>Recent laboratory results, scans, discharge summaries and the packets of any medication you currently take.</p></div></li>
       <li class="reveal"><span aria-hidden="true">4</span><div><h3>A list of allergies</h3><p>Especially drug allergies — penicillin, sulpha drugs, aspirin — and any reaction you have had to medication before.</p></div></li>
     </ol>
-    <p class="note reveal">Registration takes about ten minutes. We open a folder for you at reception; on later visits, just give your name and folder number.</p>
   </section>
 
-  <section id="appointment" class="section section-tint">
+  <section id="appointment" class="section section-tint" aria-labelledby="appointment-heading">
     <div class="wrap form-grid">
       <div class="reveal">
-        <h2>Book an appointment</h2>
-        <p>Fill this in and it opens WhatsApp with your details ready to send to reception. We reply during opening hours to confirm a time — sending the form does not by itself confirm the slot.</p>
-        <p>Prefer to talk? Call <a data-config="phone" data-config-href="phone" href="#">Call us</a> or email <a data-config="email" data-config-href="email" href="mailto:reception@riversideclinic.example.ng">reception@riversideclinic.example.ng</a>.</p>
+        <p class="kicker"><span class="kicker-num">05</span> Appointments</p>
+        <h2 id="appointment-heading">Book an appointment</h2>
+        <p class="body-copy">Fill this in and it opens WhatsApp with your details ready to send to reception. We reply during opening hours to confirm a time — sending the form does not by itself confirm the slot.</p>
+        <p class="body-copy">Prefer to talk? Call <a data-config="phone" data-config-href="phone" href="#">Call us</a> or email <a data-config="email" data-config-href="email" href="mailto:reception@riversideclinic.example.ng">reception@riversideclinic.example.ng</a>.</p>
         <p class="note">Please do not send laboratory results or medical records over WhatsApp unless reception asks you to.</p>
       </div>
       <form id="appointment-form" class="form reveal" novalidate>
+        <h3 class="form-title">Appointment request</h3>
         <div class="field">
           <label for="f-name">Patient name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -185,7 +249,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="f-doctor">Preferred doctor (optional)</label>
+            <label for="f-doctor">Preferred doctor <span class="optional">(optional)</span></label>
             <select id="f-doctor" name="doctor">
               <option value="">First available</option>
               <option>Dr. Ngozi Eze</option>
@@ -197,7 +261,8 @@
         <div class="field-row">
           <div class="field">
             <label for="f-date">Preferred date</label>
-            <input id="f-date" name="date" type="date" required>
+            <input id="f-date" name="date" type="date" required aria-describedby="f-date-hint">
+            <p class="hint" id="f-date-hint">Reception confirms the exact time.</p>
           </div>
           <div class="field">
             <label for="f-time">Preferred time</label>
@@ -210,7 +275,7 @@
           </div>
         </div>
         <div class="field">
-          <label for="f-reason">Reason for visit (brief)</label>
+          <label for="f-reason">Reason for visit <span class="optional">(brief, optional)</span></label>
           <textarea id="f-reason" name="reason" rows="3" placeholder="e.g. Fever since yesterday; first visit"></textarea>
         </div>
         <div class="field">
@@ -223,39 +288,43 @@
         </div>
         <p class="form-error" id="form-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" type="submit">Send appointment request on WhatsApp</button>
+        <p class="small-note">This opens WhatsApp. Nothing is sent until you press send there, and the slot is confirmed only when reception replies.</p>
       </form>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
+    <div class="footer-brand">
       <p class="footer-name" data-config="businessName">Riverside Clinic &amp; Pharmacy</p>
-      <p data-config="address">14 Tombia Street, GRA Phase 2, Port Harcourt, Rivers State</p>
+      <p class="footer-tag">General practice, paediatrics, dental, laboratory and pharmacy in GRA Phase 2, Port Harcourt.</p>
+      <p class="footer-emergency">Emergency / after-hours: <a data-config="phone" data-config-href="phone" href="#">Call us</a></p>
     </div>
-    <div>
+    <nav class="footer-col" aria-label="Footer">
+      <h3>Clinic</h3>
+      <a href="#departments">Departments</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#hours">Opening hours</a>
+      <a href="#visit">Your first visit</a>
+      <a href="#appointment">Book an appointment</a>
+    </nav>
+    <div class="footer-col">
+      <h3>Reception</h3>
+      <p data-config="address">14 Tombia Street, GRA Phase 2, Port Harcourt, Rivers State</p>
       <p><a data-config="phone" data-config-href="phone" href="#">Call us</a></p>
       <p><a data-config="email" data-config-href="email" href="mailto:reception@riversideclinic.example.ng">reception@riversideclinic.example.ng</a></p>
       <p data-config="hours">Clinic: Mon–Sat 8am–8pm, Sun 10am–4pm. Pharmacy: Mon–Sat 8am–10pm, Sun 10am–8pm.</p>
     </div>
-    <div>
-      <nav aria-label="Footer">
-        <a href="#departments">Departments</a>
-        <a href="#doctors">Doctors</a>
-        <a href="#hours">Opening hours</a>
-        <a href="#appointment">Book an appointment</a>
-      </nav>
-    </div>
   </div>
   <div class="wrap footer-base">
-    <p>© <span data-year>2026</span> <span data-config="businessName">Riverside Clinic &amp; Pharmacy</span>. Photography via Pexels.</p>
+    <p>© <span data-year>2026</span> <span data-config="businessName">Riverside Clinic &amp; Pharmacy</span></p>
+    <p class="credit">Photography via Pexels.</p>
   </div>
 </footer>
 
 <a class="wa-float" data-wa-link data-wa-message="Hello Riverside Clinic, I would like to book an appointment." href="#" target="_blank" rel="noopener" aria-label="Message Riverside Clinic on WhatsApp">
-  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C6 9.6 10.5 5.2 16 5.2s10 4.4 10 9.7-4.5 9.8-10 9.8zm5.5-7.3c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
   <span>WhatsApp us</span>
 </a>
 

@@ -5,276 +5,599 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business Website Templates — 13 starting points for Nigerian local businesses</title>
 <meta name="description" content="Thirteen standalone HTML, CSS and JavaScript website templates, each modelled on a specific Nigerian local business. Edit one CONFIG block to make each one yours.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business Website Templates — 13 Nigerian local businesses">
+<meta property="og:description" content="A phone shop in Computer Village, a kitchen in Yaba, a clinic in Port Harcourt: thirteen website templates written the way each business would actually write them.">
+<meta property="og:image" content="https://images.pexels.com/photos/15671380/pexels-photo-15671380.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a1713'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23f6f3ec' text-anchor='middle'%3E13%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
+  /* Studio work index: paper, ink, one rust. Instrument Serif display,
+     Space Grotesk text, IBM Plex Mono for the index furniture. */
   :root {
-    --paper: #fbfaf7;
-    --ink: #1b1a17;
-    --muted: #66625a;
-    --line: #e2ded4;
-    --accent: #9a5b2e;
-    --serif: "Cormorant Garamond", Georgia, serif;
-    --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --paper: #f6f3ec;
+    --paper-deep: #eee8db;
+    --ink: #1a1713;
+    --muted: #5b554b;        /* on paper: ~6.6:1 */
+    --rust: #96401c;         /* on paper: ~5.9:1 */
+    --rust-bright: #e08a5f;  /* on ink only */
+    --line: #d9d2c2;
+    --line-dark: #38322a;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+    --measure: 80rem;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+  img { display: block; max-width: 100%; }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: var(--ink); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+  .site-footer :focus-visible { outline-color: var(--rust-bright); }
 
-  .page { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3.5rem); }
-
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding: 1.75rem 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
+  .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .skip-link {
+    position: absolute; left: 1rem; top: -4rem; z-index: 60;
+    background: var(--ink); color: var(--paper);
+    padding: 0.75rem 1.25rem; font-size: 0.9rem; text-decoration: none;
+    transition: top 0.2s ease;
   }
+  .skip-link:focus { top: 1rem; }
 
-  .intro { padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4rem); max-width: 46rem; }
-  h1 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: clamp(2.3rem, 5.5vw, 3.8rem);
-    line-height: 1.12;
+  .wrap { max-width: var(--measure); margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* Masthead */
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 0.4rem 2rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--mono); font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .topbar .topbar-right { color: var(--rust); }
+
+  .masthead {
+    display: grid; grid-template-columns: 1fr; gap: 2rem;
+    padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(2.25rem, 5vw, 4rem);
+  }
+  .masthead-kicker {
     margin: 0 0 1.25rem;
+    font-family: var(--mono); font-size: 0.75rem;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust);
   }
-  .intro p { margin: 0; color: var(--muted); font-size: 1.0625rem; max-width: 38rem; }
+  h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(3rem, 8.5vw, 6.5rem);
+    line-height: 0.98; letter-spacing: -0.01em;
+    margin: 0;
+  }
+  h1 em { font-style: italic; color: var(--rust); }
+  .masthead-side { max-width: 30rem; }
+  .masthead-side p { margin: 0 0 1.25rem; color: var(--muted); font-size: 1.05rem; }
+  .masthead-side p strong { color: var(--ink); font-weight: 600; }
+  .masthead-facts {
+    display: grid; grid-template-columns: repeat(3, auto);
+    justify-content: start; gap: 1rem clamp(1.5rem, 4vw, 2.75rem);
+    margin: 0; padding-top: 1.4rem; border-top: 1px solid var(--line);
+  }
+  .masthead-facts dt {
+    font-family: var(--mono); font-size: 0.68rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust);
+    margin-bottom: 0.3rem;
+  }
+  .masthead-facts dd { margin: 0; font-weight: 600; font-size: 0.98rem; }
 
-  .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .index li { border-bottom: 1px solid var(--line); }
-  .index a {
+  /* Filter bar */
+  .filterbar {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .filter-label {
+    font-family: var(--mono); font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filter-btn {
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    font: inherit; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.04em;
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--ink); border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .filter-btn:hover { background: var(--paper-deep); }
+  .filter-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .filter-count {
+    margin: 0 0 0 auto;
+    font-family: var(--mono); font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* The index */
+  .index { list-style: none; margin: 0; padding: 0; }
+  .row { border-bottom: 1px solid var(--line); }
+  .row[hidden] { display: none; }
+  .row-link {
     display: grid;
-    grid-template-columns: 2.5rem 4.5rem 1fr 1.5rem;
-    align-items: center;
-    gap: 1rem 1.25rem;
-    padding: 1.25rem 0.75rem;
-    margin: 0 -0.75rem;
+    grid-template-columns: 2.75rem 1fr auto;
+    grid-template-areas:
+      "num main arrow"
+      "num thumb thumb";
+    align-items: start;
+    gap: 0.9rem 1.1rem;
+    padding: 1.5rem 0.9rem;
+    margin-inline: -0.9rem;
     text-decoration: none;
-    transition: background-color 0.25s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
-  .index a:hover { background: #f3f0e8; }
-  .num { font-size: 0.85rem; color: var(--accent); letter-spacing: 0.08em; }
-  .thumb { width: 4.5rem; height: 4.5rem; object-fit: cover; display: block; }
+  .num {
+    grid-area: num;
+    font-family: var(--mono); font-size: 0.85rem;
+    letter-spacing: 0.1em; color: var(--rust);
+    padding-top: 0.55rem;
+    transition: color 0.3s ease;
+  }
+  .row-main { grid-area: main; min-width: 0; transition: transform 0.3s ease; }
   .name {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 1.55rem;
-    line-height: 1.2;
     display: block;
+    font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    line-height: 1.08; letter-spacing: -0.005em;
   }
-  .trade { color: var(--muted); font-size: 0.95rem; }
-  .desc { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; }
-  .city { display: none; color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
-  .arrow { color: var(--accent); font-size: 1.15rem; transition: transform 0.25s ease; }
-  .index a:hover .arrow { transform: translateX(4px); }
+  .trade {
+    display: block; margin-top: 0.35rem;
+    font-family: var(--mono); font-size: 0.72rem;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--rust);
+    transition: color 0.3s ease;
+  }
+  .desc {
+    display: block; margin-top: 0.55rem;
+    color: var(--muted); font-size: 0.97rem; max-width: 34rem;
+    transition: color 0.3s ease;
+  }
+  .city {
+    grid-area: city; display: none;
+    font-family: var(--mono); font-size: 0.78rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
+    padding-top: 0.7rem;
+    transition: color 0.3s ease;
+  }
+  .thumb-wrap {
+    grid-area: thumb; overflow: hidden; background: var(--paper-deep);
+    width: min(11rem, 52vw);
+  }
+  .thumb {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .arrow {
+    grid-area: arrow;
+    font-size: 1.4rem; line-height: 1; color: var(--rust);
+    padding-top: 0.45rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+  /* Hover / keyboard focus: the row inverts, the name steps forward,
+     the thumbnail pushes in. One gesture, three parts. */
+  .row-link:hover, .row-link:focus-visible {
+    background: var(--ink); color: var(--paper);
+  }
+  .row-link:hover .num, .row-link:focus-visible .num,
+  .row-link:hover .trade, .row-link:focus-visible .trade,
+  .row-link:hover .arrow, .row-link:focus-visible .arrow { color: var(--rust-bright); }
+  .row-link:hover .desc, .row-link:focus-visible .desc,
+  .row-link:hover .city, .row-link:focus-visible .city { color: #cfc6b4; }
+  .row-link:hover .row-main, .row-link:focus-visible .row-main { transform: translateX(0.5rem); }
+  .row-link:hover .thumb, .row-link:focus-visible .thumb { transform: scale(1.06); }
+  .row-link:hover .arrow, .row-link:focus-visible .arrow { transform: translateX(0.35rem); }
 
-  footer {
-    padding: clamp(2.5rem, 6vw, 4rem) 0 3rem;
-    color: var(--muted);
-    font-size: 0.95rem;
-    max-width: 42rem;
+  .index-empty {
+    padding: 3rem 0; color: var(--muted);
+    font-family: var(--serif); font-style: italic; font-size: 1.3rem;
   }
-  footer h2 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 1.6rem;
-    color: var(--ink);
-    margin: 0 0 0.75rem;
-  }
-  footer p { margin: 0 0 1rem; }
-  footer code {
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 0.88em;
-    background: #f0ede4;
-    padding: 0.1em 0.35em;
-  }
-  .credit { font-size: 0.85rem; }
 
-  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  /* Footer */
+  .site-footer { background: var(--ink); color: var(--paper); margin-top: clamp(3.5rem, 8vw, 6rem); }
+  .footer-inner { padding-block: clamp(3rem, 7vw, 5rem) 2.5rem; }
+  .footer-kicker {
+    margin: 0 0 1rem;
+    font-family: var(--mono); font-size: 0.72rem;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust-bright);
+  }
+  .site-footer h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08;
+    margin: 0 0 clamp(2rem, 5vw, 3.25rem); max-width: 34rem;
+  }
+  .site-footer h2 em { font-style: italic; color: var(--rust-bright); }
+  .steps {
+    list-style: none; margin: 0 0 clamp(2.5rem, 6vw, 4rem); padding: 0;
+    display: grid; grid-template-columns: 1fr; gap: 2rem;
+  }
+  .steps li { border-top: 1px solid var(--line-dark); padding-top: 1.4rem; }
+  .step-no {
+    margin: 0 0 0.9rem;
+    font-family: var(--mono); font-size: 0.72rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust-bright);
+  }
+  .steps h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.55rem; }
+  .steps p { margin: 0; color: #cfc6b4; font-size: 0.97rem; max-width: 24rem; }
+  .steps code {
+    font-family: var(--mono); font-size: 0.86em;
+    background: #2a251e; color: var(--paper);
+    padding: 0.12em 0.4em;
+  }
+  .footer-links {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--line-dark);
+  }
+  .footer-links a {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--paper); text-decoration: none;
+    border-bottom: 1px solid var(--rust-bright);
+  }
+  .footer-links a:hover { color: var(--rust-bright); }
+  .footer-base {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem 2.25rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.88rem; color: #a89d89;
+  }
+  .footer-base p { margin: 0; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .reveal.is-visible { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .index a, .arrow { transition: none; }
-    .index a:hover .arrow { transform: none; }
+
+  @media (min-width: 820px) {
+    .masthead { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 3rem; }
+    .masthead-side { padding-bottom: 0.6rem; }
+    .row-link {
+      grid-template-columns: 3.5rem minmax(0, 1fr) auto clamp(8.5rem, 15vw, 12rem) 2rem;
+      grid-template-areas: "num main city thumb arrow";
+      align-items: center;
+      padding-block: 1.6rem;
+    }
+    .city { display: block; }
+    .thumb-wrap { width: 100%; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 2rem clamp(2rem, 4vw, 3.5rem); }
   }
 
-  @media (min-width: 760px) {
-    .index a { grid-template-columns: 3rem 5.5rem 1fr auto 1.5rem; }
-    .thumb { width: 5.5rem; height: 5.5rem; }
-    .city { display: block; text-align: right; }
+  @media (max-width: 560px) {
+    .filter-count { margin-left: 0; width: 100%; }
+    .masthead-facts { grid-template-columns: 1fr 1fr; }
+    .row-link { padding-inline: 0.6rem; margin-inline: -0.6rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .row-link, .row-main, .thumb, .arrow, .num, .trade, .desc, .city,
+    .filter-btn, .skip-link { transition: none; }
+    .row-link:hover .row-main, .row-link:focus-visible .row-main,
+    .row-link:hover .thumb, .row-link:focus-visible .thumb,
+    .row-link:hover .arrow, .row-link:focus-visible .arrow { transform: none; }
   }
 </style>
 </head>
 <body>
-<div class="page">
+<a class="skip-link" href="#index-heading">Skip to the template index</a>
 
-  <header>
+<div class="wrap">
+  <header class="topbar">
     <span>Business Website Templates</span>
-    <span>HTML &middot; CSS &middot; JavaScript</span>
+    <span class="topbar-right">Index &middot; 01&ndash;13</span>
   </header>
 
-  <section class="intro">
-    <h1>A set of 13 starting points for Nigerian local businesses.</h1>
-    <p>Each template is modelled on one specific business &mdash; a phone shop in
-    Ikeja, a kitchen in Yaba, a clinic in Port Harcourt &mdash; with copy and
-    prices written the way that business would actually write them. Take the one
-    closest to yours, change the details, and put your own photographs in.</p>
+  <section class="masthead" aria-labelledby="page-heading">
+    <div>
+      <p class="masthead-kicker">For Nigerian local businesses</p>
+      <h1 id="page-heading">Thirteen businesses,<br><em>thirteen websites.</em></h1>
+    </div>
+    <div class="masthead-side">
+      <p>Each template is modelled on <strong>one specific business</strong> — a phone
+      shop in Computer Village, a kitchen in Yaba, a clinic in Port Harcourt — with
+      copy and naira prices written the way that business would actually write them.
+      Take the one closest to yours, change the details, put your own photographs in.</p>
+      <dl class="masthead-facts">
+        <div><dt>Templates</dt><dd>13</dd></div>
+        <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
+        <div><dt>To make it yours</dt><dd>One CONFIG block</dd></div>
+      </dl>
+    </div>
   </section>
 
   <main>
-    <ol class="index">
-      <li class="reveal"><a href="phone-shop/">
-        <span class="num">01</span>
-        <img class="thumb" src="https://images.pexels.com/photos/7428580/pexels-photo-7428580.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Phones on display in a shop" loading="lazy">
-        <span><span class="name">Northbridge Mobile</span>
-        <span class="trade">Phone shop &amp; repairs</span>
-        <span class="desc">New and fairly-used phones, with screen and battery repairs done while you wait.</span></span>
-        <span class="city">Ikeja, Lagos</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+    <div class="filterbar">
+      <span class="filter-label" id="filter-label">Show</span>
+      <div class="filters" role="group" aria-labelledby="filter-label">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All thirteen</button>
+        <button class="filter-btn" type="button" data-filter="lagos" aria-pressed="false">Lagos</button>
+        <button class="filter-btn" type="button" data-filter="abuja" aria-pressed="false">Abuja</button>
+        <button class="filter-btn" type="button" data-filter="elsewhere" aria-pressed="false">Ibadan, Enugu &amp; Port Harcourt</button>
+      </div>
+      <p class="filter-count" id="filter-count" role="status">Showing 13 of 13</p>
+    </div>
 
-      <li class="reveal"><a href="lash-beauty-studio/">
-        <span class="num">02</span>
-        <img class="thumb" src="https://images.pexels.com/photos/7755654/pexels-photo-7755654.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="A lash technician at work in a beauty studio" loading="lazy">
-        <span><span class="name">Studio Eleven</span>
-        <span class="trade">Lash &amp; beauty studio</span>
-        <span class="desc">Lash extensions, brows and facials, booked by appointment in Lekki Phase 1.</span></span>
-        <span class="city">Lekki, Lagos</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+    <h2 class="visually-hidden" id="index-heading">Template index</h2>
+    <ol class="index" id="template-index">
+      <li class="row reveal" data-place="lagos">
+        <a class="row-link" href="phone-shop/" aria-label="Northbridge Mobile — Phone shop &amp; repairs, Computer Village, Ikeja. Open template">
+          <span class="num" aria-hidden="true">01</span>
+          <span class="row-main">
+            <span class="name">Northbridge Mobile</span>
+            <span class="trade">Phone shop &amp; repairs</span>
+            <span class="desc">New and fairly-used phones, with screen and battery repairs done while you wait.</span>
+          </span>
+          <span class="city">Computer Village, Ikeja</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/7428580/pexels-photo-7428580.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="Phones on display in a shop" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="hair-salon-barber/">
-        <span class="num">03</span>
-        <img class="thumb" src="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="A barber cutting a client's hair" loading="lazy">
-        <span><span class="name">Sharp Line</span>
-        <span class="trade">Barbers &amp; braiding</span>
-        <span class="desc">Cuts and shaves on one side of the shop, braiding and weaves on the other.</span></span>
-        <span class="city">Surulere, Lagos</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="lagos">
+        <a class="row-link" href="lash-beauty-studio/" aria-label="Studio Eleven — Lash &amp; beauty studio, Lekki, Lagos. Open template">
+          <span class="num" aria-hidden="true">02</span>
+          <span class="row-main">
+            <span class="name">Studio Eleven</span>
+            <span class="trade">Lash &amp; beauty studio</span>
+            <span class="desc">Lash extensions, brows and facials, booked by appointment in Lekki Phase 1.</span>
+          </span>
+          <span class="city">Lekki, Lagos</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/7755654/pexels-photo-7755654.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A lash technician at work in a beauty studio" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="restaurant-food/">
-        <span class="num">04</span>
-        <img class="thumb" src="https://images.pexels.com/photos/15671380/pexels-photo-15671380.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="A plated meal served at a restaurant table" loading="lazy">
-        <span><span class="name">Kaya Kitchen</span>
-        <span class="trade">Restaurant</span>
-        <span class="desc">Jollof, grills and soups for lunch and dinner, with delivery around Yaba.</span></span>
-        <span class="city">Yaba, Lagos</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="lagos">
+        <a class="row-link" href="hair-salon-barber/" aria-label="Sharp Line — Barbers &amp; braiding, Surulere, Lagos. Open template">
+          <span class="num" aria-hidden="true">03</span>
+          <span class="row-main">
+            <span class="name">Sharp Line</span>
+            <span class="trade">Barbers &amp; braiding</span>
+            <span class="desc">Cuts and shaves on one side of the shop, braiding and weaves on the other.</span>
+          </span>
+          <span class="city">Surulere, Lagos</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A barber cutting a client&#x27;s hair" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="fashion-clothing/">
-        <span class="num">05</span>
-        <img class="thumb" src="https://images.pexels.com/photos/8484204/pexels-photo-8484204.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Garments hanging in a fashion studio" loading="lazy">
-        <span><span class="name">Adaeze Studio</span>
-        <span class="trade">Fashion &amp; tailoring</span>
-        <span class="desc">Occasion wear and everyday tailoring, made to measure from your fabric or ours.</span></span>
-        <span class="city">Victoria Island, Lagos</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="lagos">
+        <a class="row-link" href="restaurant-food/" aria-label="Kaya Kitchen — Restaurant, Yaba, Lagos. Open template">
+          <span class="num" aria-hidden="true">04</span>
+          <span class="row-main">
+            <span class="name">Kaya Kitchen</span>
+            <span class="trade">Restaurant</span>
+            <span class="desc">Jollof, grills and soups for lunch and dinner, with delivery around Yaba.</span>
+          </span>
+          <span class="city">Yaba, Lagos</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/15671380/pexels-photo-15671380.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A plated meal served at a restaurant table" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="perfume-cosmetics/">
-        <span class="num">06</span>
-        <img class="thumb" src="https://images.pexels.com/photos/30618765/pexels-photo-30618765.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Perfume bottles arranged on a shelf" loading="lazy">
-        <span><span class="name">Oud &amp; Amber</span>
-        <span class="trade">Perfume &amp; cosmetics</span>
-        <span class="desc">Oud oils, sprays and skincare, with honest advice on what suits your skin.</span></span>
-        <span class="city">Maitama, Abuja</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="lagos">
+        <a class="row-link" href="fashion-clothing/" aria-label="Adaeze Studio — Fashion &amp; tailoring, Victoria Island, Lagos. Open template">
+          <span class="num" aria-hidden="true">05</span>
+          <span class="row-main">
+            <span class="name">Adaeze Studio</span>
+            <span class="trade">Fashion &amp; tailoring</span>
+            <span class="desc">Occasion wear and everyday tailoring, made to measure from your fabric or ours.</span>
+          </span>
+          <span class="city">Victoria Island, Lagos</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/8484204/pexels-photo-8484204.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="Garments hanging in a fashion studio" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="church-ministry/">
-        <span class="num">07</span>
-        <img class="thumb" src="https://images.pexels.com/photos/30550589/pexels-photo-30550589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="A congregation gathered for a church service" loading="lazy">
-        <span><span class="name">Grace Assembly</span>
-        <span class="trade">Church</span>
-        <span class="desc">Sunday services, midweek Bible study and a welcome for first-time visitors.</span></span>
-        <span class="city">Bodija, Ibadan</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="abuja">
+        <a class="row-link" href="perfume-cosmetics/" aria-label="Oud &amp; Amber — Perfume &amp; cosmetics, Maitama, Abuja. Open template">
+          <span class="num" aria-hidden="true">06</span>
+          <span class="row-main">
+            <span class="name">Oud &amp; Amber</span>
+            <span class="trade">Perfume &amp; cosmetics</span>
+            <span class="desc">Oud oils, sprays and skincare, with honest advice on what suits your skin.</span>
+          </span>
+          <span class="city">Maitama, Abuja</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/30618765/pexels-photo-30618765.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="Perfume bottles arranged on a shelf" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="school-training/">
-        <span class="num">08</span>
-        <img class="thumb" src="https://images.pexels.com/photos/34211750/pexels-photo-34211750.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Pupils in a classroom" loading="lazy">
-        <span><span class="name">New Haven Academy</span>
-        <span class="trade">School</span>
-        <span class="desc">Nursery, primary and secondary classes, with admissions open each term.</span></span>
-        <span class="city">Enugu</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="elsewhere">
+        <a class="row-link" href="church-ministry/" aria-label="Grace Assembly — Church, Bodija, Ibadan. Open template">
+          <span class="num" aria-hidden="true">07</span>
+          <span class="row-main">
+            <span class="name">Grace Assembly</span>
+            <span class="trade">Church</span>
+            <span class="desc">Sunday services, midweek Bible study and a welcome for first-time visitors.</span>
+          </span>
+          <span class="city">Bodija, Ibadan</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/30550589/pexels-photo-30550589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A congregation gathered for a church service" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="clinic-pharmacy-health/">
-        <span class="num">09</span>
-        <img class="thumb" src="https://images.pexels.com/photos/4266936/pexels-photo-4266936.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="A pharmacist at the counter of a pharmacy" loading="lazy">
-        <span><span class="name">Riverside Clinic &amp; Pharmacy</span>
-        <span class="trade">Clinic &amp; pharmacy</span>
-        <span class="desc">Consultations, laboratory tests and a pharmacy under one roof.</span></span>
-        <span class="city">Port Harcourt</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="elsewhere">
+        <a class="row-link" href="school-training/" aria-label="New Haven Academy — School, Enugu. Open template">
+          <span class="num" aria-hidden="true">08</span>
+          <span class="row-main">
+            <span class="name">New Haven Academy</span>
+            <span class="trade">School</span>
+            <span class="desc">Nursery, primary and secondary classes, with admissions open each term.</span>
+          </span>
+          <span class="city">Enugu</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/34211750/pexels-photo-34211750.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="Pupils in a classroom" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="real-estate-rentals/">
-        <span class="num">10</span>
-        <img class="thumb" src="https://images.pexels.com/photos/31817157/pexels-photo-31817157.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="The front of a residential building" loading="lazy">
-        <span><span class="name">Cornerstone Realty</span>
-        <span class="trade">Real estate</span>
-        <span class="desc">Flats and duplexes to rent and buy across Lekki, with viewings arranged on WhatsApp.</span></span>
-        <span class="city">Lekki, Lagos</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="elsewhere">
+        <a class="row-link" href="clinic-pharmacy-health/" aria-label="Riverside Clinic &amp; Pharmacy — Clinic &amp; pharmacy, Port Harcourt. Open template">
+          <span class="num" aria-hidden="true">09</span>
+          <span class="row-main">
+            <span class="name">Riverside Clinic &amp; Pharmacy</span>
+            <span class="trade">Clinic &amp; pharmacy</span>
+            <span class="desc">Consultations, laboratory tests and a pharmacy under one roof.</span>
+          </span>
+          <span class="city">Port Harcourt</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/4266936/pexels-photo-4266936.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A pharmacist at the counter of a pharmacy" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="logistics-delivery/">
-        <span class="num">11</span>
-        <img class="thumb" src="https://images.pexels.com/photos/29786116/pexels-photo-29786116.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Parcels being loaded for delivery" loading="lazy">
-        <span><span class="name">TransRoute Logistics</span>
-        <span class="trade">Delivery &amp; haulage</span>
-        <span class="desc">Same-day delivery within Lagos and haulage to other states from Apapa.</span></span>
-        <span class="city">Apapa, Lagos</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="lagos">
+        <a class="row-link" href="real-estate-rentals/" aria-label="Cornerstone Realty — Real estate, Lekki, Lagos. Open template">
+          <span class="num" aria-hidden="true">10</span>
+          <span class="row-main">
+            <span class="name">Cornerstone Realty</span>
+            <span class="trade">Real estate</span>
+            <span class="desc">Flats and duplexes to rent and buy across Lekki, with viewings arranged on WhatsApp.</span>
+          </span>
+          <span class="city">Lekki, Lagos</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/31817157/pexels-photo-31817157.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="The front of a residential building" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="construction-engineering/">
-        <span class="num">12</span>
-        <img class="thumb" src="https://images.pexels.com/photos/1078879/pexels-photo-1078879.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="A building under construction" loading="lazy">
-        <span><span class="name">Stonebridge Construction</span>
-        <span class="trade">Construction</span>
-        <span class="desc">New builds, renovations and finishing work, priced from a site visit and a written quote.</span></span>
-        <span class="city">Abuja</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="lagos">
+        <a class="row-link" href="logistics-delivery/" aria-label="TransRoute Logistics — Delivery &amp; haulage, Apapa, Lagos. Open template">
+          <span class="num" aria-hidden="true">11</span>
+          <span class="row-main">
+            <span class="name">TransRoute Logistics</span>
+            <span class="trade">Delivery &amp; haulage</span>
+            <span class="desc">Same-day delivery within Lagos and haulage to other states from Apapa.</span>
+          </span>
+          <span class="city">Apapa, Lagos</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/29786116/pexels-photo-29786116.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="Parcels being loaded for delivery" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
 
-      <li class="reveal"><a href="events-photography/">
-        <span class="num">13</span>
-        <img class="thumb" src="https://images.pexels.com/photos/19712164/pexels-photo-19712164.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="A couple holding hands during their wedding ceremony" loading="lazy">
-        <span><span class="name">Tunde Adeyemi Photography</span>
-        <span class="trade">Events photography</span>
-        <span class="desc">Traditional and white weddings photographed as they happen, based in Ikeja.</span></span>
-        <span class="city">Lagos</span><span class="arrow" aria-hidden="true">&rarr;</span>
-      </a></li>
+      <li class="row reveal" data-place="abuja">
+        <a class="row-link" href="construction-engineering/" aria-label="Stonebridge Construction — Construction, Abuja. Open template">
+          <span class="num" aria-hidden="true">12</span>
+          <span class="row-main">
+            <span class="name">Stonebridge Construction</span>
+            <span class="trade">Construction</span>
+            <span class="desc">New builds, renovations and finishing work, priced from a site visit and a written quote.</span>
+          </span>
+          <span class="city">Abuja</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/1078879/pexels-photo-1078879.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A building under construction" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
+
+      <li class="row reveal" data-place="lagos">
+        <a class="row-link" href="events-photography/" aria-label="Tunde Adeyemi Photography — Events photography, Ikeja, Lagos. Open template">
+          <span class="num" aria-hidden="true">13</span>
+          <span class="row-main">
+            <span class="name">Tunde Adeyemi Photography</span>
+            <span class="trade">Events photography</span>
+            <span class="desc">Traditional and white weddings photographed as they happen, based in Ikeja.</span>
+          </span>
+          <span class="city">Ikeja, Lagos</span>
+          <span class="thumb-wrap"><img class="thumb" src="https://images.pexels.com/photos/19712164/pexels-photo-19712164.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=480" alt="A couple holding hands during their wedding ceremony" width="480" height="360" loading="lazy"></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </li>
     </ol>
+    <p class="index-empty" id="index-empty" hidden>No templates in this part of the country yet.</p>
   </main>
-
-  <footer>
-    <h2>Using a template</h2>
-    <p>Open the folder for the business closest to yours. In that folder's
-    <code>script.js</code>, edit the <code>CONFIG</code> block at the top &mdash;
-    business name, phone, WhatsApp number, email, address and hours. The page
-    reads those values everywhere they appear, including the WhatsApp buttons
-    and enquiry forms.</p>
-    <p>Then replace the sample copy, prices and photographs in
-    <code>index.html</code> with your own. Each template is plain HTML, CSS and
-    JavaScript with no build step, so it can be hosted on GitHub Pages, Vercel
-    or any static host.</p>
-    <p class="credit">Photography via Pexels.</p>
-  </footer>
-
 </div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-kicker">Using a template</p>
+    <h2>Pick the business closest to yours. <em>Then make it yours.</em></h2>
+    <ol class="steps">
+      <li>
+        <p class="step-no">Step 01</p>
+        <h3>Open the folder</h3>
+        <p>Each template is a self-contained folder of plain HTML, CSS and
+        JavaScript. No build step, nothing to install.</p>
+      </li>
+      <li>
+        <p class="step-no">Step 02</p>
+        <h3>Edit one CONFIG block</h3>
+        <p>In that folder&rsquo;s <code>script.js</code>, change the business name,
+        phone, WhatsApp number, email, address and hours. The page reads those
+        values everywhere, including WhatsApp buttons and enquiry forms.</p>
+      </li>
+      <li>
+        <p class="step-no">Step 03</p>
+        <h3>Replace copy and photographs</h3>
+        <p>Swap the sample words, prices and pictures in <code>index.html</code>
+        for your own, then host the folder on GitHub Pages, Vercel or any
+        static host.</p>
+      </li>
+    </ol>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="https://github.com/Ikesons54/business-website-templates" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">&rarr;</span></a>
+      <a href="https://business-website-templates-gray.vercel.app/" target="_blank" rel="noopener">Live preview on Vercel <span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <p>Business Website Templates — thirteen starting points, written for real trades.</p>
+    <p>Photography via Pexels.</p>
+  </div>
+</footer>
+
 <script>
 (function () {
   "use strict";
+
+  // Filter the index by place. Buttons carry aria-pressed; the count
+  // is a live region so the change is announced.
+  var buttons = document.querySelectorAll(".filter-btn");
+  var rows = document.querySelectorAll("#template-index .row");
+  var count = document.getElementById("filter-count");
+  var empty = document.getElementById("index-empty");
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var filter = btn.getAttribute("data-filter");
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      var shown = 0;
+      rows.forEach(function (row) {
+        var match = filter === "all" || row.getAttribute("data-place") === filter;
+        row.hidden = !match;
+        if (match) {
+          shown += 1;
+          row.classList.add("is-visible");
+        }
+      });
+      count.textContent = "Showing " + shown + " of " + rows.length;
+      empty.hidden = shown !== 0;
+    });
+  });
+
+  // Quiet fade and rise as rows come into view.
   var els = document.querySelectorAll(".reveal");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced || !("IntersectionObserver" in window)) {
@@ -288,7 +611,7 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08 });
+  }, { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
   els.forEach(function (el) { observer.observe(el); });
 })();
 </script>

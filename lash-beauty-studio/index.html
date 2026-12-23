@@ -5,137 +5,208 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio Eleven — Lash &amp; Brow Studio, Lekki Phase 1, Lagos</title>
 <meta name="description" content="Studio Eleven is a lash and brow studio in Lekki Phase 1, Lagos: classic, hybrid and volume lash sets, infills, lash lifts and brow lamination, with patch tests and honest aftercare.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Eleven — Lash &amp; Brow Studio, Lekki Phase 1">
+<meta property="og:description" content="A two-bed lash and brow studio on Admiralty Way. One client at a time, sets mapped to your eye shape. By appointment only.">
+<meta property="og:image" content="https://images.pexels.com/photos/7755654/pexels-photo-7755654.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232e211b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f8f3ec' text-anchor='middle'%3E11%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  "name": "Studio Eleven",
+  "description": "Lash and brow studio in Lekki Phase 1: classic, hybrid and volume sets, infills, lash lifts and brow lamination.",
+  "telephone": "+234 800 000 0000",
+  "email": "book@studioeleven.ng",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "11B Admiralty Way",
+    "addressLocality": "Lekki Phase 1",
+    "addressRegion": "Lagos",
+    "addressCountry": "NG"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  }],
+  "priceRange": "₦₦₦"
+}
+</script>
 </head>
 <body>
-<header class="topbar">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar" data-header>
   <a class="brand" href="#top" data-config="businessName">Studio Eleven</a>
-  <nav aria-label="Main">
-    <a href="#treatments">Treatments</a><a href="#patch-test">Patch test</a><a href="#aftercare">Aftercare</a><a href="#book">Book</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+    <span class="menu-toggle-bars" aria-hidden="true"></span>
+    <span>Menu</span>
+  </button>
+  <nav class="main-nav" id="main-nav" aria-label="Main" data-nav>
+    <a href="#treatments">Treatments</a>
+    <a href="#patch-test">Patch test</a>
+    <a href="#aftercare">Aftercare</a>
+    <a href="#book">Book</a>
   </nav>
 </header>
 
-<main id="top">
-  <section class="hero reveal">
-    <div class="hero-copy">
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-heading">
+    <div class="hero-copy reveal">
       <p class="kicker">Lekki Phase 1 · Lagos</p>
-      <h1>Lashes, done<br><em>quietly</em> well.</h1>
+      <h1 id="hero-heading">Lashes, done<br><em>quietly</em> well.</h1>
       <p class="lede">Studio Eleven is a two-bed lash and brow studio on Admiralty Way. One client at a time, no rushing between appointments, and sets mapped to your eye shape rather than copied from a photograph.</p>
-      <p class="hero-meta">Open <span data-config="hours">Tue–Sat, 9am–6pm</span> · By appointment only</p>
-      <p><a class="btn" href="#book">Book an appointment</a></p>
+      <p class="hero-actions"><a class="btn" href="#book">Book an appointment</a></p>
+      <p class="hero-meta">Open <span data-config="hours">Tue–Sat, 9am–6pm</span> &nbsp;·&nbsp; By appointment only</p>
     </div>
-    <figure class="hero-img">
-      <img src="https://images.pexels.com/photos/7755654/pexels-photo-7755654.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A client resting during a lash treatment in a calm studio" width="1000" height="1250">
+    <figure class="hero-img reveal">
+      <img src="https://images.pexels.com/photos/7755654/pexels-photo-7755654.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="A client resting during a lash treatment in a calm studio" width="1000" height="1250" fetchpriority="high">
+      <figcaption>Two beds, one client at a time. Most clients sleep through the second hour.</figcaption>
     </figure>
   </section>
 
-  <section id="treatments" class="section reveal">
-    <h2>Treatments</h2>
-    <p class="intro">Every full set begins with a short consultation: your natural lashes, how you wear makeup, and how much upkeep you honestly want. If your lashes will not safely carry the set you asked for, we will tell you and suggest the one they will.</p>
+  <section id="treatments" class="section" aria-labelledby="treatments-heading">
+    <div class="section-head reveal">
+      <p class="kicker">The menu</p>
+      <h2 id="treatments-heading">Treatments</h2>
+      <p class="intro">Every full set begins with a short consultation: your natural lashes, how you wear makeup, and how much upkeep you honestly want. If your lashes will not safely carry the set you asked for, we will tell you and suggest the one they will.</p>
+    </div>
     <ol class="treatments">
-      <li>
-        <span class="t-num">01</span>
+      <li class="reveal">
+        <span class="t-num" aria-hidden="true">01</span>
         <div class="t-body">
           <h3>Classic lash set</h3>
           <p>One extension on each natural lash. The result reads as your own lashes on their best day — defined, not dramatic. A good first set.</p>
         </div>
-        <p class="t-meta">2 hours<br><strong>₦45,000</strong></p>
+        <p class="t-meta"><span class="t-time">2 hours</span><strong>₦45,000</strong></p>
       </li>
-      <li>
-        <span class="t-num">02</span>
+      <li class="reveal">
+        <span class="t-num" aria-hidden="true">02</span>
         <div class="t-body">
           <h3>Hybrid lash set</h3>
           <p>A mix of classic lashes and light handmade fans. More fullness than classic, still soft at the edges. Our most-booked set for weddings and owambe weekends.</p>
         </div>
-        <p class="t-meta">2 hours 15 mins<br><strong>₦58,000</strong></p>
+        <p class="t-meta"><span class="t-time">2 hours 15 mins</span><strong>₦58,000</strong></p>
       </li>
-      <li>
-        <span class="t-num">03</span>
+      <li class="reveal">
+        <span class="t-num" aria-hidden="true">03</span>
         <div class="t-body">
           <h3>Volume lash set</h3>
           <p>Fine fans of three to five lashes throughout, built by hand during your appointment. Full and dark, with weight kept low so your natural lashes stay healthy.</p>
         </div>
-        <p class="t-meta">2 hours 30 mins<br><strong>₦70,000</strong></p>
+        <p class="t-meta"><span class="t-time">2 hours 30 mins</span><strong>₦70,000</strong></p>
       </li>
-      <li>
-        <span class="t-num">04</span>
+      <li class="reveal">
+        <span class="t-num" aria-hidden="true">04</span>
         <div class="t-body">
           <h3>Infill</h3>
           <p>For sets we applied, within three weeks. Outgrown extensions are removed and replaced; you leave with the set you started with. After three weeks, or with less than half the set remaining, it is booked as a full set — we will confirm before we begin, not after.</p>
         </div>
-        <p class="t-meta">1 hour 15 mins<br><strong>₦28,000–₦38,000</strong></p>
+        <p class="t-meta"><span class="t-time">1 hour 15 mins</span><strong>₦28,000–38,000</strong></p>
       </li>
-      <li>
-        <span class="t-num">05</span>
+      <li class="reveal">
+        <span class="t-num" aria-hidden="true">05</span>
         <div class="t-body">
           <h3>Lash lift &amp; tint</h3>
           <p>Your own lashes, lifted from the root and tinted dark. No extensions, no infills; lasts six to eight weeks and suits anyone who swims or rubs their eyes.</p>
         </div>
-        <p class="t-meta">1 hour<br><strong>₦32,000</strong></p>
+        <p class="t-meta"><span class="t-time">1 hour</span><strong>₦32,000</strong></p>
       </li>
-      <li>
-        <span class="t-num">06</span>
+      <li class="reveal">
+        <span class="t-num" aria-hidden="true">06</span>
         <div class="t-body">
           <h3>Brow lamination</h3>
-          <p>Brows brushed up, set, shaped and tinted if you wish. Keeps unruly brows in place for five to six weeks. Includes a tidy-up with tweezers, never wax on the same day as lamination.</p>
+          <p>Brows brushed up, set, shaped and tinted if you wish. Keeps unruly brows in place for five to six weeks. Includes a tidy-up with tweezers — never wax on the same day as lamination.</p>
         </div>
-        <p class="t-meta">45 minutes<br><strong>₦25,000</strong></p>
+        <p class="t-meta"><span class="t-time">45 minutes</span><strong>₦25,000</strong></p>
       </li>
-      <li>
-        <span class="t-num">07</span>
+      <li class="reveal">
+        <span class="t-num" aria-hidden="true">07</span>
         <div class="t-body">
           <h3>Removal</h3>
           <p>Safe removal of extensions — ours free with a new set, otherwise a small fee. Please do not pull extensions off at home; it takes your natural lashes with them.</p>
         </div>
-        <p class="t-meta">30 minutes<br><strong>₦8,000</strong></p>
+        <p class="t-meta"><span class="t-time">30 minutes</span><strong>₦8,000</strong></p>
       </li>
     </ol>
-    <div class="photo-pair">
-      <img src="https://images.pexels.com/photos/7755296/pexels-photo-7755296.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Close detail of lash extensions being applied with tweezers" loading="lazy">
-      <img src="https://images.pexels.com/photos/5177990/pexels-photo-5177990.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A calm treatment bed prepared for the next client" loading="lazy">
+    <div class="photo-pair reveal">
+      <figure>
+        <img src="https://images.pexels.com/photos/7755296/pexels-photo-7755296.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Close detail of lash extensions being applied with tweezers" width="900" height="1125" loading="lazy" decoding="async">
+        <figcaption>Isolation first, then the extension. One natural lash at a time.</figcaption>
+      </figure>
+      <figure class="offset">
+        <img src="https://images.pexels.com/photos/5177990/pexels-photo-5177990.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A calm treatment bed prepared for the next client" width="900" height="1125" loading="lazy" decoding="async">
+        <figcaption>The bed is remade, and the room aired, between every client.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="patch-test" class="section narrow reveal">
-    <h2>Patch tests</h2>
-    <p>If it is your first lash set, lash lift or brow lamination with us, we ask you to come in for a patch test at least 48 hours before your appointment. It takes five minutes: a small amount of adhesive or lifting solution behind the ear and a few test lashes at the outer corner.</p>
-    <p>Reactions are uncommon, but they do happen, and a wedding morning is the wrong time to discover one. The test is free, and we will not book a first full set without one. If you have had a reaction to lash adhesive before, tell us when you book — there may still be options, and we would rather discuss them honestly.</p>
+  <section id="patch-test" class="section editorial" aria-labelledby="patch-heading">
+    <div class="editorial-head reveal">
+      <p class="kicker">Before your first set</p>
+      <h2 id="patch-heading">Patch tests</h2>
+    </div>
+    <div class="editorial-body reveal">
+      <p class="drop">If it is your first lash set, lash lift or brow lamination with us, we ask you to come in for a patch test at least 48 hours before your appointment. It takes five minutes: a small amount of adhesive or lifting solution behind the ear and a few test lashes at the outer corner.</p>
+      <p>Reactions are uncommon, but they do happen, and a wedding morning is the wrong time to discover one. The test is free, and we will not book a first full set without one.</p>
+      <p>If you have had a reaction to lash adhesive before, tell us when you book — there may still be options, and we would rather discuss them honestly.</p>
+    </div>
   </section>
 
-  <section id="aftercare" class="section narrow reveal">
-    <h2>Aftercare</h2>
-    <p class="intro">Extensions last as well as they are looked after. None of this is complicated, but all of it matters.</p>
-    <ul class="aftercare">
-      <li><strong>First 24 hours:</strong> keep lashes dry. No steam, sauna, swimming or hot showers directly on the face while the adhesive finishes curing.</li>
-      <li><strong>Clean them daily.</strong> Use a lash-safe foam cleanser or diluted baby shampoo on a soft brush, rinse with lukewarm water, and pat dry. Lagos dust and harmattan grit collect at the lash line; clean lashes last longer and keep your eyes healthy.</li>
-      <li><strong>Brush each morning</strong> with the spoolie we give you, gently, from the middle of the lash outward.</li>
-      <li><strong>Keep oils away.</strong> Oil-based makeup removers, coconut oil and heavy creams near the eyes break adhesive down. Check your cleanser and your night cream.</li>
-      <li><strong>No mascara on extensions,</strong> and no waterproof eyeliner. If you wear liner, choose a water-based one and remove it with micellar water on a cotton bud, not a pad dragged across the lashes.</li>
-      <li><strong>Sleep on your back or side</strong> where you can; a silk pillowcase helps. Expect to lose two to five extensions a day with your natural lash cycle — that is normal, and it is why infills exist.</li>
-      <li><strong>If an eye becomes red, itchy or swollen,</strong> message us the same day. Do not wait it out, and do not try to remove the set yourself.</li>
-    </ul>
-    <img class="wide-img" src="https://images.pexels.com/photos/4285539/pexels-photo-4285539.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Skincare and aftercare products arranged on a studio shelf" loading="lazy">
+  <section id="aftercare" class="section editorial" aria-labelledby="aftercare-heading">
+    <div class="editorial-head reveal">
+      <p class="kicker">At home</p>
+      <h2 id="aftercare-heading">Aftercare</h2>
+      <p class="intro">Extensions last as well as they are looked after. None of this is complicated, but all of it matters.</p>
+    </div>
+    <div class="editorial-body reveal">
+      <ul class="aftercare">
+        <li><strong>First 24 hours:</strong> keep lashes dry. No steam, sauna, swimming or hot showers directly on the face while the adhesive finishes curing.</li>
+        <li><strong>Clean them daily.</strong> Use a lash-safe foam cleanser or diluted baby shampoo on a soft brush, rinse with lukewarm water, and pat dry. Lagos dust and harmattan grit collect at the lash line; clean lashes last longer and keep your eyes healthy.</li>
+        <li><strong>Brush each morning</strong> with the spoolie we give you, gently, from the middle of the lash outward.</li>
+        <li><strong>Keep oils away.</strong> Oil-based makeup removers, coconut oil and heavy creams near the eyes break adhesive down. Check your cleanser and your night cream.</li>
+        <li><strong>No mascara on extensions,</strong> and no waterproof eyeliner. If you wear liner, choose a water-based one and remove it with micellar water on a cotton bud, not a pad dragged across the lashes.</li>
+        <li><strong>Sleep on your back or side</strong> where you can; a silk pillowcase helps. Expect to lose two to five extensions a day with your natural lash cycle — that is normal, and it is why infills exist.</li>
+        <li><strong>If an eye becomes red, itchy or swollen,</strong> message us the same day. Do not wait it out, and do not try to remove the set yourself.</li>
+      </ul>
+      <figure class="wide-figure">
+        <img class="wide-img" src="https://images.pexels.com/photos/4285539/pexels-photo-4285539.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Skincare and aftercare products arranged on a studio shelf" width="1600" height="900" loading="lazy" decoding="async">
+        <figcaption>Ask us about a lash-safe cleanser before you leave; it is the one product that matters.</figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section id="book" class="section split reveal">
-    <div>
-      <h2>Book</h2>
+  <section id="book" class="section split" aria-labelledby="book-heading">
+    <div class="book-copy reveal">
+      <p class="kicker">Appointments</p>
+      <h2 id="book-heading">Book</h2>
       <p>Appointments are confirmed on WhatsApp. A deposit of ₦10,000 secures a full set and comes off your bill on the day; we send the account details in the chat once your time is agreed. Nothing is paid through this website.</p>
       <h3 class="policy-head">Cancellation policy</h3>
       <p>Life happens, and Lekki traffic happens more. Reschedule free of charge up to 24 hours before your appointment and your deposit moves with you. Inside 24 hours, or if you do not show, the deposit is kept — the bed was held for you and could not be filled. If you are running late, message us; up to 15 minutes we can usually absorb, after that we may need to shorten or rebook the set.</p>
-      <p><strong data-config="businessName">Studio Eleven</strong><br>
-      <span data-config="address">11B Admiralty Way, Lekki Phase 1, Lagos</span></p>
-      <p>Open <span data-config="hours">Tue–Sat, 9am–6pm</span>. Closed Sundays and Mondays.<br>
-      Phone: <a data-config-href="phone" href="#"><span data-config="phone">+234 800 000 0000</span></a><br>
-      Email: <a data-config-href="email" href="#"><span data-config="email">book@studioeleven.ng</span></a></p>
+      <div class="studio-facts">
+        <p><strong data-config="businessName">Studio Eleven</strong><br>
+        <span data-config="address">11B Admiralty Way, Lekki Phase 1, Lagos</span></p>
+        <p>Open <span data-config="hours">Tue–Sat, 9am–6pm</span>. Closed Sundays and Mondays.<br>
+        Phone: <a data-config-href="phone" href="#"><span data-config="phone">+234 800 000 0000</span></a><br>
+        Email: <a data-config-href="email" href="#"><span data-config="email">book@studioeleven.ng</span></a></p>
+      </div>
     </div>
-    <form data-wa-form class="form" aria-label="Book an appointment">
-      <label>Your name<input name="name" data-label="Name" autocomplete="name" required></label>
-      <label>Treatment
-        <select name="treatment" data-label="Treatment">
+    <form data-wa-form class="form reveal" aria-label="Book an appointment" novalidate>
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" data-label="Name" autocomplete="name" required aria-describedby="f-name-error">
+        <p class="field-error" id="f-name-error" hidden>Please add your name.</p>
+      </div>
+      <div class="field">
+        <label for="f-treatment">Treatment</label>
+        <select id="f-treatment" name="treatment" data-label="Treatment">
           <option>Classic lash set — ₦45,000</option>
           <option>Hybrid lash set — ₦58,000</option>
           <option>Volume lash set — ₦70,000</option>
@@ -144,28 +215,52 @@
           <option>Brow lamination — ₦25,000</option>
           <option>Removal — ₦8,000</option>
           <option>Patch test (first visit)</option>
-        </select></label>
-      <div class="form-row">
-        <label>Preferred date<input type="date" name="date" data-label="Preferred date" required></label>
-        <label>Preferred time<input type="time" name="time" data-label="Preferred time"></label>
+        </select>
       </div>
-      <label>First time with us?
-        <select name="first" data-label="First visit">
+      <div class="form-row">
+        <div class="field">
+          <label for="f-date">Preferred date</label>
+          <input id="f-date" type="date" name="date" data-label="Preferred date" data-format="date" required aria-describedby="f-date-error">
+          <p class="field-error" id="f-date-error" hidden>Please choose a date.</p>
+        </div>
+        <div class="field">
+          <label for="f-time">Preferred time</label>
+          <input id="f-time" type="time" name="time" data-label="Preferred time">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-first">First time with us?</label>
+        <select id="f-first" name="first" data-label="First visit">
           <option>Yes — I need a patch test</option>
           <option>No — I have been before</option>
-        </select></label>
-      <label>Notes<textarea name="notes" data-label="Notes" rows="3" placeholder="Allergies, a previous reaction, the look you have in mind…"></textarea></label>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-notes">Notes <span class="optional">(optional)</span></label>
+        <textarea id="f-notes" name="notes" data-label="Notes" rows="3" placeholder="Allergies, a previous reaction, the look you have in mind…"></textarea>
+      </div>
       <button class="btn" type="submit">Request appointment via WhatsApp</button>
       <p class="fineprint">This opens WhatsApp with your request ready to send. We confirm the time in the chat.</p>
     </form>
   </section>
 </main>
 
-<footer>
-  <p><span data-config="businessName">Studio Eleven</span> · <span data-config="address">11B Admiralty Way, Lekki Phase 1, Lagos</span></p>
-  <p>© <span data-year>2026</span> <span data-config="businessName">Studio Eleven</span>. Photography via Pexels.</p>
+<footer class="site-footer">
+  <div class="footer-main">
+    <p class="footer-brand" data-config="businessName">Studio Eleven</p>
+    <p><span data-config="address">11B Admiralty Way, Lekki Phase 1, Lagos</span></p>
+    <p><a data-config-href="phone" href="#"><span data-config="phone">+234 800 000 0000</span></a> · <a data-config-href="email" href="#"><span data-config="email">book@studioeleven.ng</span></a></p>
+  </div>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="#treatments">Treatments</a>
+    <a href="#patch-test">Patch test</a>
+    <a href="#aftercare">Aftercare</a>
+    <a href="#book">Book</a>
+  </nav>
+  <p class="footer-legal">© <span data-year>2026</span> <span data-config="businessName">Studio Eleven</span>. Photography via Pexels.</p>
 </footer>
-<a class="wa-float" data-wa="Hello Studio Eleven, I would like to book an appointment." href="#" aria-label="Chat with Studio Eleven on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></a>
+
+<a class="wa-float" data-wa="Hello Studio Eleven, I would like to book an appointment." href="#" aria-label="Chat with Studio Eleven on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></a>
 <script src="script.js"></script>
 </body>
 </html>

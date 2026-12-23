@@ -38,18 +38,25 @@ const CONFIG = {
     el.textContent = new Date().getFullYear();
   });
 
-  // Mobile navigation.
+  // Mobile navigation: toggle, close on link, close on Escape.
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var setNav = function (open) {
+      nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    toggle.addEventListener("click", function () {
+      setNav(!nav.classList.contains("open"));
     });
     nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+      if (e.target.tagName === "A") setNav(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        setNav(false);
+        toggle.focus();
       }
     });
   }
@@ -61,14 +68,14 @@ const CONFIG = {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("in");
+          entry.target.classList.add("is-visible");
           io.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
   // Appointment form -> WhatsApp message to reception.
@@ -81,16 +88,30 @@ const CONFIG = {
       e.preventDefault();
       var error = document.getElementById("form-error");
       var data = new FormData(form);
+      var nameEl = document.getElementById("f-name");
+      var deptEl = document.getElementById("f-dept");
+      var dateEl = document.getElementById("f-date");
+      var timeEl = document.getElementById("f-time");
       var name = (data.get("name") || "").trim();
       var department = data.get("department") || "";
       var date = data.get("date") || "";
       var time = data.get("time") || "";
 
-      if (!name || !department || !date || !time) {
+      [nameEl, deptEl, dateEl, timeEl].forEach(function (el) {
+        el.removeAttribute("aria-invalid");
+      });
+      var firstInvalid = !name ? nameEl :
+        (!department ? deptEl : (!date ? dateEl : (!time ? timeEl : null)));
+      if (firstInvalid) {
+        if (!name) nameEl.setAttribute("aria-invalid", "true");
+        if (!department) deptEl.setAttribute("aria-invalid", "true");
+        if (!date) dateEl.setAttribute("aria-invalid", "true");
+        if (!time) timeEl.setAttribute("aria-invalid", "true");
         if (error) {
           error.textContent = "Please add the patient name, department, preferred date and time.";
           error.hidden = false;
         }
+        firstInvalid.focus();
         return;
       }
       if (error) error.hidden = true;

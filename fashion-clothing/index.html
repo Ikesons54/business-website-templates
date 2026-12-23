@@ -5,86 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adaeze Studio — Clothing &amp; Tailoring, Victoria Island, Lagos</title>
 <meta name="description" content="Adaeze Studio makes adire, linen and occasion pieces in Victoria Island, Lagos. Ready-to-wear in sizes 8–18, made-to-measure, and tailoring and alterations by appointment.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="Adaeze Studio — Victoria Island, Lagos">
+<meta property="og:description" content="Adire, linen and occasion pieces cut for one body at a time. Ready-to-wear, made-to-measure and tailoring by appointment.">
+<meta property="og:image" content="https://images.pexels.com/photos/8484204/pexels-photo-8484204.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<meta name="theme-color" content="#fdfcfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111110'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fdfcfa' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"Adaeze Studio","priceRange":"₦₦₦","telephone":"+234 800 000 0000","email":"studio@adaezestudio.ng","address":{"@type":"PostalAddress","streetAddress":"9 Adeola Odeku Street","addressLocality":"Victoria Island, Lagos","addressCountry":"NG"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"18:00"}}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="#top" data-config="businessName">Adaeze Studio</a>
-  <nav aria-label="Main">
-    <a href="#collection">Collection</a><a href="#tailoring">Tailoring</a><a href="#fabrics">Fabrics</a><a href="#fitting">Fittings</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <a href="#collection">Collection</a><a href="#tailoring">Tailoring</a><a href="#fabrics">Fabrics</a>
+    <a class="nav-cta" href="#fitting">Book a fitting</a>
   </nav>
 </header>
 
-<main id="top">
-  <section class="hero reveal">
-    <p class="kicker">Victoria Island · Lagos</p>
-    <h1>Clothes cut<br>for one body<br>at a time.</h1>
-    <div class="hero-grid">
-      <figure class="hero-img">
-        <img src="https://images.pexels.com/photos/8484204/pexels-photo-8484204.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A model wearing a flowing dress from the current collection" width="1200" height="1500">
-      </figure>
-      <div class="hero-copy">
-        <p class="lede">Adaeze Studio is a small atelier off Adeola Odeku Street. We make a short collection each season — wrap dresses, wide trousers, shirts and occasion pieces in adire, linen and cotton — in sizes 8 to 18, and we alter and tailor in the same room where the clothes are cut.</p>
-        <p>Nothing here is mass-produced. When a fabric finishes, that piece finishes with it.</p>
-        <p class="hero-meta">Studio open <span data-config="hours">Mon–Sat, 10am–6pm</span> · Fittings by appointment</p>
-        <p><a class="btn" href="#collection">View the collection</a></p>
-      </div>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-heading">
+    <p class="hero-rail" aria-hidden="true">Atelier — Victoria Island, Lagos</p>
+    <div class="hero-head reveal">
+      <p class="kicker">Victoria Island · Lagos</p>
+      <h1 id="hero-heading">Clothes cut<br>for <em>one body</em><br>at a time.</h1>
+    </div>
+    <figure class="hero-img reveal">
+      <div class="img-frame"><img src="https://images.pexels.com/photos/8484204/pexels-photo-8484204.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="A model wearing a flowing dress from the current collection" width="1200" height="1500" fetchpriority="high"></div>
+      <figcaption><span>Look 01</span><span>Current collection</span></figcaption>
+    </figure>
+    <div class="hero-copy reveal">
+      <p class="lede">A small atelier off Adeola Odeku Street. Each season we make a short collection — wrap dresses, wide trousers, shirts and occasion pieces in adire, linen and cotton — in sizes 8 to 18, and we alter and tailor in the same room where the clothes are cut.</p>
+      <p class="hero-aside">Nothing here is mass-produced. When a fabric finishes, that piece finishes with it.</p>
+      <p class="hero-meta">Studio open <span data-config="hours">Mon–Sat, 10am–6pm</span> · Fittings by appointment</p>
+      <p><a class="btn" href="#collection">View the collection</a></p>
     </div>
   </section>
 
-  <section id="collection" class="section reveal">
-    <div class="section-head">
-      <h2>The collection</h2>
-      <p>Ready-to-wear, sizes 8–18. Most pieces can also be made to measure in another fabric from the rail — ask, and we will tell you honestly whether the cloth suits the cut.</p>
+  <section id="collection" class="section" aria-labelledby="collection-heading">
+    <div class="section-head reveal">
+      <p class="section-index">01 — Ready-to-wear</p>
+      <h2 id="collection-heading">The collection</h2>
+      <p class="section-note">Sizes 8–18. Most pieces can also be made to measure in another fabric from the rail — ask, and we will tell you honestly whether the cloth suits the cut.</p>
     </div>
+
     <div class="lookbook">
-      <article class="piece piece-tall">
-        <img src="https://images.pexels.com/photos/336372/pexels-photo-336372.jpeg?auto=compress&cs=tinysrgb&w=900" alt="The Iro wrap dress worn with a tied waist" loading="lazy">
-        <p class="piece-name">Iro Wrap Dress</p>
-        <p class="piece-meta">Adire cotton, indigo · Sizes 8–18</p>
-        <p class="piece-price">₦68,000</p>
-        <a data-wa="Hello Adaeze Studio, I am interested in the Iro Wrap Dress (₦68,000). Which sizes do you have?" href="#">Ask about this piece</a>
-      </article>
-      <article class="piece">
-        <img src="https://images.pexels.com/photos/9852968/pexels-photo-9852968.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tailoring details on a garment being finished by hand" loading="lazy">
-        <p class="piece-name">Odeku Wide Trouser</p>
-        <p class="piece-meta">Sand linen · Sizes 8–18</p>
-        <p class="piece-price">₦52,000</p>
-        <a data-wa="Hello Adaeze Studio, I am interested in the Odeku Wide Trouser (₦52,000). Which sizes do you have?" href="#">Ask about this piece</a>
-      </article>
-      <article class="piece piece-offset">
-        <div class="piece-text">
-          <p class="piece-name">Made to measure</p>
-          <p>Any piece in the collection can be cut to your measurements for an additional ₦15,000, with two fittings included. Allow three weeks from first fitting.</p>
-          <a href="#fitting">Book a fitting</a>
+      <article class="piece piece-a reveal">
+        <figure>
+          <div class="img-frame"><img src="https://images.pexels.com/photos/336372/pexels-photo-336372.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="The Iro wrap dress worn with a tied waist" width="1100" height="1467" loading="lazy"></div>
+          <figcaption><span>Look 02</span><span>Adire, indigo</span></figcaption>
+        </figure>
+        <div class="piece-info">
+          <h3 class="piece-name">Iro Wrap Dress</h3>
+          <p class="piece-meta">Adire cotton, indigo · Sizes 8–18</p>
+          <p class="piece-price">₦68,000</p>
+          <a class="piece-link" data-wa="Hello Adaeze Studio, I am interested in the Iro Wrap Dress (₦68,000). Which sizes do you have?" href="#">Ask about this piece <span aria-hidden="true">→</span></a>
         </div>
       </article>
-      <article class="piece">
-        <img src="https://images.pexels.com/photos/37439132/pexels-photo-37439132.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A shirt and tailored separates styled for the lookbook" loading="lazy">
-        <p class="piece-name">Adaeze Shirt</p>
-        <p class="piece-meta">White cotton poplin · Sizes 8–18</p>
-        <p class="piece-price">₦44,000</p>
-        <a data-wa="Hello Adaeze Studio, I am interested in the Adaeze Shirt (₦44,000). Which sizes do you have?" href="#">Ask about this piece</a>
+
+      <article class="piece piece-b reveal">
+        <figure>
+          <div class="img-frame"><img src="https://images.pexels.com/photos/9852968/pexels-photo-9852968.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Tailoring details on a garment being finished by hand" width="1000" height="1250" loading="lazy"></div>
+          <figcaption><span>Look 03</span><span>Finished by hand</span></figcaption>
+        </figure>
+        <div class="piece-info">
+          <h3 class="piece-name">Odeku Wide Trouser</h3>
+          <p class="piece-meta">Sand linen · Sizes 8–18</p>
+          <p class="piece-price">₦52,000</p>
+          <a class="piece-link" data-wa="Hello Adaeze Studio, I am interested in the Odeku Wide Trouser (₦52,000). Which sizes do you have?" href="#">Ask about this piece <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="piece piece-text reveal">
+        <p class="section-index">Made to measure</p>
+        <h3 class="piece-name">Cut to you,<br><em>twice fitted.</em></h3>
+        <p>Any piece in the collection can be cut to your measurements for an additional <strong>₦15,000</strong>, with two fittings included. Allow three weeks from the first fitting.</p>
+        <a class="piece-link" href="#fitting">Book a fitting <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="piece piece-c reveal">
+        <figure>
+          <div class="img-frame"><img src="https://images.pexels.com/photos/37439132/pexels-photo-37439132.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="A shirt and tailored separates styled for the lookbook" width="1200" height="900" loading="lazy"></div>
+          <figcaption><span>Look 04</span><span>Poplin &amp; separates</span></figcaption>
+        </figure>
+        <div class="piece-info">
+          <h3 class="piece-name">Adaeze Shirt</h3>
+          <p class="piece-meta">White cotton poplin · Sizes 8–18</p>
+          <p class="piece-price">₦44,000</p>
+          <a class="piece-link" data-wa="Hello Adaeze Studio, I am interested in the Adaeze Shirt (₦44,000). Which sizes do you have?" href="#">Ask about this piece <span aria-hidden="true">→</span></a>
+        </div>
       </article>
     </div>
 
-    <ul class="price-list" aria-label="More pieces in the collection">
-      <li><span>Buba Top <small>adire cotton, rust</small></span><span class="sizes">Sizes 8–18</span><span class="price">₦36,000</span></li>
-      <li><span>Island Slip Dress <small>black cupro, bias cut</small></span><span class="sizes">Sizes 8–16</span><span class="price">₦74,000</span></li>
-      <li><span>Wrapper Skirt <small>handwoven aso-oke border, cotton body</small></span><span class="sizes">Sizes 10–18</span><span class="price">₦58,000</span></li>
-      <li><span>Tailored Blazer <small>charcoal wool blend, half-lined for Lagos heat</small></span><span class="sizes">Sizes 8–18</span><span class="price">₦96,000</span></li>
-      <li><span>Occasion Gown <small>made to order only, fabric chosen with you</small></span><span class="sizes">Made to measure</span><span class="price">from ₦185,000</span></li>
-    </ul>
-    <p class="fineprint">Ready-to-wear can be exchanged within 7 days, unworn with tags on. Made-to-measure pieces are fitted to you and cannot be returned, which is why we fit twice before finishing.</p>
+    <div class="rail reveal">
+      <h3 class="rail-title">Also on the rail</h3>
+      <ul class="price-list">
+        <li><span class="rail-name">Buba Top <small>adire cotton, rust</small></span><span class="sizes">Sizes 8–18</span><span class="price">₦36,000</span></li>
+        <li><span class="rail-name">Island Slip Dress <small>black cupro, bias cut</small></span><span class="sizes">Sizes 8–16</span><span class="price">₦74,000</span></li>
+        <li><span class="rail-name">Wrapper Skirt <small>handwoven aso-oke border, cotton body</small></span><span class="sizes">Sizes 10–18</span><span class="price">₦58,000</span></li>
+        <li><span class="rail-name">Tailored Blazer <small>charcoal wool blend, half-lined for Lagos heat</small></span><span class="sizes">Sizes 8–18</span><span class="price">₦96,000</span></li>
+        <li><span class="rail-name">Occasion Gown <small>made to order only, fabric chosen with you</small></span><span class="sizes">Made to measure</span><span class="price">from ₦185,000</span></li>
+      </ul>
+      <p class="fineprint">Ready-to-wear can be exchanged within 7 days, unworn with tags on. Made-to-measure pieces are fitted to you and cannot be returned, which is why we fit twice before finishing.</p>
+    </div>
   </section>
 
-  <section id="tailoring" class="section split reveal">
-    <div>
-      <h2>Tailoring &amp; alterations</h2>
-      <p>We alter clothes bought elsewhere as happily as our own — the agbada that swallows you, the dress that needs a waist, the trousers pooling over your shoes. Bring the garment in, try it on, and we pin it on your body rather than guessing from a measurement.</p>
+  <section class="section split" aria-label="Tailoring and fabrics">
+    <div id="tailoring" class="reveal">
+      <p class="section-index">02 — The workroom</p>
+      <h2>Tailoring &amp;<br>alterations</h2>
+      <p class="body-copy">We alter clothes bought elsewhere as happily as our own — the agbada that swallows you, the dress that needs a waist, the trousers pooling over your shoes. Bring the garment in, try it on, and we pin it on your body rather than guessing from a measurement.</p>
       <ul class="lead-times">
         <li><span>Hemming trousers or skirt</span><span>2 days · from ₦6,000</span></li>
         <li><span>Taking in a dress or jacket</span><span>4 days · from ₦12,000</span></li>
@@ -95,50 +135,74 @@
       </ul>
       <p class="fineprint">Express work is sometimes possible; ask and we will say yes or no plainly. A 50% deposit starts made-to-measure work, with the balance on collection.</p>
     </div>
-    <div id="fabrics">
+    <div id="fabrics" class="reveal">
+      <p class="section-index">03 — Cloth</p>
       <h2>Fabric notes</h2>
-      <p><strong>Adire.</strong> Our adire cotton is dyed by a family workshop in Abeokuta. Because it is dyed by hand, no two lengths are identical and the indigo will soften slightly with washing. Wash cold, inside out, and keep it out of harsh midday sun on the line.</p>
-      <p><strong>Linen.</strong> Chosen because Lagos is hot. It creases — that is the nature of the cloth, not a fault — and it softens beautifully after the third wash.</p>
-      <p><strong>Aso-oke.</strong> Handwoven borders are used sparingly, where they will be seen: a skirt hem, a cuff, a neckline. Full aso-oke is heavy; a border gives the ceremony without the weight.</p>
-      <p><strong>Your own fabric.</strong> You are welcome to bring cloth for made-to-measure. Bring a little extra — we would rather return offcuts than run short at the cutting table.</p>
+      <div class="fabric-list">
+        <article><h3>Adire</h3><p>Dyed by a family workshop in Abeokuta. Because it is dyed by hand, no two lengths are identical and the indigo will soften slightly with washing. Wash cold, inside out, out of harsh midday sun.</p></article>
+        <article><h3>Linen</h3><p>Chosen because Lagos is hot. It creases — that is the nature of the cloth, not a fault — and it softens beautifully after the third wash.</p></article>
+        <article><h3>Aso-oke</h3><p>Handwoven borders, used sparingly where they will be seen: a skirt hem, a cuff, a neckline. Full aso-oke is heavy; a border gives the ceremony without the weight.</p></article>
+        <article><h3>Your own fabric</h3><p>You are welcome to bring cloth for made-to-measure. Bring a little extra — we would rather return offcuts than run short at the cutting table.</p></article>
+      </div>
     </div>
   </section>
 
-  <section id="fitting" class="section split reveal">
-    <div>
-      <h2>Fittings by appointment</h2>
-      <p>One client in the fitting room at a time, so nobody is rushed and nobody is overheard discussing their waist measurement. Appointments run about 45 minutes. Wear or bring the shoes and underwear you plan to wear with the garment — it changes how everything falls.</p>
-      <p><strong data-config="businessName">Adaeze Studio</strong><br>
-      <span data-config="address">9 Adeola Odeku Street, Victoria Island, Lagos</span></p>
-      <p>Open <span data-config="hours">Mon–Sat, 10am–6pm</span>. Closed Sundays.<br>
-      Phone: <a data-config-href="phone" href="#"><span data-config="phone">+234 800 000 0000</span></a><br>
-      Email: <a data-config-href="email" href="#"><span data-config="email">studio@adaezestudio.ng</span></a></p>
+  <section id="fitting" class="section split fitting-section" aria-labelledby="fitting-heading">
+    <div class="reveal">
+      <p class="section-index">04 — Appointment</p>
+      <h2 id="fitting-heading">Fittings by<br>appointment</h2>
+      <p class="body-copy">One client in the fitting room at a time, so nobody is rushed and nobody is overheard discussing their waist measurement. Appointments run about 45 minutes. Wear or bring the shoes and underwear you plan to wear with the garment — it changes how everything falls.</p>
+      <div class="studio-block">
+        <p><strong data-config="businessName">Adaeze Studio</strong><br>
+        <span data-config="address">9 Adeola Odeku Street, Victoria Island, Lagos</span></p>
+        <dl class="contact-list">
+          <div><dt>Hours</dt><dd><span data-config="hours">Mon–Sat, 10am–6pm</span>. Closed Sundays.</dd></div>
+          <div><dt>Phone</dt><dd><a data-config-href="phone" href="#"><span data-config="phone">+234 800 000 0000</span></a></dd></div>
+          <div><dt>Email</dt><dd><a data-config-href="email" href="#"><span data-config="email">studio@adaezestudio.ng</span></a></dd></div>
+        </dl>
+      </div>
     </div>
-    <form data-wa-form class="form" aria-label="Book a fitting">
-      <label>Your name<input name="name" data-label="Name" autocomplete="name" required></label>
-      <label>What is the appointment for?
-        <select name="purpose" data-label="Appointment">
+    <form data-wa-form class="form reveal" aria-label="Book a fitting" novalidate>
+      <p class="form-title">Request an appointment</p>
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" data-label="Name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-purpose">What is the appointment for?</label>
+        <select id="f-purpose" name="purpose" data-label="Appointment">
           <option>Trying the collection</option>
           <option>Made-to-measure consultation</option>
           <option>Alterations fitting</option>
           <option>Occasion / bridal party</option>
-        </select></label>
-      <div class="form-row">
-        <label>Preferred date<input type="date" name="date" data-label="Preferred date" required></label>
-        <label>Preferred time<input type="time" name="time" data-label="Preferred time"></label>
+        </select>
       </div>
-      <label>Piece or garment<textarea name="notes" data-label="Details" rows="3" placeholder="e.g. Iro Wrap Dress in size 14, or a dress that needs taking in at the waist"></textarea></label>
-      <button class="btn" type="submit">Request fitting via WhatsApp</button>
-      <p class="fineprint">This opens WhatsApp with your request ready to send. We confirm the appointment in the chat; no payment is taken online.</p>
+      <div class="form-row">
+        <div class="field"><label for="f-date">Preferred date</label><input id="f-date" type="date" name="date" data-label="Preferred date" required></div>
+        <div class="field"><label for="f-time">Preferred time <span class="optional">Optional</span></label><input id="f-time" type="time" name="time" data-label="Preferred time" min="10:00" max="17:30"></div>
+      </div>
+      <div class="field">
+        <label for="f-notes">Piece or garment <span class="optional">Optional</span></label>
+        <textarea id="f-notes" name="notes" data-label="Details" rows="3" placeholder="e.g. Iro Wrap Dress in size 14, or a dress that needs taking in at the waist"></textarea>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="btn btn-wide" type="submit">Request fitting via WhatsApp</button>
+      <p class="fineprint">Opens WhatsApp with your request ready to send. We confirm the appointment in the chat; no payment is taken online.</p>
     </form>
   </section>
 </main>
 
-<footer>
-  <p><span data-config="businessName">Adaeze Studio</span> · <span data-config="address">9 Adeola Odeku Street, Victoria Island, Lagos</span></p>
-  <p>© <span data-year>2026</span> <span data-config="businessName">Adaeze Studio</span>. Photography via Pexels.</p>
+<footer class="site-footer">
+  <p class="footer-brand" data-config="businessName">Adaeze Studio</p>
+  <div class="footer-cols">
+    <p><span data-config="address">9 Adeola Odeku Street, Victoria Island, Lagos</span></p>
+    <p>Open <span data-config="hours">Mon–Sat, 10am–6pm</span><br>
+    <a data-config-href="phone" href="#"><span data-config="phone">+234 800 000 0000</span></a> ·
+    <a data-config-href="email" href="#"><span data-config="email">studio@adaezestudio.ng</span></a></p>
+    <p class="credit">© <span data-year>2026</span> <span data-config="businessName">Adaeze Studio</span><br>Photography via Pexels.</p>
+  </div>
 </footer>
-<a class="wa-float" data-wa="Hello Adaeze Studio, I would like to book a fitting." href="#" aria-label="Chat with Adaeze Studio on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></a>
+<a class="wa-float" data-wa="Hello Adaeze Studio, I would like to book a fitting." href="#" aria-label="Chat with Adaeze Studio on WhatsApp"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></a>
 <script src="script.js"></script>
 </body>
 </html>

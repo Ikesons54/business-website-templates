@@ -2,7 +2,7 @@
 
 A one-page website for a church, set in Bodija, Ibadan. Sunday service times are the main information on the page, followed by a weekly meetings table, a first-visit section (what to expect, parking, children), ministries, upcoming dates, a short note on giving, and a form for planning a visit or sending a prayer request, which opens WhatsApp with the message written out. There are no prices and nothing to buy.
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts.
+Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts (Newsreader + Source Sans 3). Colours and type are the variables at the top of `style.css`.
 
 ## Make it yours
 

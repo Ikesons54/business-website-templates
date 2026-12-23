@@ -38,23 +38,62 @@ document.querySelectorAll("[data-wa-link]").forEach(function (el) {
 var timesBody = document.querySelector("[data-config-times]");
 if (timesBody) {
   timesBody.innerHTML = CONFIG.times.map(function (row) {
-    return "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td><td>" + row[2] + "</td></tr>";
+    return '<tr><td data-label="Day">' + row[0] + '</td><td data-label="Meeting">' +
+      row[1] + '</td><td data-label="Time" class="num">' + row[2] + "</td></tr>";
   }).join("");
 }
+document.querySelectorAll("[data-year]").forEach(function (el) {
+  el.textContent = new Date().getFullYear();
+});
 document.title = CONFIG.businessName + " — Bodija, Ibadan";
+
+/* Mobile menu: toggle, close on link, close on Escape. */
+var navToggle = document.querySelector(".nav-toggle");
+var siteNav = document.getElementById("site-nav");
+if (navToggle && siteNav) {
+  var setNav = function (open) {
+    siteNav.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  navToggle.addEventListener("click", function () {
+    setNav(!siteNav.classList.contains("open"));
+  });
+  siteNav.addEventListener("click", function (event) {
+    if (event.target.tagName === "A") setNav(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && siteNav.classList.contains("open")) {
+      setNav(false);
+      navToggle.focus();
+    }
+  });
+}
 
 /* Contact form: plan a visit or ask for prayer, via WhatsApp. */
 var form = document.getElementById("contact-form");
 var errorBox = document.getElementById("form-error");
 form.addEventListener("submit", function (event) {
   event.preventDefault();
-  var kind = document.getElementById("f-kind").value;
-  var name = document.getElementById("f-name").value.trim();
+  var kindEl = document.getElementById("f-kind");
+  var nameEl = document.getElementById("f-name");
   var when = document.getElementById("f-when").value.trim();
-  var message = document.getElementById("f-message").value.trim();
-  if (!kind || !name || !message) {
+  var messageEl = document.getElementById("f-message");
+  var kind = kindEl.value;
+  var name = nameEl.value.trim();
+  var message = messageEl.value.trim();
+
+  [kindEl, nameEl, messageEl].forEach(function (el) {
+    el.removeAttribute("aria-invalid");
+  });
+  var firstInvalid = !kind ? kindEl : (!name ? nameEl : (!message ? messageEl : null));
+  if (firstInvalid) {
+    [kindEl, nameEl, messageEl].forEach(function (el) {
+      if (!el.value.trim()) el.setAttribute("aria-invalid", "true");
+    });
     errorBox.textContent = "Please choose what you are writing about, add your name, and write a short message.";
     errorBox.hidden = false;
+    firstInvalid.focus();
     return;
   }
   errorBox.hidden = true;

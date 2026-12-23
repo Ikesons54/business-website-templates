@@ -14,6 +14,8 @@ const CONFIG = {
 
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function waLink(message) {
     return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(message);
@@ -40,17 +42,97 @@ const CONFIG = {
     el.rel = "noopener";
   });
 
-  // Enquiry / booking form -> composed WhatsApp message. No payment is taken.
+  // Sticky header: hairline + shadow once the page scrolls.
+  var header = document.querySelector("[data-header]");
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Mobile menu: accessible toggle, closes on link click or Escape.
+  var toggle = document.querySelector("[data-menu-toggle]");
+  var nav = document.querySelector("[data-nav]");
+  if (toggle && nav) {
+    var setMenu = function (open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    };
+    toggle.addEventListener("click", function () {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  // Scrollspy: mark the nav link for the section in view.
+  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
+  if ("IntersectionObserver" in window && navLinks.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("href") === "#" + entry.target.id) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    navLinks.forEach(function (link) {
+      var section = document.querySelector(link.getAttribute("href"));
+      if (section) spy.observe(section);
+    });
+  }
+
+  // Booking form -> composed WhatsApp message. No payment is taken.
   var form = document.querySelector("[data-wa-form]");
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var lines = ["Hello Studio Eleven, I would like to book an appointment."];
+      var firstInvalid = null;
+      form.querySelectorAll("[required]").forEach(function (field) {
+        var valid = (field.value || "").trim() !== "";
+        field.setAttribute("aria-invalid", String(!valid));
+        var error = document.getElementById(field.id + "-error");
+        if (error) error.hidden = valid;
+        if (!valid && !firstInvalid) firstInvalid = field;
+      });
+      if (firstInvalid) { firstInvalid.focus(); return; }
+
+      var lines = ["Hello " + CONFIG.businessName + ", I would like to book an appointment.", ""];
       form.querySelectorAll("[data-label]").forEach(function (field) {
         var value = (field.value || "").trim();
-        if (value) lines.push(field.getAttribute("data-label") + ": " + value);
+        if (!value) return;
+        // Dates read better in the chat as "Saturday, 14 February 2027".
+        if (field.getAttribute("data-format") === "date") {
+          value = new Date(value + "T00:00:00").toLocaleDateString("en-NG", {
+            weekday: "long", day: "numeric", month: "long", year: "numeric"
+          });
+        }
+        lines.push(field.getAttribute("data-label") + ": " + value);
       });
       window.open(waLink(lines.join("\n")), "_blank", "noopener");
+    });
+    // Clear the error state as soon as the field is fixed.
+    form.querySelectorAll("[required]").forEach(function (field) {
+      field.addEventListener("input", function () {
+        if ((field.value || "").trim() !== "") {
+          field.removeAttribute("aria-invalid");
+          var error = document.getElementById(field.id + "-error");
+          if (error) error.hidden = true;
+        }
+      });
     });
   }
 
@@ -59,7 +141,6 @@ const CONFIG = {
   if (year) year.textContent = new Date().getFullYear();
 
   // Quiet fade/rise on scroll, respecting reduced-motion.
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var items = document.querySelectorAll(".reveal");
   if (reduced || !("IntersectionObserver" in window)) {
     items.forEach(function (el) { el.classList.add("is-visible"); });
@@ -71,7 +152,7 @@ const CONFIG = {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
     items.forEach(function (el) { observer.observe(el); });
   }
 })();

@@ -38,6 +38,16 @@ const CONFIG = {
     el.textContent = new Date().getFullYear();
   });
 
+  // Sticky header gains a shadow once the page scrolls.
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   // Mobile navigation.
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -45,11 +55,22 @@ const CONFIG = {
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+        toggle.setAttribute("aria-label", "Open menu");
+        toggle.focus();
+      }
     });
     nav.addEventListener("click", function (e) {
       if (e.target.tagName === "A") {
         nav.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
       }
     });
   }
@@ -66,7 +87,10 @@ const CONFIG = {
         }
       });
     }, { threshold: 0.1 });
-    revealEls.forEach(function (el) { io.observe(el); });
+    revealEls.forEach(function (el, i) {
+      el.style.transitionDelay = (i % 3) * 70 + "ms";
+      io.observe(el);
+    });
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
@@ -74,6 +98,9 @@ const CONFIG = {
   // Quote form -> WhatsApp message to the projects desk.
   var form = document.getElementById("quote-form");
   if (form) {
+    form.addEventListener("input", function (e) {
+      if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var error = document.getElementById("form-error");
@@ -88,6 +115,17 @@ const CONFIG = {
           error.textContent = "Please add your name, the type of job, the site location and a few details about the work.";
           error.hidden = false;
         }
+        var firstInvalid = null;
+        form.querySelectorAll("[required]").forEach(function (field) {
+          var empty = !(field.value || "").trim();
+          if (empty) {
+            field.setAttribute("aria-invalid", "true");
+            if (!firstInvalid) firstInvalid = field;
+          } else {
+            field.removeAttribute("aria-invalid");
+          }
+        });
+        if (firstInvalid) firstInvalid.focus();
         return;
       }
       if (error) error.hidden = true;

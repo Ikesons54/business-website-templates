@@ -2,7 +2,7 @@
 
 A one-page website for a primary and secondary school, set in New Haven, Enugu. It covers the four stages (early years, primary, junior and senior secondary) with class sizes, numbered admissions steps, term dates, per-term fees in naira, an outline school-day timetable, and a tour-booking form that opens WhatsApp with the request written out. No payment is taken on the site.
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts.
+Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts (Fraunces + Libre Franklin). Colours and type are the variables at the top of `style.css`.
 
 ## Make it yours
 

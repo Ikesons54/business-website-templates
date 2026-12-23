@@ -5,16 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TransRoute Logistics — Dispatch, haulage and warehousing, Apapa, Lagos</title>
 <meta name="description" content="TransRoute Logistics, Apapa, Lagos. Same-day Lagos dispatch, interstate haulage, warehousing and clearing support. Published rates and a quote form via WhatsApp.">
+<meta name="theme-color" content="#171512">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="TransRoute Logistics">
+<meta property="og:title" content="TransRoute Logistics — Dispatch, haulage and warehousing, Apapa">
+<meta property="og:description" content="Same-day Lagos dispatch, interstate haulage and Apapa warehousing. Published rates; every job tracked by waybill number.">
+<meta property="og:image" content="https://images.pexels.com/photos/29786116/pexels-photo-29786116.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171512'/%3E%3Cpath d='M14 20h36v8H38v22h-9V28H14z' fill='%23f4f1ea'/%3E%3Crect x='14' y='52' width='36' height='4' fill='%23b93a08'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "TransRoute Logistics",
+  "description": "Same-day Lagos dispatch, interstate haulage, warehousing and clearing support from Apapa, Lagos.",
+  "telephone": "+234 800 000 0000",
+  "email": "dispatch@transroute.example.ng",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Warehouse 7, Burma Road",
+    "addressLocality": "Apapa, Lagos",
+    "addressCountry": "NG"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "07:00",
+    "closes": "19:00"
+  },
+  "areaServed": ["Lagos", "Ibadan", "Abuja", "Port Harcourt", "Kano", "Benin City", "Enugu", "Onitsha", "Kaduna"]
+}
+</script>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="doc-strip">
   <div class="wrap doc-strip-inner">
-    <span>Apapa, Lagos</span>
+    <span class="doc-ref">DEPOT — APAPA, LAGOS</span>
     <span data-config="hours">Depot: Mon–Sat 7am–7pm. Dispatch cut-off 3pm for same-day Lagos.</span>
     <a data-config="phone" data-config-href="phone" href="#">Call us</a>
   </div>
@@ -22,11 +55,14 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href="#top" aria-label="TransRoute Logistics — home">
       <span class="brand-name" data-config="businessName">TransRoute Logistics</span>
       <span class="brand-sub">Dispatch · Haulage · Warehousing</span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-label">Menu</span>
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#rates">Rates</a>
@@ -37,13 +73,13 @@
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
 
-  <section class="intro wrap">
+  <section class="intro wrap" aria-labelledby="intro-title">
     <div class="intro-grid">
       <div class="reveal">
-        <p class="kicker">Est. Apapa depot — serving Lagos &amp; interstate routes</p>
-        <h1>We move it, and we can tell you where it is.</h1>
+        <p class="kicker"><span class="kicker-block" aria-hidden="true"></span>Apapa depot — Lagos &amp; interstate routes</p>
+        <h1 id="intro-title">We move it, and we can tell you <span class="h-accent">where it is.</span></h1>
         <p class="lede">Same-day dispatch across Lagos, trucks on the Abuja, Port Harcourt and Kano routes every week, and pallet space in our Apapa warehouse. Every job gets a waybill number; send it to us on WhatsApp and we will tell you exactly where your goods are.</p>
         <p class="intro-actions">
           <a class="btn btn-primary" href="#quote">Get a quote</a>
@@ -52,9 +88,18 @@
       </div>
       <figure class="intro-photo reveal">
         <img src="https://images.pexels.com/photos/29786116/pexels-photo-29786116.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A delivery truck being loaded at a warehouse" width="1600" height="1067" fetchpriority="high">
-        <figcaption>Loading at the Apapa depot before the evening interstate departure.</figcaption>
+        <figcaption><span class="fig-ref">TR—DEPOT</span> Loading at Apapa before the evening interstate departure.</figcaption>
       </figure>
     </div>
+
+    <ul class="route-strip reveal" aria-label="Interstate departure days">
+      <li><span class="route-code">LOS → IB</span><span class="route-days">Daily</span></li>
+      <li><span class="route-code">LOS → ABJ</span><span class="route-days">Mon · Wed · Fri</span></li>
+      <li><span class="route-code">LOS → PH</span><span class="route-days">Tue · Fri</span></li>
+      <li><span class="route-code">LOS → BEN</span><span class="route-days">Tue · Thu · Sat</span></li>
+      <li><span class="route-code">LOS → KAN</span><span class="route-days">Thu</span></li>
+    </ul>
+
     <dl class="intro-facts reveal">
       <div><dt>Depot</dt><dd data-config="address">Warehouse 7, Burma Road, Apapa, Lagos</dd></div>
       <div><dt>Phone</dt><dd><a data-config="phone" data-config-href="phone" href="#">Call us</a></dd></div>
@@ -63,17 +108,17 @@
     </dl>
   </section>
 
-  <section id="services" class="section wrap">
+  <section id="services" class="section wrap" aria-labelledby="services-title">
     <div class="section-head reveal">
       <p class="section-ref">Section 01</p>
-      <h2>Services</h2>
+      <h2 id="services-title">Services</h2>
     </div>
     <ol class="service-rows">
       <li class="reveal">
         <span class="row-ref">S-01</span>
         <div>
           <h3>Same-day Lagos dispatch</h3>
-          <p>Motorcycle and van dispatch across Lagos for documents, parcels and shop deliveries. Book before 3pm and it is delivered the same day; after 3pm it goes first thing next morning. The rider calls the receiver on arrival — no "come and meet me at the junction" unless the estate gate requires it.</p>
+          <p>Motorcycle and van dispatch across Lagos for documents, parcels and shop deliveries. Book before 3pm and it is delivered the same day; after 3pm it goes first thing next morning. The rider calls the receiver on arrival — no “come and meet me at the junction” unless the estate gate requires it.</p>
         </div>
         <span class="row-note">From ₦3,500</span>
       </li>
@@ -97,7 +142,7 @@
         <span class="row-ref">S-04</span>
         <div>
           <h3>Clearing support</h3>
-          <p>We work alongside licensed clearing agents at Apapa and Tin Can: haulage from the terminal, examination support, and delivery to your warehouse once your container is released. We do not clear goods ourselves and will not quote you a duty figure — that is your agent's job.</p>
+          <p>We work alongside licensed clearing agents at Apapa and Tin Can: haulage from the terminal, examination support, and delivery to your warehouse once your container is released. We do not clear goods ourselves and will not quote you a duty figure — that is your agent’s job.</p>
         </div>
         <span class="row-note">On request</span>
       </li>
@@ -105,145 +150,206 @@
     <div class="photo-row">
       <figure class="reveal">
         <img src="https://images.pexels.com/photos/6169667/pexels-photo-6169667.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Forklift moving pallets inside a warehouse" loading="lazy" width="900" height="600">
-        <figcaption>Pallet storage at Burma Road; forklift loading included.</figcaption>
+        <figcaption><span class="fig-ref">TR—WH</span> Pallet storage at Burma Road; forklift loading included.</figcaption>
       </figure>
       <figure class="reveal">
         <img src="https://images.pexels.com/photos/5025639/pexels-photo-5025639.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Courier handing a parcel to a customer at the door" loading="lazy" width="900" height="600">
-        <figcaption>Same-day riders carry ID and call ahead on arrival.</figcaption>
+        <figcaption><span class="fig-ref">TR—DSP</span> Same-day riders carry ID and call ahead on arrival.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section id="rates" class="section section-tint">
+  <section id="rates" class="section section-tint" aria-labelledby="rates-title">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="section-ref">Section 02</p>
-        <h2>Rate table</h2>
-        <p>Guide rates for standard goods. The final figure depends on weight, volume and the exact addresses — the quote form below gets you a firm price before we collect anything.</p>
+        <div class="section-head-row">
+          <h2 id="rates-title">Rate table</h2>
+          <p>Guide rates for standard goods. The final figure depends on weight, volume and the exact addresses — the quote form below gets you a firm price before we collect anything.</p>
+        </div>
       </div>
-      <div class="table-scroll reveal">
+      <div class="table-scroll reveal" tabindex="0" role="region" aria-label="Rate table">
         <table>
+          <caption class="visually-hidden">Guide rates for Lagos dispatch, interstate haulage and warehousing, in naira.</caption>
           <thead>
             <tr><th scope="col">Route / service</th><th scope="col">Basis</th><th scope="col" class="num">Rate</th><th scope="col">Transit</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Lagos mainland dispatch (Ikeja, Surulere, Yaba, Apapa)</th><td>Per trip, up to 5 kg</td><td class="num">from ₦3,500</td><td>Same day</td></tr>
-            <tr><th scope="row">Lagos Island &amp; Lekki–Ajah dispatch</th><td>Per trip, up to 5 kg</td><td class="num">from ₦5,000</td><td>Same day</td></tr>
-            <tr><th scope="row">Extra weight, Lagos dispatch</th><td>Per additional kg</td><td class="num">₦400</td><td>—</td></tr>
-            <tr><th scope="row">Lagos → Ibadan</th><td>Per kg, shared load</td><td class="num">₦250 / kg</td><td>Next day</td></tr>
-            <tr><th scope="row">Lagos → Abuja</th><td>Per kg, shared load</td><td class="num">₦450 / kg</td><td>2–3 days</td></tr>
-            <tr><th scope="row">Lagos → Port Harcourt</th><td>Per kg, shared load</td><td class="num">₦500 / kg</td><td>2–3 days</td></tr>
-            <tr><th scope="row">Lagos → Kano</th><td>Per kg, shared load</td><td class="num">₦650 / kg</td><td>3–4 days</td></tr>
-            <tr><th scope="row">Dedicated 5-tonne truck, Lagos → Abuja</th><td>Per trip</td><td class="num">from ₦850,000</td><td>2 days</td></tr>
-            <tr><th scope="row">Warehousing, Apapa</th><td>Per pallet space / month</td><td class="num">₦35,000</td><td>—</td></tr>
+            <tr class="group-row"><th scope="rowgroup" colspan="4">Lagos dispatch</th></tr>
+            <tr>
+              <th scope="row">Lagos mainland <span class="row-sub">Ikeja, Surulere, Yaba, Apapa</span></th>
+              <td data-label="Basis">Per trip, up to 5 kg</td>
+              <td class="num" data-label="Rate"><span class="from">from</span> ₦3,500</td>
+              <td data-label="Transit"><span class="chip chip-fast">Same day</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Lagos Island &amp; Lekki–Ajah</th>
+              <td data-label="Basis">Per trip, up to 5 kg</td>
+              <td class="num" data-label="Rate"><span class="from">from</span> ₦5,000</td>
+              <td data-label="Transit"><span class="chip chip-fast">Same day</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Extra weight, Lagos dispatch</th>
+              <td data-label="Basis">Per additional kg</td>
+              <td class="num" data-label="Rate">₦400</td>
+              <td data-label="Transit"><span class="dash" aria-hidden="true">—</span></td>
+            </tr>
+            <tr class="group-row"><th scope="rowgroup" colspan="4">Interstate — shared loads</th></tr>
+            <tr>
+              <th scope="row"><span class="route-code">LOS → IB</span> Lagos → Ibadan</th>
+              <td data-label="Basis">Per kg, shared load</td>
+              <td class="num" data-label="Rate">₦250<span class="per"> /kg</span></td>
+              <td data-label="Transit"><span class="chip">Next day</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="route-code">LOS → ABJ</span> Lagos → Abuja</th>
+              <td data-label="Basis">Per kg, shared load</td>
+              <td class="num" data-label="Rate">₦450<span class="per"> /kg</span></td>
+              <td data-label="Transit"><span class="chip">2–3 days</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="route-code">LOS → PH</span> Lagos → Port Harcourt</th>
+              <td data-label="Basis">Per kg, shared load</td>
+              <td class="num" data-label="Rate">₦500<span class="per"> /kg</span></td>
+              <td data-label="Transit"><span class="chip">2–3 days</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="route-code">LOS → KAN</span> Lagos → Kano</th>
+              <td data-label="Basis">Per kg, shared load</td>
+              <td class="num" data-label="Rate">₦650<span class="per"> /kg</span></td>
+              <td data-label="Transit"><span class="chip">3–4 days</span></td>
+            </tr>
+            <tr class="group-row"><th scope="rowgroup" colspan="4">Dedicated &amp; storage</th></tr>
+            <tr>
+              <th scope="row">Dedicated 5-tonne truck, Lagos → Abuja</th>
+              <td data-label="Basis">Per trip</td>
+              <td class="num" data-label="Rate"><span class="from">from</span> ₦850,000</td>
+              <td data-label="Transit"><span class="chip">2 days</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Warehousing, Apapa</th>
+              <td data-label="Basis">Per pallet space / month</td>
+              <td class="num" data-label="Rate">₦35,000</td>
+              <td data-label="Transit"><span class="dash" aria-hidden="true">—</span></td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p class="note reveal">Minimum charge on interstate shared loads is ₦10,000. Fragile and high-value goods are charged on declared value; tell us what it is worth and we will price the cover into the quote rather than argue about it later.</p>
+      <p class="note reveal"><strong>Minimum charge</strong> on interstate shared loads is ₦10,000. Fragile and high-value goods are charged on declared value; tell us what it is worth and we will price the cover into the quote rather than argue about it later.</p>
     </div>
   </section>
 
-  <section id="coverage" class="section wrap">
+  <section id="coverage" class="section wrap" aria-labelledby="coverage-title">
     <div class="section-head reveal">
       <p class="section-ref">Section 03</p>
-      <h2>Coverage</h2>
+      <h2 id="coverage-title">Coverage</h2>
     </div>
     <div class="coverage-grid">
       <div class="reveal">
         <h3 class="coverage-title">Lagos dispatch zones</h3>
         <ul class="route-list">
-          <li><span>Apapa &amp; Ajegunle</span><span>Zone A</span></li>
-          <li><span>Surulere, Yaba, Ebute Metta</span><span>Zone A</span></li>
-          <li><span>Ikeja, Maryland, Ogba</span><span>Zone B</span></li>
-          <li><span>Lagos Island, Victoria Island, Ikoyi</span><span>Zone B</span></li>
-          <li><span>Lekki Phase 1 to Ajah</span><span>Zone C</span></li>
-          <li><span>Ikorodu, Badagry, Epe</span><span>Next day</span></li>
+          <li><span class="route-name">Apapa &amp; Ajegunle</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone A</span></li>
+          <li><span class="route-name">Surulere, Yaba, Ebute Metta</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone A</span></li>
+          <li><span class="route-name">Ikeja, Maryland, Ogba</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone B</span></li>
+          <li><span class="route-name">Lagos Island, Victoria Island, Ikoyi</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone B</span></li>
+          <li><span class="route-name">Lekki Phase 1 to Ajah</span><span class="leader" aria-hidden="true"></span><span class="zone">Zone C</span></li>
+          <li><span class="route-name">Ikorodu, Badagry, Epe</span><span class="leader" aria-hidden="true"></span><span class="zone zone-alt">Next day</span></li>
         </ul>
       </div>
       <div class="reveal">
         <h3 class="coverage-title">Interstate routes</h3>
         <ul class="route-list">
-          <li><span>Lagos → Ibadan</span><span>Daily</span></li>
-          <li><span>Lagos → Benin City</span><span>Tue, Thu, Sat</span></li>
-          <li><span>Lagos → Abuja</span><span>Mon, Wed, Fri</span></li>
-          <li><span>Lagos → Port Harcourt</span><span>Tue, Fri</span></li>
-          <li><span>Lagos → Enugu &amp; Onitsha</span><span>Wed, Sat</span></li>
-          <li><span>Lagos → Kano &amp; Kaduna</span><span>Thu</span></li>
+          <li><span class="route-name"><span class="route-code">LOS → IB</span> Lagos → Ibadan</span><span class="leader" aria-hidden="true"></span><span class="zone">Daily</span></li>
+          <li><span class="route-name"><span class="route-code">LOS → BEN</span> Lagos → Benin City</span><span class="leader" aria-hidden="true"></span><span class="zone">Tue, Thu, Sat</span></li>
+          <li><span class="route-name"><span class="route-code">LOS → ABJ</span> Lagos → Abuja</span><span class="leader" aria-hidden="true"></span><span class="zone">Mon, Wed, Fri</span></li>
+          <li><span class="route-name"><span class="route-code">LOS → PH</span> Lagos → Port Harcourt</span><span class="leader" aria-hidden="true"></span><span class="zone">Tue, Fri</span></li>
+          <li><span class="route-name">Lagos → Enugu &amp; Onitsha</span><span class="leader" aria-hidden="true"></span><span class="zone">Wed, Sat</span></li>
+          <li><span class="route-name">Lagos → Kano &amp; Kaduna</span><span class="leader" aria-hidden="true"></span><span class="zone">Thu</span></li>
         </ul>
-        <p class="coverage-note">Departures leave the depot in the evening. Goods for a route must be checked in by 4pm on the departure day.</p>
+        <p class="coverage-note">Departures leave the depot in the evening. Goods for a route must be checked in by <strong>4pm</strong> on the departure day.</p>
       </div>
     </div>
     <figure class="wide-photo reveal">
       <img src="https://images.pexels.com/photos/37620911/pexels-photo-37620911.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Trucks parked in a row at a depot" loading="lazy" width="1200" height="700">
-      <figcaption>The interstate fleet lines up for evening loading, Monday to Saturday.</figcaption>
+      <figcaption><span class="fig-ref">TR—FLEET</span> The interstate fleet lines up for evening loading, Monday to Saturday.</figcaption>
     </figure>
   </section>
 
-  <section id="how" class="section section-tint">
+  <section id="how" class="section section-dark" aria-labelledby="how-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="section-ref">Section 04</p>
-        <h2>How it works</h2>
+        <p class="section-ref ref-light">Section 04</p>
+        <h2 id="how-title">How it works</h2>
       </div>
       <ol class="steps">
         <li class="reveal">
-          <span class="step-num">1</span>
+          <span class="step-num">01</span>
           <div>
             <h3>Book</h3>
             <p>Send the quote form below, or WhatsApp us the pickup address, destination, what the item is and roughly what it weighs. We reply with a firm price and a pickup window.</p>
           </div>
         </li>
         <li class="reveal">
-          <span class="step-num">2</span>
+          <span class="step-num">02</span>
           <div>
             <h3>Pickup and waybill</h3>
             <p>Our rider or driver collects, checks the goods with you, and issues a waybill number on the spot. That number is your receipt and your tracking reference — keep the photo of it we send you.</p>
           </div>
         </li>
         <li class="reveal">
-          <span class="step-num">3</span>
+          <span class="step-num">03</span>
           <div>
             <h3>Track by waybill number</h3>
             <p>Message us the waybill number on WhatsApp at any point and we reply with where the goods are: collected, loaded, on the road, arrived at the destination depot, or out for delivery. The receiver gets a call before final delivery.</p>
           </div>
         </li>
       </ol>
+      <ul class="track-states reveal" aria-label="Waybill tracking states">
+        <li>Collected</li>
+        <li>Loaded</li>
+        <li>On the road</li>
+        <li>Arrived at depot</li>
+        <li>Out for delivery</li>
+      </ul>
     </div>
   </section>
 
-  <section id="quote" class="section wrap">
+  <section id="quote" class="section wrap" aria-labelledby="quote-title">
     <div class="form-grid">
       <div class="reveal">
         <p class="section-ref">Section 05</p>
-        <h2>Request a quote</h2>
-        <p>Fill in the waybill-style form and it opens WhatsApp with the details ready to send. We reply with a firm price during depot hours; nothing is collected until you accept the quote.</p>
-        <p>Moving a full load, or shipping every week? Call <a data-config="phone" data-config-href="phone" href="#">Call us</a> and ask for the operations desk.</p>
-        <p class="note">For a tracking enquiry, just WhatsApp us your waybill number — no form needed.</p>
+        <h2 id="quote-title">Request a quote</h2>
+        <p class="form-intro">Fill in the waybill-style form and it opens WhatsApp with the details ready to send. We reply with a firm price during depot hours; nothing is collected until you accept the quote.</p>
+        <p class="form-intro">Moving a full load, or shipping every week? Call <a data-config="phone" data-config-href="phone" href="#">Call us</a> and ask for the operations desk.</p>
+        <p class="note">For a tracking enquiry, just WhatsApp us your <strong>waybill number</strong> — no form needed.</p>
       </div>
       <form id="quote-form" class="form reveal" novalidate>
-        <p class="form-title">Quote request — TransRoute Logistics</p>
+        <div class="form-head">
+          <p class="form-title">Quote request</p>
+          <p class="form-ref" aria-hidden="true">FORM TR-Q1 · APAPA</p>
+        </div>
         <div class="field">
-          <label for="f-name">Your name</label>
+          <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
           <input id="f-name" name="name" type="text" autocomplete="name" required>
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="f-from">Pickup from (area &amp; city)</label>
+            <label for="f-from">Pickup from <span class="label-sub">(area &amp; city)</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-from" name="from" type="text" placeholder="e.g. Alaba Market, Lagos" required>
           </div>
           <div class="field">
-            <label for="f-to">Deliver to (area &amp; city)</label>
+            <label for="f-to">Deliver to <span class="label-sub">(area &amp; city)</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-to" name="to" type="text" placeholder="e.g. Wuse 2, Abuja" required>
           </div>
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="f-item">What is the item?</label>
+            <label for="f-item">What is the item? <span class="req" aria-hidden="true">*</span></label>
             <input id="f-item" name="item" type="text" placeholder="e.g. 10 cartons of shoes" required>
           </div>
           <div class="field">
-            <label for="f-weight">Approx. weight</label>
-            <select id="f-weight" name="weight" required>
+            <label for="f-weight">Approx. weight <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-weight" name="weight" required aria-describedby="f-weight-hint">
               <option value="">Choose one</option>
               <option>Under 5 kg</option>
               <option>5 – 20 kg</option>
@@ -251,11 +357,12 @@
               <option>100 – 500 kg</option>
               <option>Over 500 kg / full load</option>
             </select>
+            <p class="hint" id="f-weight-hint">A rough figure is fine — we weigh at pickup.</p>
           </div>
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="f-date">Preferred pickup date</label>
+            <label for="f-date">Preferred pickup date <span class="optional">(optional)</span></label>
             <input id="f-date" name="date" type="date">
           </div>
           <div class="field">
@@ -271,11 +378,12 @@
           </div>
         </div>
         <div class="field">
-          <label for="f-notes">Notes (fragile, value, access, timing)</label>
-          <textarea id="f-notes" name="notes" rows="3"></textarea>
+          <label for="f-notes">Notes <span class="label-sub">(fragile, value, access, timing)</span></label>
+          <textarea id="f-notes" name="notes" rows="3" placeholder="e.g. Fragile — glassware. Declared value ₦400,000. Gate closes 6pm."></textarea>
         </div>
         <p class="form-error" id="form-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" type="submit">Send quote request on WhatsApp</button>
+        <p class="form-note">Opens WhatsApp with the details filled in. Nothing is sent until you press send there.</p>
       </form>
     </div>
   </section>
@@ -284,31 +392,36 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
+    <div class="footer-brand">
       <p class="footer-name" data-config="businessName">TransRoute Logistics</p>
+      <p class="footer-tag">Dispatch · Haulage · Warehousing</p>
       <p data-config="address">Warehouse 7, Burma Road, Apapa, Lagos</p>
     </div>
     <div>
+      <h3 class="footer-head">Contact</h3>
       <p><a data-config="phone" data-config-href="phone" href="#">Call us</a></p>
       <p><a data-config="email" data-config-href="email" href="mailto:dispatch@transroute.example.ng">dispatch@transroute.example.ng</a></p>
       <p data-config="hours">Depot: Mon–Sat 7am–7pm. Dispatch cut-off 3pm for same-day Lagos.</p>
     </div>
     <div>
+      <h3 class="footer-head">Explore</h3>
       <nav aria-label="Footer">
         <a href="#services">Services</a>
         <a href="#rates">Rates</a>
         <a href="#coverage">Coverage</a>
+        <a href="#how">How it works</a>
         <a href="#quote">Get a quote</a>
       </nav>
     </div>
   </div>
   <div class="wrap footer-base">
-    <p>© <span data-year>2026</span> <span data-config="businessName">TransRoute Logistics</span>. Rates are guides; the confirmed quote is the price you pay. Photography via Pexels.</p>
+    <p>© <span data-year>2026</span> <span data-config="businessName">TransRoute Logistics</span>. Rates are guides; the confirmed quote is the price you pay.</p>
+    <p>Photography via Pexels.</p>
   </div>
 </footer>
 
 <a class="wa-float" data-wa-link data-wa-message="Hello TransRoute Logistics, I would like a delivery quote." href="#" target="_blank" rel="noopener" aria-label="Message TransRoute Logistics on WhatsApp">
-  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29"/></svg>
   <span>WhatsApp us</span>
 </a>
 

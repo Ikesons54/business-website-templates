@@ -39,6 +39,41 @@ const CONFIG = {
 
   document.title = CONFIG.businessName + " — Weddings & Events, Lagos";
 
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Header gains a firm rule once the page starts moving.
+  var header = document.getElementById("site-header");
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Mobile menu: button toggles the nav; Escape and link taps close it.
+  var toggle = document.getElementById("menu-toggle");
+  var nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    var setOpen = function (open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+    };
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setOpen(false); });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
   // Floating WhatsApp button, built from CONFIG.whatsapp.
   var button = document.createElement("a");
   button.className = "whatsapp-button";
@@ -54,12 +89,70 @@ const CONFIG = {
     "</svg>";
   document.body.appendChild(button);
 
-  // Date enquiry form: compose a WhatsApp message and open it.
+  // Date enquiry form: validate field by field, then open WhatsApp
+  // with the details already written out.
   var form = document.getElementById("enquiry-form");
   var error = document.getElementById("form-error");
   if (form) {
+    var required = [
+      { id: "f-name", errorId: "err-name" },
+      { id: "f-type", errorId: "err-type" },
+      { id: "f-date", errorId: "err-date" },
+      { id: "f-venue", errorId: "err-venue" },
+      { id: "f-hours", errorId: "err-hours" }
+    ];
+
+    // Dates in the past cannot be booked.
+    var dateInput = document.getElementById("f-date");
+    if (dateInput) {
+      var today = new Date();
+      var iso = today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+      dateInput.min = iso;
+    }
+
+    function checkField(spec) {
+      var input = document.getElementById(spec.id);
+      var message = document.getElementById(spec.errorId);
+      var valid = input.value.trim() !== "";
+      if (valid) {
+        input.removeAttribute("aria-invalid");
+        if (message) message.hidden = true;
+      } else {
+        input.setAttribute("aria-invalid", "true");
+        if (message) message.hidden = false;
+      }
+      return valid;
+    }
+
+    // Clear a field's error as soon as it is fixed.
+    required.forEach(function (spec) {
+      var input = document.getElementById(spec.id);
+      input.addEventListener("input", function () {
+        if (input.getAttribute("aria-invalid") === "true") checkField(spec);
+      });
+      input.addEventListener("change", function () {
+        if (input.getAttribute("aria-invalid") === "true") checkField(spec);
+      });
+    });
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+
+      var firstInvalid = null;
+      required.forEach(function (spec) {
+        if (!checkField(spec) && !firstInvalid) {
+          firstInvalid = document.getElementById(spec.id);
+        }
+      });
+      if (firstInvalid) {
+        error.textContent = "A few details are missing — they are marked under each field. Add them and I can check the date properly.";
+        error.hidden = false;
+        firstInvalid.focus();
+        return;
+      }
+      error.hidden = true;
 
       var name = document.getElementById("f-name").value.trim();
       var type = document.getElementById("f-type").value;
@@ -67,13 +160,6 @@ const CONFIG = {
       var venue = document.getElementById("f-venue").value.trim();
       var hours = document.getElementById("f-hours").value;
       var notes = document.getElementById("f-notes").value.trim();
-
-      if (!name || !type || !date || !venue || !hours) {
-        error.textContent = "Please fill in your name, the event type, date, venue and hours so I can check the date properly.";
-        error.hidden = false;
-        return;
-      }
-      error.hidden = true;
 
       var readableDate = new Date(date + "T00:00:00").toLocaleDateString("en-NG", {
         weekday: "long", day: "numeric", month: "long", year: "numeric"
@@ -110,7 +196,7 @@ const CONFIG = {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach(function (el) { observer.observe(el); });
   }
 })();

@@ -2,46 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharp Line — Barbershop &amp; Braiding Studio, Surulere, Lagos</title>
 <meta name="description" content="Sharp Line is a barbershop and braiding studio on Adeniran Ogunsanya Street, Surulere. Skin fades, beard work, knotless braids, cornrows and wig installs. Walk-ins welcome.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sharp Line — Barbershop &amp; Braiding Studio, Surulere">
+<meta property="og:description" content="A clean cut. No long story. Fades, beard work and braiding on Adeniran Ogunsanya Street, Surulere — prices on the wall, walk-ins welcome.">
+<meta property="og:image" content="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181410'/%3E%3Ctext x='30' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='900' fill='%23f6f1e7' text-anchor='middle'%3ES%3C/text%3E%3Ccircle cx='50' cy='44' r='5' fill='%23b3271e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Sharp Line",
+  "description": "Barbershop and braiding studio in Surulere: skin fades, beard work, knotless braids, cornrows and wig installs.",
+  "telephone": "+234 800 000 0000",
+  "email": "hello@sharpline.ng",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "14 Adeniran Ogunsanya Street",
+    "addressLocality": "Surulere",
+    "addressRegion": "Lagos",
+    "addressCountry": "NG"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "08:00",
+      "closes": "21:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "12:00",
+      "closes": "20:00"
+    }
+  ],
+  "priceRange": "₦"
+}
+</script>
 </head>
 <body>
-<header class="site-header">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
   <a class="wordmark" href="#top" data-config="businessName">Sharp Line</a>
-  <nav aria-label="Main">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+    <span class="menu-toggle-bars" aria-hidden="true"></span>
+    <span>Menu</span>
+  </button>
+  <nav class="main-nav" id="main-nav" aria-label="Main" data-nav>
     <a href="#prices">Prices</a>
     <a href="#people">Barbers &amp; stylists</a>
     <a href="#visit">Visit</a>
     <a class="nav-book" href="#book">Book a chair</a>
   </nav>
 </header>
-<main id="top">
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="kicker">Barbershop &amp; braiding studio — Surulere, Lagos</p>
-      <h1>A clean cut.<br>No long story.</h1>
-      <p class="lede">Fades, beard work and braiding under one roof on Adeniran Ogunsanya Street. Walk in for a cut, book ahead for braids — either way you will know the price before you sit down.</p>
-      <p class="hero-actions">
-        <a class="btn btn-solid" href="#book">Book a chair</a>
-        <a class="btn btn-line" href="#prices">See the price list</a>
-      </p>
-      <p class="hero-note">Open <span data-config="hoursShort">Monday to Saturday, 8am–9pm</span>. Sunday <span data-config="hoursSunday">12 noon–8pm</span>.</p>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-heading">
+    <div class="hero-top">
+      <div class="hero-copy reveal">
+        <p class="kicker">Barbershop &amp; braiding studio — Surulere, Lagos</p>
+        <h1 id="hero-heading">A clean cut.<br><span class="hero-red">No long story.</span></h1>
+      </div>
+      <div class="hero-side reveal">
+        <p class="lede">Fades, beard work and braiding under one roof on Adeniran Ogunsanya Street. Walk in for a cut, book ahead for braids — either way you will know the price before you sit down.</p>
+        <p class="hero-actions">
+          <a class="btn btn-solid" href="#book">Book a chair</a>
+          <a class="btn btn-line" href="#prices">See the price list</a>
+        </p>
+      </div>
     </div>
-    <figure class="hero-photo">
-      <img src="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A barber finishing a fade with clippers in a bright barbershop" width="1600" height="1067">
+    <figure class="hero-photo reveal">
+      <img src="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="A barber finishing a fade with clippers in a bright barbershop" width="1600" height="900" fetchpriority="high">
       <figcaption>The barbering side of the shop, Saturday morning.</figcaption>
     </figure>
+    <dl class="hero-strip reveal">
+      <div><dt>Walk-ins</dt><dd>Cuts &amp; beard work, no booking needed</dd></div>
+      <div><dt>Braiding</dt><dd>By appointment, Tuesday to Saturday</dd></div>
+      <div><dt>Hours</dt><dd>Open <span data-config="hoursShort">Monday to Saturday, 8am–9pm</span>. Sunday <span data-config="hoursSunday">12 noon–8pm</span>.</dd></div>
+    </dl>
   </section>
 
-  <section class="section" id="prices">
-    <div class="section-head">
+  <section class="section" id="prices" aria-labelledby="prices-heading">
+    <div class="section-head reveal">
       <p class="kicker">Price list</p>
-      <h2>What it costs</h2>
+      <h2 id="prices-heading">What it costs</h2>
       <p>Prices are the same whether you book or walk in. Braiding prices include washing and blow-drying; hair extensions are not included unless stated — bring your own or buy a pack at the counter.</p>
     </div>
     <div class="price-columns">
@@ -75,41 +128,56 @@
       </div>
     </div>
     <div class="photo-row">
-      <figure class="reveal"><img src="https://images.pexels.com/photos/4625632/pexels-photo-4625632.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Clippers and barbering tools laid out on a work station" loading="lazy"></figure>
-      <figure class="reveal"><img src="https://images.pexels.com/photos/9992819/pexels-photo-9992819.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A stylist braiding a client's hair in the studio" loading="lazy"></figure>
-      <figure class="reveal"><img src="https://images.pexels.com/photos/17463802/pexels-photo-17463802.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A client checking a fresh haircut in the mirror" loading="lazy"></figure>
+      <figure class="reveal">
+        <img src="https://images.pexels.com/photos/4625632/pexels-photo-4625632.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Clippers and barbering tools laid out on a work station" width="900" height="675" loading="lazy" decoding="async">
+        <figcaption>Tools cleaned and laid out between clients.</figcaption>
+      </figure>
+      <figure class="reveal tall">
+        <img src="https://images.pexels.com/photos/9992819/pexels-photo-9992819.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A stylist braiding a client's hair in the studio" width="900" height="1125" loading="lazy" decoding="async">
+        <figcaption>Chiamaka’s chair, mid knotless braids.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="https://images.pexels.com/photos/17463802/pexels-photo-17463802.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A client checking a fresh haircut in the mirror" width="900" height="675" loading="lazy" decoding="async">
+        <figcaption>The mirror check before you pay.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section" id="people">
-    <div class="section-head">
+  <section class="section" id="people" aria-labelledby="people-heading">
+    <div class="section-head reveal">
       <p class="kicker">The chairs</p>
-      <h2>Who will cut your hair</h2>
+      <h2 id="people-heading">Who will cut your hair</h2>
       <p>Three chairs, three people. Ask for whoever you like when you book — if they are off that day, we will tell you before you come, not when you arrive.</p>
     </div>
     <div class="people">
       <article class="person reveal">
-        <h3>Tunde Bakare</h3><p class="role">Head barber</p>
+        <p class="chair-no" aria-hidden="true">Chair 01</p>
+        <h3>Tunde Bakare</h3>
+        <p class="role">Head barber</p>
         <p>Skin fades and sharp line-ups. Tunde opened the shop in 2019 after six years cutting in Yaba, and still takes the first chair by the window.</p>
         <p class="days">In the shop: Monday – Saturday</p>
       </article>
       <article class="person reveal">
-        <h3>Chiamaka Eze</h3><p class="role">Braiding stylist</p>
+        <p class="chair-no" aria-hidden="true">Chair 02</p>
+        <h3>Chiamaka Eze</h3>
+        <p class="role">Braiding stylist</p>
         <p>Knotless braids, stitch cornrows and boho styles. Chiamaka works to a booked list only — braiding takes hours, so she does not take walk-ins.</p>
         <p class="days">In the shop: Tuesday – Saturday, by appointment</p>
       </article>
       <article class="person reveal">
-        <h3>Segun Alao</h3><p class="role">Barber</p>
+        <p class="chair-no" aria-hidden="true">Chair 03</p>
+        <h3>Segun Alao</h3>
+        <p class="role">Barber</p>
         <p>Kids cuts, beard work and patient first haircuts. Segun is the one parents ask for when a small boy is nervous about the clippers.</p>
         <p class="days">In the shop: Wednesday – Sunday</p>
       </article>
     </div>
   </section>
 
-  <section class="section visit" id="visit">
+  <section class="section visit" id="visit" aria-labelledby="visit-heading">
     <div class="visit-copy reveal">
       <p class="kicker">Walk-ins &amp; appointments</p>
-      <h2>How it works</h2>
+      <h2 id="visit-heading">How it works</h2>
       <p><strong>Walk-ins</strong> are fine for cuts and beard work. On Saturdays the wait can reach 40 minutes after 11am; weekday mornings you will usually sit straight down.</p>
       <p><strong>Appointments</strong> are for braiding, wig installs and anyone who wants a particular barber at a particular time. Book on WhatsApp below and we will hold the chair for 15 minutes past your slot.</p>
       <p>We take cash, transfer and POS. There is parking for about six cars in front of the shop; on Saturdays, the side street is easier.</p>
@@ -122,54 +190,93 @@
         <div><dt>Sunday</dt><dd>12 noon – 8:00pm</dd></div>
       </dl>
       <p class="address"><span data-config="address">14 Adeniran Ogunsanya Street, Surulere, Lagos</span></p>
-      <p><a data-config-href="phone" href="#"><span data-config="phone">Phone / WhatsApp</span></a><br>
+      <p><a data-config-href="phone" href="#"><span data-config="phone">+234 800 000 0000</span></a><br>
       <a data-config-href="email" href="mailto:hello@sharpline.ng"><span data-config="email">hello@sharpline.ng</span></a></p>
     </div>
   </section>
 
-  <section class="section book" id="book">
-    <div class="section-head">
-      <p class="kicker">Booking</p>
-      <h2>Book a chair</h2>
-      <p>Fill this in and it opens WhatsApp with your booking ready to send. We reply to confirm the slot — if the time is taken, we will offer the nearest one.</p>
-    </div>
-    <form id="booking-form" class="form" novalidate>
-      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="f-service">Service</label>
-        <select id="f-service" name="service" required>
-          <option value="">Choose a service</option>
-          <option>Skin fade — ₦3,500</option><option>Low / mid / taper fade — ₦3,000</option>
-          <option>Regular cut — ₦2,500</option><option>Beard trim &amp; line-up — ₦1,500</option>
-          <option>Cut + beard — ₦4,500</option><option>Kids cut, under 12 — ₦2,000</option>
-          <option>Knotless braids, shoulder length — ₦18,000</option>
-          <option>Knotless braids, waist length — ₦25,000</option>
-          <option>Knotless braids, bum length — ₦32,000</option>
-          <option>Cornrows — ₦6,000</option><option>Stitch cornrows with extensions — ₦15,000</option>
-          <option>Wig install, lace frontal — ₦12,000</option>
-          <option>Wig revamp &amp; restyle — ₦8,000</option><option>Take-down &amp; wash — ₦5,000</option>
-        </select></div>
-      <div class="field"><label for="f-person">Barber or stylist</label>
-        <select id="f-person" name="person">
-          <option>No preference</option><option>Tunde Bakare (head barber)</option>
-          <option>Chiamaka Eze (braiding)</option><option>Segun Alao (barber)</option>
-        </select></div>
-      <div class="field-row">
-        <div class="field"><label for="f-day">Preferred day</label><input id="f-day" name="day" type="date" required></div>
-        <div class="field"><label for="f-time">Preferred time</label><input id="f-time" name="time" type="time" required></div>
+  <section class="section book" id="book" aria-labelledby="book-heading">
+    <div class="book-grid">
+      <div class="section-head reveal">
+        <p class="kicker">Booking</p>
+        <h2 id="book-heading">Book a chair</h2>
+        <p>Fill this in and it opens WhatsApp with your booking ready to send. We reply to confirm the slot — if the time is taken, we will offer the nearest one.</p>
+        <p class="book-note">No payment now. You pay at the shop after your cut — cash, transfer or POS.</p>
       </div>
-      <div class="field"><label for="f-notes">Anything we should know? <span class="optional">(optional)</span></label>
-        <textarea id="f-notes" name="notes" rows="3" placeholder="e.g. bringing my own extensions; two kids for cuts"></textarea></div>
-      <p class="form-error" id="form-error" role="alert" hidden></p>
-      <button class="btn btn-solid" type="submit">Send booking on WhatsApp</button>
-      <p class="small-note">No payment now. You pay at the shop after your cut.</p>
-    </form>
+      <form id="booking-form" class="form reveal" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
+          <p class="field-error" id="f-name-error" hidden>Please add your name.</p>
+        </div>
+        <div class="field">
+          <label for="f-service">Service</label>
+          <select id="f-service" name="service" required aria-describedby="f-service-error">
+            <option value="">Choose a service</option>
+            <option>Skin fade — ₦3,500</option>
+            <option>Low / mid / taper fade — ₦3,000</option>
+            <option>Regular cut — ₦2,500</option>
+            <option>Beard trim &amp; line-up — ₦1,500</option>
+            <option>Cut + beard — ₦4,500</option>
+            <option>Kids cut, under 12 — ₦2,000</option>
+            <option>Knotless braids, shoulder length — ₦18,000</option>
+            <option>Knotless braids, waist length — ₦25,000</option>
+            <option>Knotless braids, bum length — ₦32,000</option>
+            <option>Cornrows — ₦6,000</option>
+            <option>Stitch cornrows with extensions — ₦15,000</option>
+            <option>Wig install, lace frontal — ₦12,000</option>
+            <option>Wig revamp &amp; restyle — ₦8,000</option>
+            <option>Take-down &amp; wash — ₦5,000</option>
+          </select>
+          <p class="field-error" id="f-service-error" hidden>Please choose a service.</p>
+        </div>
+        <div class="field">
+          <label for="f-person">Barber or stylist</label>
+          <select id="f-person" name="person">
+            <option>No preference</option>
+            <option>Tunde Bakare (head barber)</option>
+            <option>Chiamaka Eze (braiding)</option>
+            <option>Segun Alao (barber)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-day">Preferred day</label>
+            <input id="f-day" name="day" type="date" required aria-describedby="f-day-error">
+            <p class="field-error" id="f-day-error" hidden>Please choose a day.</p>
+          </div>
+          <div class="field">
+            <label for="f-time">Preferred time</label>
+            <input id="f-time" name="time" type="time" required aria-describedby="f-time-error">
+            <p class="field-error" id="f-time-error" hidden>Please choose a time.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-notes">Anything we should know? <span class="optional">(optional)</span></label>
+          <textarea id="f-notes" name="notes" rows="3" placeholder="e.g. bringing my own extensions; two kids for cuts"></textarea>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="btn btn-solid" type="submit">Send booking on WhatsApp</button>
+      </form>
+    </div>
   </section>
 </main>
+
 <footer class="site-footer">
-  <p class="footer-name" data-config="businessName">Sharp Line</p>
-  <p><span data-config="address">14 Adeniran Ogunsanya Street, Surulere, Lagos</span> · <a data-config-href="phone" href="#"><span data-config="phone">Phone / WhatsApp</span></a></p>
-  <p class="credit">Photography via Pexels.</p>
+  <div class="footer-main">
+    <p class="footer-name" data-config="businessName">Sharp Line</p>
+    <p><span data-config="address">14 Adeniran Ogunsanya Street, Surulere, Lagos</span></p>
+    <p><a data-config-href="phone" href="#"><span data-config="phone">+234 800 000 0000</span></a> · <a data-config-href="email" href="#"><span data-config="email">hello@sharpline.ng</span></a></p>
+  </div>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="#prices">Prices</a>
+    <a href="#people">Barbers &amp; stylists</a>
+    <a href="#visit">Visit</a>
+    <a href="#book">Book a chair</a>
+  </nav>
+  <p class="footer-legal">© <span data-year>2026</span> <span data-config="businessName">Sharp Line</span>. Photography via Pexels.</p>
 </footer>
+
 <a class="wa-float" data-wa-link href="#" target="_blank" rel="noopener" aria-label="Chat with Sharp Line on WhatsApp">
   <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4.6 27l5.6-1.4c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.7c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C6 9.6 10.5 5.2 16 5.2s10 4.4 10 9.7-4.5 9.8-10 9.8zm5.5-7.3c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
