@@ -68,12 +68,13 @@ h1 span{display:block;font-size:.42em;color:transparent;-webkit-text-stroke:2px 
 .piece img{width:100%;aspect-ratio:4/4.4;background:#2a251c;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
 .piece:hover img,.piece:focus-within img{transform:scale(1.07);filter:saturate(1.15)}
 .piece-meta{display:flex;gap:1rem;align-items:flex-start;padding:.9rem .1rem}
-.piece-meta>span{font-family:Syne,sans-serif;color:var(--gold);font-weight:800;font-size:1rem;line-height:1.3;flex:none;padding-top:.15rem;transform:none}
+.piece-meta>span{display:block;font-family:inherit;color:var(--gold);font-weight:800;font-size:1.15rem;line-height:1.15;letter-spacing:.02em;flex:none;padding-top:.1rem;transform:none}
 /* filtered to a couple of pieces: centre and enlarge so the band fills
    instead of leaving a large empty black void on the right */
 @media(min-width:900px){
   .look-swiper.is-few .swiper-wrapper{justify-content:center}
-  .look-swiper.is-few .piece{width:min(42vw,560px)}
+  .look-swiper.is-few .piece{width:calc((100% - 24px)/2)}
+  .look-swiper.is-few .piece img{aspect-ratio:16/10}
   .look-swiper.is-few .swiper-scrollbar{display:none}
 }
 .piece-meta h3{font-family:Syne,sans-serif;text-transform:uppercase;font-size:1.05rem}

@@ -56,6 +56,7 @@ function applyFilters() {
       inBand(Number(c.dataset.price), state.band) &&
       (state.q === "" || c.dataset.search.toLowerCase().includes(state.q));
     c.hidden = !ok;
+    c.style.display = ok ? "" : "none";
     if (ok) shown++;
   });
   if (countEl) countEl.textContent = shown + " of " + cards.length + " cars";
