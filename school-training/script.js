@@ -24,28 +24,38 @@ menuBtn.addEventListener("click", () => {
 });
 nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
 
-/* Scroll reveals */
-const io = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: 0.1 });
-document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+/* Scroll reveals: pre-trigger just before entering, settle fast.
+   Hero bento carries no .reveal, so it is visible immediately. */
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduced) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+  revealEls.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 40 + "ms"; io.observe(el); });
+} else revealEls.forEach(el => el.classList.add("in"));
 
 /* Number tickers — real sample facts from the page (class cap, lesson length,
-   terms, clubs). Count up once when visible; instant under reduced motion. */
+   terms, clubs). The final value is the HTML text, so it shows correctly with
+   no JS, reduced motion, or before triggering; the count-up only runs once,
+   pre-triggered just before the tile enters, and settles in 550ms. */
 function runTicker(el) {
   const target = Number(el.dataset.count);
+  if (!Number.isFinite(target) || el.dataset.done) return;
+  el.dataset.done = "1";
   if (reduced) { el.textContent = target; return; }
-  const start = performance.now(), dur = 1300;
+  const start = performance.now(), dur = 550;
   (function frame(now) {
     const p = Math.min(1, (now - start) / dur);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    el.textContent = p === 1 ? target : Math.round(target * (1 - Math.pow(1 - p, 3)));
     if (p < 1) requestAnimationFrame(frame);
   })(start);
 }
-const tio = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) { runTicker(e.target); tio.unobserve(e.target); }
-}), { threshold: 0.5 });
-document.querySelectorAll(".ticker").forEach(el => tio.observe(el));
+if ("IntersectionObserver" in window && !reduced) {
+  const tio = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { runTicker(e.target); tio.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+  document.querySelectorAll(".ticker").forEach(el => tio.observe(el));
+}
 
 /* Chart.js — published class-size caps (sample facts, also printed as text
    under the canvas so the data survives a CDN failure). */

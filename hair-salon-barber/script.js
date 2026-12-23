@@ -44,13 +44,26 @@ mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
   mobileNav.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
 }));
 
-/* Alpine estimator (price tabs use inline x-data in the HTML) */
-document.addEventListener("alpine:init", () => {
-  Alpine.data("estimator", () => ({
-    base: 80, extras: [],
-    total() { return this.base + this.extras.reduce((a, b) => a + Number(b), 0); }
-  }));
-});
+/* Visit estimator — plain JS on purpose. It used to register an Alpine
+   component on "alpine:init", but script.js is deferred AFTER Alpine, so
+   Alpine had already fired alpine:init and started before this listener
+   existed: the component never registered and the total went blank.
+   The price tabs still use Alpine's inline x-data, which needs no
+   registration. This estimator has no CDN dependency at all. */
+(function estimator() {
+  const baseSel = document.getElementById("estBase");
+  const totalEl = document.getElementById("estTotal");
+  const extras = document.querySelectorAll(".est-extra");
+  if (!baseSel || !totalEl) return;
+  function render() {
+    let total = Number(baseSel.value) || 0;
+    extras.forEach(cb => { if (cb.checked) total += Number(cb.value) || 0; });
+    totalEl.textContent = "GH\u20B5" + total;
+  }
+  baseSel.addEventListener("change", render);
+  extras.forEach(cb => cb.addEventListener("change", render));
+  render();
+})();
 
 /* Marquee loop */
 const track = document.getElementById("marqueeTrack");
@@ -116,8 +129,8 @@ if ("IntersectionObserver" in window && !reduced) {
 window.addEventListener("load", () => {
   if (reduced || !window.gsap) return;
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  gsap.from(".hero h1 .line", { x: -90, opacity: 0, duration: .8, stagger: .13, ease: "power4.out" });
-  gsap.from(".sticker", { scale: 0, rotation: -18, duration: .55, stagger: .12, delay: .45, ease: "back.out(2.2)" });
+  gsap.from(".hero h1 .line", { x: -60, duration: .55, stagger: .08, ease: "power4.out" });
+  gsap.from(".sticker", { scale: .6, opacity: 0, duration: .4, stagger: .08, delay: .15, ease: "back.out(2.2)", clearProps: "opacity" });
   if (window.ScrollTrigger) {
     gsap.utils.toArray(".kinetic").forEach(el => {
       gsap.from(el, { x: -70, opacity: 0, duration: .75, ease: "power3.out",

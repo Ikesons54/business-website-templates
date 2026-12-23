@@ -109,12 +109,12 @@
   <p class="note">Drop your wig a day before your install so it is washed and ready when you sit down.</p>
  </div>
 
- <div class="estimator" x-data="estimator()">
+ <div class="estimator" id="estimator">
   <h3>Build your visit</h3>
   <p>Pick a main service and add extras. The total is what you will pay at the counter — no surprise add-ons.</p>
   <div class="est-grid">
    <label><span>Main service</span>
-    <select x-model.number="base" class="field">
+    <select id="estBase" class="field">
      <option value="80">Skin fade — GH₵80</option>
      <option value="120">Fade + beard — GH₵120</option>
      <option value="350">Knotless braids, medium — GH₵350</option>
@@ -124,12 +124,12 @@
      <option value="150">Locs retwist — GH₵150</option>
     </select></label>
    <fieldset class="extras"><legend>Extras</legend>
-    <label><input type="checkbox" value="40" x-model.number="extras"> Shape-up finish · GH₵40</label>
-    <label><input type="checkbox" value="60" x-model.number="extras"> Hair wash &amp; condition · GH₵60</label>
-    <label><input type="checkbox" value="90" x-model.number="extras"> Braiding hair (per style pack) · GH₵90</label>
-    <label><input type="checkbox" value="50" x-model.number="extras"> Beard sculpt · GH₵50</label>
+    <label><input type="checkbox" class="est-extra" value="40"> Shape-up finish · GH₵40</label>
+    <label><input type="checkbox" class="est-extra" value="60"> Hair wash &amp; condition · GH₵60</label>
+    <label><input type="checkbox" class="est-extra" value="90"> Braiding hair (per style pack) · GH₵90</label>
+    <label><input type="checkbox" class="est-extra" value="50"> Beard sculpt · GH₵50</label>
    </fieldset>
-   <p class="est-total">Total <strong x-text="'GH₵' + total()">GH₵80</strong></p>
+   <p class="est-total">Total <strong id="estTotal" aria-live="polite">GH₵80</strong></p>
   </div>
  </div>
 </section>
@@ -154,9 +154,9 @@
  <h2 class="h2 kinetic">From the chairs</h2>
  <div class="carousel" id="carousel">
   <div class="car-track" id="carTrack">
-   <figure class="car-slide"><img src="https://images.pexels.com/photos/7447148/pexels-photo-7447148.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="A barber finishing a fade with clippers" width="1100" height="733" loading="lazy"><figcaption>Fade, finished with the detail trimmer.</figcaption></figure>
+   <figure class="car-slide"><img src="https://images.pexels.com/photos/7697222/pexels-photo-7697222.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="A Black barber trimming a seated client's hair with clippers" width="1100" height="733" loading="lazy"><figcaption>Clipper cut, finished neat.</figcaption></figure>
    <figure class="car-slide"><img src="https://images.pexels.com/photos/20715699/pexels-photo-20715699.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Portrait of a woman with beaded braids" width="900" height="1125" loading="lazy"><figcaption>Braids with beads, studio portrait.</figcaption></figure>
-   <figure class="car-slide"><img src="https://images.pexels.com/photos/7447126/pexels-photo-7447126.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="A smiling client getting his hairline shaped" width="1100" height="733" loading="lazy"><figcaption>Line-up, razor finish.</figcaption></figure>
+   <figure class="car-slide"><img src="https://images.pexels.com/photos/7697287/pexels-photo-7697287.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="A Black barber trimming a smiling client's beard with clippers" width="1100" height="733" loading="lazy"><figcaption>Beard trim, clipper finish.</figcaption></figure>
    <figure class="car-slide"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=75" alt="Portrait of a woman with a full natural afro" width="900" height="1125" loading="lazy"><figcaption>Natural hair, washed and shaped.</figcaption></figure>
   </div>
   <div class="car-controls">

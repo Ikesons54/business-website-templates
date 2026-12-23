@@ -60,15 +60,15 @@ tabs.forEach((tab, i) => {
   });
 });
 
-/* Before/after-style reveal slider (same photo, softened vs full colour) */
+/* Before/after-style reveal slider (same photo, softened vs full colour).
+   Clip-path based: the before layer always covers the full frame, so no
+   pixel-width measuring (the old 100vw/JS-width approach could collapse
+   or misalign). No pinning — the section scrolls normally. */
 const ba = document.getElementById("baSlider"), baRange = document.getElementById("baRange");
 if (ba && baRange) {
-  const wrap = ba.querySelector(".ba-before-wrap"), before = ba.querySelector(".ba-before"), handle = ba.querySelector(".ba-handle");
-  const sizeBefore = () => { before.style.width = ba.clientWidth + "px"; };
-  const apply = () => { wrap.style.width = baRange.value + "%"; handle.style.left = baRange.value + "%"; };
-  sizeBefore(); apply();
-  addEventListener("resize", sizeBefore);
+  const apply = () => ba.style.setProperty("--pos", baRange.value + "%");
   baRange.addEventListener("input", apply);
+  apply();
 }
 
 /* Marquee loop */

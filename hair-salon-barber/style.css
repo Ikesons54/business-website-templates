@@ -52,11 +52,12 @@ h1,h2,h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;l
 .hero-visual{position:relative}
 .hero-img{margin:0;border:4px solid var(--ink);box-shadow:12px 12px 0 var(--ink);background:#e8a90c;aspect-ratio:4/4.2;position:relative;overflow:hidden;transform:rotate(1.5deg)}
 .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1.2rem .9rem;background:linear-gradient(transparent,#000c);color:#fff;font-weight:600}
+.hero-img figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:2.2rem 5.5rem 1rem 1.2rem;background:linear-gradient(transparent,#000d 55%);color:#fff;font-weight:600}
 .sticker{position:absolute;background:var(--red);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;padding:.55rem 1rem;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);z-index:2}
 .s1{top:1rem;left:-.6rem;transform:rotate(-6deg)}
-.s2{bottom:4.5rem;right:-.4rem;background:var(--green);transform:rotate(4deg)}
-.s3{bottom:.8rem;left:1rem;background:var(--cream);color:var(--ink);transform:rotate(-3deg)}
+.s2{top:1rem;right:-.4rem;background:var(--green);transform:rotate(4deg)}
+.s3{top:5.4rem;left:-.6rem;background:var(--cream);color:var(--ink);transform:rotate(-3deg)}
+@media(max-width:560px){.s2{top:4.4rem}.s3{top:7.8rem}}
 .sticker.mini{position:static;display:inline-block;font-size:.72rem;padding:.3rem .7rem;transform:rotate(-3deg);margin-bottom:.9rem}
 .sticker.mini.alt{background:var(--green);transform:rotate(2.5deg)}
 /* marquee price strip */
@@ -104,7 +105,7 @@ h1,h2,h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;l
 .car-slide{flex:0 0 100%;margin:0;position:relative;aspect-ratio:16/10;background:#e8a90c}
 @media(max-width:640px){.car-slide{aspect-ratio:4/4.4}}
 .car-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.car-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:2rem 1.3rem 1rem;background:linear-gradient(transparent,#000d);color:#fff;font-weight:700;font-size:1.1rem}
+.car-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 5.5rem 1.1rem 1.3rem;background:linear-gradient(transparent,#000d 55%);color:#fff;font-weight:700;font-size:1.1rem}
 .car-controls{display:flex;align-items:center;justify-content:space-between;background:var(--yellow);border-top:4px solid var(--ink);padding:.6rem 1rem}
 .car-controls button{background:var(--ink);color:var(--yellow);border:0;width:52px;height:44px;font-size:1.4rem;cursor:pointer;font-weight:700}
 .car-controls button:hover{background:var(--red);color:#fff}
@@ -133,7 +134,7 @@ address a{color:var(--red);font-weight:700}
 .hours{list-style:none;margin:0;padding:0}
 .hours li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:2px dashed #11111130;color:var(--mut)}
 .hours b{color:var(--ink)}
-footer{background:var(--ink);color:#cfc5a8;padding:1.8rem 0}
+footer{background:var(--ink);color:#cfc5a8;padding:1.8rem 0 6.5rem}
 .footer-in{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
 .wa-float{position:fixed;right:1.1rem;bottom:1.1rem;z-index:50;width:60px;height:60px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .wa-float:hover{background:#16a34a}

@@ -2,7 +2,7 @@
 
 A single-page website for a phone shop in Deira, Dubai: stock table with condition, battery health and AED prices, repair price tiers, a trade-in estimator, delivery across Dubai, warranty terms, and a WhatsApp enquiry form.
 
-**UI / stack:** dark tech bento grid with animated border beams, cursor-spotlight cards, shimmer buttons, a stock ticker, canvas sparkles and meteors. Tailwind CSS (CDN) for layout, Alpine.js for the stock filter/search and trade-in estimator, GSAP ScrollTrigger for reveals. Versions are pinned; if a CDN fails, all content stays visible and readable.
+**UI / stack:** dark tech bento grid with animated border beams, cursor-spotlight cards, shimmer buttons, a stock ticker, canvas sparkles and meteors. Tailwind CSS (CDN) for layout, vanilla JS for the stock filter/search and trade-in estimator, GSAP ScrollTrigger for below-fold reveals. Versions are pinned; if a CDN fails, all content stays visible and readable.
 
 ## Make it yours
 

@@ -9,6 +9,8 @@
 <meta property="og:description" content="13 templates, two markets, thirteen different interfaces.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314171f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23f4efe6' text-anchor='middle'%3E13%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -35,7 +37,7 @@ main{max-width:1240px;margin:0 auto;padding:1rem 1.25rem 2.5rem}
 .card:hover::before{opacity:1}
 .card[hidden]{display:none}
 .card-link{display:block;color:inherit;text-decoration:none;height:100%}
-.thumb{display:block;aspect-ratio:800/520;background:#e3d9c6;overflow:hidden}
+.thumb{display:block;aspect-ratio:800/520;background-color:#e3d9c6;background-image:linear-gradient(135deg,var(--thumb-bg,#e3d9c6),var(--thumb-bg2,#cbb894));overflow:hidden}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .card:hover .thumb img{transform:scale(1.05)}
 .card-body{display:block;padding:.9rem 1rem 1.05rem}
@@ -70,7 +72,7 @@ footer p{margin:.9rem 0 0}
 <div class="grid">
 <article class="card" data-country="UAE">
 <a class="card-link" href="phone-shop/">
-<span class="thumb"><img src="https://images.pexels.com/photos/7428580/pexels-photo-7428580.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Al Ras Mobile Exchange — Phone shop · repairs · trade-in in Deira, Dubai" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#334155;--thumb-bg2:#7c5a2e"><img src="https://images.pexels.com/photos/7428580/pexels-photo-7428580.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Al Ras Mobile Exchange — Phone shop · repairs · trade-in in Deira, Dubai" loading="eager" fetchpriority="high" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">01</span><span class="badge uae">UAE</span><span class="cur">AED</span></span>
 <span class="name">Al Ras Mobile Exchange</span>
@@ -80,7 +82,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="UAE">
 <a class="card-link" href="lash-beauty-studio/">
-<span class="thumb"><img src="https://images.pexels.com/photos/7755654/pexels-photo-7755654.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Noor Lash Studio — Lashes · brows · nails in Dubai Marina, Dubai" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#e8c8c8;--thumb-bg2:#b98a8a"><img src="https://images.pexels.com/photos/7755654/pexels-photo-7755654.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Noor Lash Studio — Lashes · brows · nails in Dubai Marina, Dubai" loading="eager" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">02</span><span class="badge uae">UAE</span><span class="cur">AED</span></span>
 <span class="name">Noor Lash Studio</span>
@@ -90,7 +92,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="Ghana">
 <a class="card-link" href="hair-salon-barber/">
-<span class="thumb"><img src="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Osu Fade &amp; Braid Co. — Barbershop · braids · wigs in Osu, Accra" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#5b3a29;--thumb-bg2:#c98a3d"><img src="https://images.pexels.com/photos/4171758/pexels-photo-4171758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Osu Fade &amp; Braid Co. — Barbershop · braids · wigs in Osu, Accra" loading="eager" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">03</span><span class="badge ghana">Ghana</span><span class="cur">GH₵</span></span>
 <span class="name">Osu Fade &amp; Braid Co.</span>
@@ -100,7 +102,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="Ghana">
 <a class="card-link" href="restaurant-food/">
-<span class="thumb"><img src="https://images.unsplash.com/photo-1665332195309-9d75071138f0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Efua&#x27;s Table — Ghanaian &amp; continental restaurant in East Legon, Accra" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#7a3b22;--thumb-bg2:#1d3b2a"><img src="https://images.unsplash.com/photo-1665332195309-9d75071138f0?auto=format&amp;fit=crop&amp;w=560&amp;q=75" alt="Efua&#x27;s Table — Ghanaian &amp; continental restaurant in East Legon, Accra" loading="eager" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">04</span><span class="badge ghana">Ghana</span><span class="cur">GH₵</span></span>
 <span class="name">Efua&#x27;s Table</span>
@@ -110,7 +112,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="Ghana">
 <a class="card-link" href="fashion-clothing/">
-<span class="thumb"><img src="https://images.pexels.com/photos/13998586/pexels-photo-13998586.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Nhyira Atelier — Kente · ankara · made-to-measure in Osu, Accra" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#8a3324;--thumb-bg2:#e9b44c"><img src="https://images.pexels.com/photos/13998586/pexels-photo-13998586.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Nhyira Atelier — Kente · ankara · made-to-measure in Osu, Accra" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">05</span><span class="badge ghana">Ghana</span><span class="cur">GH₵</span></span>
 <span class="name">Nhyira Atelier</span>
@@ -120,7 +122,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="UAE">
 <a class="card-link" href="perfume-cosmetics/">
-<span class="thumb"><img src="https://images.pexels.com/photos/8539822/pexels-photo-8539822.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Layl Oud House — Oud · attars · bakhoor in Deira, Dubai" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#2b1d2e;--thumb-bg2:#8a5a2b"><img src="https://images.pexels.com/photos/8539822/pexels-photo-8539822.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Layl Oud House — Oud · attars · bakhoor in Deira, Dubai" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">06</span><span class="badge uae">UAE</span><span class="cur">AED</span></span>
 <span class="name">Layl Oud House</span>
@@ -130,17 +132,17 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="Ghana">
 <a class="card-link" href="church-ministry/">
-<span class="thumb"><img src="https://images.pexels.com/photos/30550589/pexels-photo-30550589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Anidaso Chapel — Church &amp; ministry in East Legon, Accra" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#d9c9a3;--thumb-bg2:#5b7a99"><img src="https://images.pexels.com/photos/30550589/pexels-photo-30550589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Anidaso Chapel — Church &amp; ministry in East Legon, Accra" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">07</span><span class="badge ghana">Ghana</span></span>
 <span class="name">Anidaso Chapel</span>
 <span class="trade">Church &amp; ministry — East Legon, Accra</span>
 <span class="blurb">Light-ray hero and live Sunday countdown.</span>
-<span class="stack">Vanilla · Lottie</span>
+<span class="stack">Vanilla · SVG</span>
 </span></a></article>
 <article class="card" data-country="Ghana">
 <a class="card-link" href="school-training/">
-<span class="thumb"><img src="https://images.pexels.com/photos/34211750/pexels-photo-34211750.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Sankofa Ridge Academy — KG to SHS school in Madina, Accra" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#2e6f6a;--thumb-bg2:#e9b44c"><img src="https://images.pexels.com/photos/34211750/pexels-photo-34211750.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Sankofa Ridge Academy — KG to SHS school in Madina, Accra" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">08</span><span class="badge ghana">Ghana</span><span class="cur">GH₵</span></span>
 <span class="name">Sankofa Ridge Academy</span>
@@ -150,7 +152,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="UAE">
 <a class="card-link" href="clinic-pharmacy-health/">
-<span class="thumb"><img src="https://images.pexels.com/photos/30678208/pexels-photo-30678208.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Marina Gate Clinic &amp; Pharmacy — Clinic · dental · pharmacy in JLT, Dubai" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#bfe0e2;--thumb-bg2:#0e7490"><img src="https://images.pexels.com/photos/30678208/pexels-photo-30678208.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Marina Gate Clinic &amp; Pharmacy — Clinic · dental · pharmacy in JLT, Dubai" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">09</span><span class="badge uae">UAE</span><span class="cur">AED</span></span>
 <span class="name">Marina Gate Clinic &amp; Pharmacy</span>
@@ -160,7 +162,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="UAE">
 <a class="card-link" href="real-estate-rentals/">
-<span class="thumb"><img src="https://images.pexels.com/photos/28350358/pexels-photo-28350358.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Safa Living Properties — Rent · buy · short-let in Business Bay, Dubai" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#c9b18c;--thumb-bg2:#33546b"><img src="https://images.pexels.com/photos/28350358/pexels-photo-28350358.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Safa Living Properties — Rent · buy · short-let in Business Bay, Dubai" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">10</span><span class="badge uae">UAE</span><span class="cur">AED</span></span>
 <span class="name">Safa Living Properties</span>
@@ -170,7 +172,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="UAE">
 <a class="card-link" href="logistics-delivery/">
-<span class="thumb"><img src="https://images.pexels.com/photos/6169178/pexels-photo-6169178.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="DuneLink Logistics — Courier · GCC freight · warehousing in Al Quoz, Dubai" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#1f3a5f;--thumb-bg2:#c96a2b"><img src="https://images.pexels.com/photos/6169178/pexels-photo-6169178.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="DuneLink Logistics — Courier · GCC freight · warehousing in Al Quoz, Dubai" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">11</span><span class="badge uae">UAE</span><span class="cur">AED</span></span>
 <span class="name">DuneLink Logistics</span>
@@ -180,7 +182,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="UAE">
 <a class="card-link" href="construction-engineering/">
-<span class="thumb"><img src="https://images.pexels.com/photos/1078879/pexels-photo-1078879.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Meridian Works Contracting — Fit-out · villas · MEP in Dubai &amp; Abu Dhabi" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#16324f;--thumb-bg2:#b8a13a"><img src="https://images.pexels.com/photos/10202856/pexels-photo-10202856.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Meridian Works Contracting — Fit-out · villas · MEP in Dubai &amp; Abu Dhabi" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">12</span><span class="badge uae">UAE</span><span class="cur">AED</span></span>
 <span class="name">Meridian Works Contracting</span>
@@ -190,7 +192,7 @@ footer p{margin:.9rem 0 0}
 </span></a></article>
 <article class="card" data-country="Ghana">
 <a class="card-link" href="events-photography/">
-<span class="thumb"><img src="https://images.pexels.com/photos/30208852/pexels-photo-30208852.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Kwame Asante Photography — Weddings &amp; events in Accra" loading="lazy" width="800" height="520"></span>
+<span class="thumb" style="--thumb-bg:#3a2418;--thumb-bg2:#a33b2e"><img src="https://images.pexels.com/photos/30208852/pexels-photo-30208852.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=560" alt="Kwame Asante Photography — Weddings &amp; events in Accra" loading="lazy" width="560" height="364" decoding="async"></span>
 <span class="card-body">
 <span class="meta"><span class="num">13</span><span class="badge ghana">Ghana</span><span class="cur">GH₵</span></span>
 <span class="name">Kwame Asante Photography</span>

@@ -10,7 +10,7 @@ Thirteen standalone website templates for local businesses in **Ghana** and the 
 | 04 | `restaurant-food/` | Efua's Table, East Legon | Accra, Ghana · GH₵ | GSAP + Alpine; editorial menu tabs, parallax, dish marquee |
 | 05 | `fashion-clothing/` | Nhyira Atelier, Osu | Accra, Ghana · GH₵ | Swiper + GSAP; horizontal kente/ankara lookbook |
 | 06 | `perfume-cosmetics/` | Layl Oud House, Deira | Dubai, UAE · AED | Three.js + GSAP; dark aurora, orbiting notes, order calculator |
-| 07 | `church-ministry/` | Anidaso Chapel, East Legon | Accra, Ghana | Vanilla + Lottie; light-ray hero, live Sunday countdown |
+| 07 | `church-ministry/` | Anidaso Chapel, East Legon | Accra, Ghana | Vanilla + inline SVG; light-ray hero, live Sunday countdown |
 | 08 | `school-training/` | Sankofa Ridge Academy, Madina | Accra, Ghana · GH₵ | Tailwind + Alpine + Chart.js; bento, admissions stepper |
 | 09 | `clinic-pharmacy-health/` | Marina Gate Clinic & Pharmacy, JLT | Dubai, UAE · AED | Alpine tabs, SVG pulse line, live open/closed status |
 | 10 | `real-estate-rentals/` | Safa Living Properties, Business Bay | Dubai, UAE · AED | Tailwind + Alpine + Swiper; filterable spotlight listings |

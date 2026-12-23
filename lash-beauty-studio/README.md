@@ -2,7 +2,7 @@
 
 A single-page website for a beauty studio on Marina Walk, Dubai: treatment menu with durations and AED prices, patch-test / aftercare / deposit policy, and a WhatsApp booking form.
 
-**UI / stack:** soft luxury light theme with shimmer accents, blur-reveal typography, a floating booking card, orbiting badges, a before/after-style reveal slider (one photo shown softened vs full colour, labelled honestly), and a treatment carousel. Vanilla CSS/JS plus Swiper (carousel) and Lottie (sparkle animation). Versions are pinned; if a CDN fails, photos and text remain usable.
+**UI / stack:** soft luxury light theme with shimmer accents, serif display typography, a floating booking card, orbiting badges, a before/after-style reveal slider (one photo shown softened vs full colour, labelled honestly), and a treatment carousel. Vanilla CSS/JS plus Swiper (carousel) and Lottie (sparkle animation). Versions are pinned; if a CDN fails, photos and text remain usable.
 
 ## Make it yours
 

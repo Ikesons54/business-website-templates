@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230e7490'/%3E%3Cpath d='M5 17h6l2.5-6 4 11 2.5-5H27' stroke='%23fff' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.pexels.com/photos/30678208/pexels-photo-30678208.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MedicalClinic","name":"Marina Gate Clinic & Pharmacy","address":{"@type":"PostalAddress","streetAddress":"Cluster D, Jumeirah Lake Towers","addressLocality":"Dubai","addressCountry":"AE"},"telephone":"+971-4-000-0000","email":"care@marinagateclinic.example","currenciesAccepted":"AED","openingHours":"Mo-Th 08:00-22:00, Fr 08:00-13:00, Fr 16:00-22:00, Sa 09:00-21:00, Su 09:00-18:00"}
@@ -56,7 +57,7 @@
     </div>
     <div class="hero-side">
       <figure class="reveal">
-        <img src="https://images.pexels.com/photos/30678208/pexels-photo-30678208.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A clinician checking a seated patient's blood pressure in a consulting room" width="1200" height="800" fetchpriority="high">
+        <img src="https://images.pexels.com/photos/30678208/pexels-photo-30678208.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="A clinician checking a seated patient's blood pressure in a consulting room" width="1200" height="800" loading="eager" fetchpriority="high">
         <figcaption>Blood pressure is checked at most visits. Sample photo — replace with your own team.</figcaption>
       </figure>
       <aside class="booking-card beam reveal" aria-label="Clinic hours and booking">
@@ -121,8 +122,9 @@
       <h2>Insurance we work with</h2>
       <p>Sample list — confirm your clinic's actual networks before publishing. Bring your insurance card and Emirates ID; we handle pre-approvals for most procedures.</p>
       <ul class="ins-list">
-        <li>Daman (including Thiqa-style plans where applicable)</li>
+        <li>Daman (Dubai &amp; Northern Emirates plans, as contracted)</li>
         <li>AXA / GIG Gulf</li>
+        <li>Oman Insurance</li>
         <li>MetLife</li>
         <li>Cigna</li>
         <li>Almadallah</li>

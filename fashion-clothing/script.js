@@ -62,16 +62,22 @@ document.querySelectorAll(".chip").forEach(chip => {
     chip.classList.add("is-active");
     const f = chip.dataset.filter;
     document.querySelectorAll(".piece").forEach(p => {
-      p.style.display = (f === "all" || p.dataset.cat === f) ? "" : "none";
+      p.hidden = !(f === "all" || p.dataset.cat === f);
     });
-    if (swiper) { swiper.update(); swiper.slideTo(0); }
+    if (swiper) {
+      // Reset the free-mode translate as well as the slide index:
+      // slideTo(0) alone left the track translated past the now-hidden
+      // slides, showing a large empty black void.
+      swiper.updateSlides(); swiper.updateSize(); swiper.update();
+      swiper.slideTo(0, 0, false); swiper.setTranslate(0); swiper.updateProgress();
+    }
   });
 });
 
 /* --- GSAP image reveals (clip-path wipe) --- */
 if (window.gsap && window.ScrollTrigger && !reduced) {
   gsap.registerPlugin(ScrollTrigger);
-  document.querySelectorAll(".reveal-img").forEach(fig => {
+  document.querySelectorAll(".reveal-img:not(.hero-media):not(.hero-detail)").forEach(fig => {
     gsap.fromTo(fig, { clipPath: "inset(0 0 100% 0)" }, {
       clipPath: "inset(0 0 0% 0)", duration: 1.1, ease: "power3.out",
       scrollTrigger: { trigger: fig, start: "top 88%" }

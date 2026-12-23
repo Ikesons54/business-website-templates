@@ -173,7 +173,7 @@ const sizeSel = document.getElementById("sizeSelect");
 const qtyInput = document.getElementById("qtyInput");
 const delSel = document.getElementById("deliverySelect");
 const totalOut = document.getElementById("totalOut");
-let shownTotal = 0, totalAnim = null;
+let shownTotal = null, totalAnim = null; // null until first (instant) render
 
 function calcTotal() {
   const opt = itemSel.selectedOptions[0];
@@ -186,14 +186,25 @@ function calcTotal() {
 }
 function renderTotal() {
   const { total } = calcTotal();
-  if (reduced) { totalOut.textContent = "AED " + total; shownTotal = total; return; }
   cancelAnimationFrame(totalAnim);
-  const from = shownTotal, start = performance.now();
+  // First render (and reduced motion): show the correct total at once,
+  // never count up from 0. Later changes animate briefly between two
+  // real totals, clamped so no interim value can overshoot, go
+  // negative, or linger: progress is clamped to [0,1] (a rAF timestamp
+  // can precede performance.now(), which previously produced a
+  // negative progress and totals like "AED -169").
+  if (reduced || shownTotal === null || shownTotal === total) {
+    totalOut.textContent = "AED " + total; shownTotal = total; return;
+  }
+  const from = shownTotal, lo = Math.min(from, total), hi = Math.max(from, total);
+  const start = performance.now();
   (function step(t) {
-    const p = Math.min(1, (t - start) / 450);
-    shownTotal = Math.round(from + (total - from) * (1 - Math.pow(1 - p, 3)));
+    const p = Math.max(0, Math.min(1, (t - start) / 280));
+    shownTotal = Math.max(lo, Math.min(hi,
+      Math.round(from + (total - from) * (1 - Math.pow(1 - p, 3)))));
     totalOut.textContent = "AED " + shownTotal;
     if (p < 1) totalAnim = requestAnimationFrame(step);
+    else { shownTotal = total; totalOut.textContent = "AED " + total; }
   })(start);
 }
 [itemSel, sizeSel, qtyInput, delSel].forEach(el => el.addEventListener("input", renderTotal));

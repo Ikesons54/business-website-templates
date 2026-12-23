@@ -82,8 +82,8 @@ tickStatus(); setInterval(tickStatus, 60000);
 if (window.gsap && window.ScrollTrigger && !reduced) {
   gsap.registerPlugin(ScrollTrigger);
   document.querySelectorAll(".parallax-wrap img").forEach(img => {
-    gsap.fromTo(img, { yPercent: -6 }, {
-      yPercent: 6, ease: "none",
+    gsap.fromTo(img, { yPercent: -3 }, {
+      yPercent: 3, ease: "none",
       scrollTrigger: { trigger: img.closest("figure"), start: "top bottom", end: "bottom top", scrub: true }
     });
   });

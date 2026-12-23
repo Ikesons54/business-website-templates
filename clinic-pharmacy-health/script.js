@@ -28,7 +28,7 @@ nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classLi
 const io = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
 }), { threshold: 0.1 });
-document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+document.querySelectorAll(".reveal").forEach((el, i) => { if (el.closest(".hero")) return; el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
 
 /* Spotlight on doctor cards */
 if (matchMedia("(hover:hover)").matches && !reduced) {

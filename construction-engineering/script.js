@@ -65,7 +65,7 @@ if (reduced || !("IntersectionObserver" in window)) {
       }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  revealEls.forEach((el) => io.observe(el));
+  revealEls.forEach((el) => { if (!el.closest(".hero")) io.observe(el); });
 }
 
 /* ---- Scroll progress bar ---- */
@@ -98,8 +98,8 @@ onScroll();
 if (!reduced && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.fromTo(".hero-fig .fig-frame",
-    { clipPath: "inset(0 0 100% 0)" },
-    { clipPath: "inset(0 0 0% 0)", duration: 1.2, ease: "power3.out", delay: 0.15 });
+    { clipPath: "inset(0 0 10% 0)" },
+    { clipPath: "inset(0 0 0% 0)", duration: 0.45, ease: "power3.out" });
   gsap.utils.toArray(".stage").forEach((stage) => {
     gsap.fromTo(stage, { x: 24 }, {
       x: 0, duration: 0.7, ease: "power2.out",
@@ -112,18 +112,19 @@ if (!reduced && window.gsap && window.ScrollTrigger) {
 const tickers = document.querySelectorAll("[data-ticker]");
 function runTicker(el) {
   const target = Number(el.getAttribute("data-ticker")) || 0;
-  if (reduced) { el.textContent = target; return; }
-  const start = performance.now(), dur = 1100;
+  if (reduced || target === 0) { el.textContent = target; return; }
+  el.textContent = "0";
+  const start = performance.now(), dur = 650;
   (function frame(now) {
     const p = Math.min(1, (now - start) / dur);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    el.textContent = p < 1 ? Math.round(target * (1 - Math.pow(1 - p, 3))) : target;
     if (p < 1) requestAnimationFrame(frame);
   })(start);
 }
 if ("IntersectionObserver" in window) {
   const tio = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { runTicker(e.target); tio.unobserve(e.target); } });
-  }, { threshold: 0.6 });
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
   tickers.forEach((el) => tio.observe(el));
 } else {
   tickers.forEach(runTicker);

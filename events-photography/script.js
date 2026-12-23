@@ -72,7 +72,7 @@ if (reduced || !("IntersectionObserver" in window)) {
       }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  revealEls.forEach((el) => io.observe(el));
+  revealEls.forEach((el) => { if (!el.closest(".hero")) io.observe(el); });
 }
 
 /* ---- Hero parallax ---- */

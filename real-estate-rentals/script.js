@@ -70,22 +70,35 @@ if (matchMedia("(hover: hover)").matches) {
   });
 }
 
-// Blur/fade reveal + number tickers (counts are of things on this page)
-const io = new IntersectionObserver((es) => es.forEach((en) => {
-  if (!en.isIntersecting) return;
-  en.target.classList.add("in"); io.unobserve(en.target);
-  en.target.querySelectorAll?.("[data-ticker]").forEach(tick);
-  if (en.target.dataset?.ticker) tick(en.target);
-}), { threshold: .18 });
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+// Reveals + number tickers (counts are of things on this page).
+// Final ticker values are the HTML text, so they read correctly with no JS,
+// reduced motion, or before triggering. Tickers are observed directly —
+// not via a .reveal ancestor — pre-triggered before entering, run once,
+// and settle on the exact final value in 550ms.
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduced) {
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+  revealEls.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 40 + "ms"; io.observe(el); });
+} else revealEls.forEach((el) => el.classList.add("in"));
 function tick(el) {
-  const end = +el.dataset.ticker; if (reduced || !end) { el.textContent = end; return; }
+  const end = +el.dataset.ticker;
+  if (!Number.isFinite(end) || el.dataset.done) return;
+  el.dataset.done = "1";
+  if (reduced) { el.textContent = end; return; }
   const t0 = performance.now();
   (function step(t) {
-    const p = Math.min(1, (t - t0) / 900);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    const p = Math.min(1, (t - t0) / 550);
+    el.textContent = p === 1 ? end : Math.round(end * (1 - Math.pow(1 - p, 3)));
     if (p < 1) requestAnimationFrame(step);
   })(t0);
+}
+if ("IntersectionObserver" in window && !reduced) {
+  const tio = new IntersectionObserver((es) => es.forEach((en) => {
+    if (en.isIntersecting) { tick(en.target); tio.unobserve(en.target); }
+  }), { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+  document.querySelectorAll("[data-ticker]").forEach((el) => tio.observe(el));
 }
 
 // Gentle hero parallax

@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>tailwind.config={theme:{extend:{fontFamily:{display:['"Space Grotesk"','sans-serif'],body:['Inter','sans-serif'],mono:['"JetBrains Mono"','monospace']},colors:{ink:'#070a12',panel:'#0d1322',line:'#1e2a44',cyan2:'#22d3ee',lime2:'#a3e635'}}}}</script>
+<link rel="preload" as="image" fetchpriority="high" href="https://images.pexels.com/photos/7428580/pexels-photo-7428580.jpeg?auto=compress&cs=tinysrgb&w=1400">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobilePhoneStore","name":"Al Ras Mobile Exchange","telephone":"+971-50-000-0000","email":"hello@alrasmobile.example","currenciesAccepted":"AED","priceRange":"AED 25 - AED 5,499","address":{"@type":"PostalAddress","streetAddress":"Baniyas Road, Al Ras, Deira","addressLocality":"Dubai","addressCountry":"AE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Saturday"],"opens":"10:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"14:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"22:00"}]}
@@ -40,22 +41,22 @@
 <section id="top" class="relative overflow-hidden">
  <div class="meteors" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-8 lg:pt-16">
-  <p class="font-mono text-cyan2 text-xs sm:text-sm tracking-[.25em] uppercase reveal">Deira · Baniyas Square Metro · Dubai</p>
-  <h1 class="font-display font-bold leading-[.95] mt-4 text-[clamp(2.6rem,8vw,5.5rem)] blur-reveal">Your next phone,<br><span class="grad-text">checked in front of you.</span></h1>
-  <p class="mt-5 max-w-2xl text-slate-300 text-base sm:text-lg reveal">New and certified pre-owned phones, board-level repairs and trade-ins on Baniyas Road. Every pre-owned device is battery-tested, IMEI-checked and sold with the warranty terms printed on your receipt.</p>
-  <div class="mt-7 flex flex-wrap gap-3 reveal">
+  <p class="font-mono text-cyan2 text-xs sm:text-sm tracking-[.25em] uppercase">Deira · Baniyas Square Metro · Dubai</p>
+  <h1 class="font-display font-bold leading-[.95] mt-4 text-[clamp(2.6rem,8vw,5.5rem)]">Your next phone,<br><span class="grad-text">checked in front of you.</span></h1>
+  <p class="mt-5 max-w-2xl text-slate-300 text-base sm:text-lg">New and certified pre-owned phones, board-level repairs and trade-ins on Baniyas Road. Every pre-owned device is battery-tested, IMEI-checked and sold with the warranty terms printed on your receipt.</p>
+  <div class="mt-7 flex flex-wrap gap-3">
    <a href="#stock" class="btn-shimmer magnetic">Browse stock &amp; prices</a>
    <a data-wa="Hello, my phone needs repair. Can I get a quote?" class="btn-ghost magnetic" href="#">Get a repair quote</a>
   </div>
   <div class="bento mt-10">
    <figure class="bento-main beam-card spotlight">
-    <img src="https://images.pexels.com/photos/7428580/pexels-photo-7428580.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A customer checking his phone after a repair" width="1400" height="788" fetchpriority="high">
+    <img src="https://images.pexels.com/photos/7428580/pexels-photo-7428580.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A customer checking his phone after a repair" width="1400" height="788" fetchpriority="high" loading="eager" decoding="async">
     <figcaption>Collect in store, or we deliver across Dubai the same day.</figcaption>
    </figure>
-   <div class="bento-cell spotlight reveal"><p class="font-mono text-cyan2 text-sm">SCREEN REPAIRS</p><p class="stat"><span data-count="45">45</span><small> min</small></p><p class="text-slate-300 text-sm">Typical turnaround for common screen and battery jobs, parts in stock.</p></div>
-   <div class="bento-cell spotlight reveal"><p class="font-mono text-lime2 text-sm">PRE-OWNED WARRANTY</p><p class="stat"><span data-count="12">12</span><small> months</small></p><p class="text-slate-300 text-sm">On certified pre-owned phones. Terms in writing, below.</p></div>
+   <div class="bento-cell spotlight"><p class="font-mono text-cyan2 text-sm">SCREEN REPAIRS</p><p class="stat"><span data-count="45">45</span><small> min</small></p><p class="text-slate-300 text-sm">Typical turnaround for common screen and battery jobs, parts in stock.</p></div>
+   <div class="bento-cell spotlight"><p class="font-mono text-lime2 text-sm">PRE-OWNED WARRANTY</p><p class="stat"><span data-count="12">12</span><small> months</small></p><p class="text-slate-300 text-sm">On certified pre-owned phones. Terms in writing, below.</p></div>
    <figure class="bento-cell img-cell spotlight"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75" alt="A smartphone on a desk showing its home screen" width="900" height="640" loading="lazy"><figcaption>New, open-box and pre-owned — graded honestly.</figcaption></figure>
-   <div class="bento-cell spotlight reveal"><p class="font-mono text-cyan2 text-sm">TRADE-IN</p><p class="font-display text-2xl font-semibold mt-2">Value in 10 minutes</p><p class="text-slate-300 text-sm mt-1">Bring your old phone and Emirates ID. We test it with you watching, then quote.</p><a href="#tradein" class="text-lime2 font-semibold text-sm inline-block mt-3">Estimate yours →</a></div>
+   <div class="bento-cell spotlight"><p class="font-mono text-cyan2 text-sm">TRADE-IN</p><p class="font-display text-2xl font-semibold mt-2">Value in 10 minutes</p><p class="text-slate-300 text-sm mt-1">Bring your old phone and Emirates ID. We test it with you watching, then quote.</p><a href="#tradein" class="text-lime2 font-semibold text-sm inline-block mt-3">Estimate yours →</a></div>
   </div>
  </div>
  <div class="ticker" aria-label="Current highlights"><div class="ticker-track" id="tickerTrack">
@@ -63,28 +64,30 @@
  </div></div>
 </section>
 
-<section id="stock" class="max-w-7xl mx-auto px-4 sm:px-6 py-14" x-data="stockFilter()">
+<section id="stock" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
  <div class="flex flex-wrap items-end justify-between gap-4">
   <div><p class="eyebrow">On the shelf today</p><h2 class="h2">Stock &amp; prices <span class="text-slate-400 text-xl font-body font-normal">(AED)</span></h2>
   <p class="text-slate-300 mt-2 max-w-xl">Stock moves fast in Deira — message us on WhatsApp to reserve a unit before you travel. Battery health is shown for every pre-owned phone.</p></div>
   <div class="flex flex-wrap gap-2" role="group" aria-label="Filter stock">
-   <template x-for="f in filters" :key="f"><button type="button" class="chip" :class="{active:filter===f}" @click="filter=f" x-text="f"></button></template>
+   <button type="button" class="chip active" data-filter="All" aria-pressed="true">All</button><button type="button" class="chip" data-filter="Apple" aria-pressed="false">Apple</button><button type="button" class="chip" data-filter="Samsung" aria-pressed="false">Samsung</button><button type="button" class="chip" data-filter="Android" aria-pressed="false">Android</button><button type="button" class="chip" data-filter="Gadgets" aria-pressed="false">Gadgets</button>
   </div>
  </div>
- <label class="block mt-6 max-w-md"><span class="text-sm text-slate-300">Search model</span><input x-model="q" type="search" placeholder="e.g. iPhone 14, Pixel, Galaxy…" class="field mt-1"></label>
+ <label class="block mt-6 max-w-md"><span class="text-sm text-slate-300">Search model</span><input id="stockSearch" type="search" placeholder="e.g. iPhone 14, Pixel, Galaxy…" class="field mt-1"></label>
  <div class="table-wrap mt-5 beam-card"><table>
   <thead><tr><th>Model</th><th>Storage</th><th>Condition</th><th>Battery</th><th>Warranty</th><th class="text-right">Price</th><th><span class="sr-only">Reserve</span></th></tr></thead>
   <tbody>
-   <tr data-cat="Apple" data-name="iphone 16 pro" x-show="match($el)"><td>iPhone 16 Pro</td><td>256GB</td><td>New, sealed</td><td>—</td><td>1 yr Apple</td><td class="price">AED 4,549</td><td><a class="reserve" data-wa="Hello, is the iPhone 16 Pro 256GB (AED 4,549) still in stock?" href="#">Reserve</a></td></tr>
-   <tr data-cat="Apple" data-name="iphone 15" x-show="match($el)"><td>iPhone 15</td><td>128GB</td><td>Pre-owned A</td><td>91%</td><td>12 months</td><td class="price">AED 2,199</td><td><a class="reserve" data-wa="Hello, is the pre-owned iPhone 15 128GB (AED 2,199) still in stock?" href="#">Reserve</a></td></tr>
-   <tr data-cat="Apple" data-name="iphone 13" x-show="match($el)"><td>iPhone 13</td><td>128GB</td><td>Pre-owned B</td><td>87%</td><td>6 months</td><td class="price">AED 1,449</td><td><a class="reserve" data-wa="Hello, is the pre-owned iPhone 13 128GB (AED 1,449) still in stock?" href="#">Reserve</a></td></tr>
-   <tr data-cat="Samsung" data-name="galaxy s24" x-show="match($el)"><td>Galaxy S24</td><td>256GB</td><td>New</td><td>—</td><td>1 yr Samsung</td><td class="price">AED 2,049</td><td><a class="reserve" data-wa="Hello, is the Galaxy S24 256GB (AED 2,049) still in stock?" href="#">Reserve</a></td></tr>
-   <tr data-cat="Samsung" data-name="galaxy a55" x-show="match($el)"><td>Galaxy A55</td><td>128GB</td><td>New</td><td>—</td><td>1 yr Samsung</td><td class="price">AED 1,099</td><td><a class="reserve" data-wa="Hello, is the Galaxy A55 (AED 1,099) still in stock?" href="#">Reserve</a></td></tr>
-   <tr data-cat="Android" data-name="pixel 8" x-show="match($el)"><td>Pixel 8</td><td>128GB</td><td>Pre-owned A</td><td>93%</td><td>12 months</td><td class="price">AED 1,399</td><td><a class="reserve" data-wa="Hello, is the pre-owned Pixel 8 (AED 1,399) still in stock?" href="#">Reserve</a></td></tr>
-   <tr data-cat="Android" data-name="redmi note 13" x-show="match($el)"><td>Redmi Note 13</td><td>256GB</td><td>New</td><td>—</td><td>1 yr</td><td class="price">AED 649</td><td><a class="reserve" data-wa="Hello, is the Redmi Note 13 (AED 649) still in stock?" href="#">Reserve</a></td></tr>
-   <tr data-cat="Gadgets" data-name="airpods pro" x-show="match($el)"><td>AirPods Pro (2nd gen)</td><td>—</td><td>New, sealed</td><td>—</td><td>1 yr Apple</td><td class="price">AED 749</td><td><a class="reserve" data-wa="Hello, are the AirPods Pro (AED 749) in stock?" href="#">Reserve</a></td></tr>
-   <tr data-cat="Gadgets" data-name="apple watch se" x-show="match($el)"><td>Apple Watch SE</td><td>40mm GPS</td><td>Open-box</td><td>100%</td><td>6 months</td><td class="price">AED 699</td><td><a class="reserve" data-wa="Hello, is the open-box Apple Watch SE (AED 699) still available?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Apple" data-name="iphone 16 pro"><td data-label="Model">iPhone 16 Pro</td><td data-label="Storage">256GB</td><td data-label="Condition">New, sealed</td><td data-label="Battery">—</td><td data-label="Warranty">1 yr Apple</td><td class="price" data-label="Price">AED 4,549</td><td><a class="reserve" data-wa="Hello, is the iPhone 16 Pro 256GB (AED 4,549) still in stock?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Apple" data-name="iphone 15"><td data-label="Model">iPhone 15</td><td data-label="Storage">128GB</td><td data-label="Condition">Pre-owned A</td><td data-label="Battery">91%</td><td data-label="Warranty">12 months</td><td class="price" data-label="Price">AED 2,199</td><td><a class="reserve" data-wa="Hello, is the pre-owned iPhone 15 128GB (AED 2,199) still in stock?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Apple" data-name="iphone 13"><td data-label="Model">iPhone 13</td><td data-label="Storage">128GB</td><td data-label="Condition">Pre-owned B</td><td data-label="Battery">87%</td><td data-label="Warranty">6 months</td><td class="price" data-label="Price">AED 1,449</td><td><a class="reserve" data-wa="Hello, is the pre-owned iPhone 13 128GB (AED 1,449) still in stock?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Samsung" data-name="galaxy s24"><td data-label="Model">Galaxy S24</td><td data-label="Storage">256GB</td><td data-label="Condition">New</td><td data-label="Battery">—</td><td data-label="Warranty">1 yr Samsung</td><td class="price" data-label="Price">AED 2,049</td><td><a class="reserve" data-wa="Hello, is the Galaxy S24 256GB (AED 2,049) still in stock?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Samsung" data-name="galaxy a55"><td data-label="Model">Galaxy A55</td><td data-label="Storage">128GB</td><td data-label="Condition">New</td><td data-label="Battery">—</td><td data-label="Warranty">1 yr Samsung</td><td class="price" data-label="Price">AED 1,099</td><td><a class="reserve" data-wa="Hello, is the Galaxy A55 (AED 1,099) still in stock?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Android" data-name="pixel 8"><td data-label="Model">Pixel 8</td><td data-label="Storage">128GB</td><td data-label="Condition">Pre-owned A</td><td data-label="Battery">93%</td><td data-label="Warranty">12 months</td><td class="price" data-label="Price">AED 1,399</td><td><a class="reserve" data-wa="Hello, is the pre-owned Pixel 8 (AED 1,399) still in stock?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Android" data-name="redmi note 13"><td data-label="Model">Redmi Note 13</td><td data-label="Storage">256GB</td><td data-label="Condition">New</td><td data-label="Battery">—</td><td data-label="Warranty">1 yr</td><td class="price" data-label="Price">AED 649</td><td><a class="reserve" data-wa="Hello, is the Redmi Note 13 (AED 649) still in stock?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Gadgets" data-name="airpods pro"><td data-label="Model">AirPods Pro (2nd gen)</td><td data-label="Storage">—</td><td data-label="Condition">New, sealed</td><td data-label="Battery">—</td><td data-label="Warranty">1 yr Apple</td><td class="price" data-label="Price">AED 749</td><td><a class="reserve" data-wa="Hello, are the AirPods Pro (AED 749) in stock?" href="#">Reserve</a></td></tr>
+   <tr data-cat="Gadgets" data-name="apple watch se"><td data-label="Model">Apple Watch SE</td><td data-label="Storage">40mm GPS</td><td data-label="Condition">Open-box</td><td data-label="Battery">100%</td><td data-label="Warranty">6 months</td><td class="price" data-label="Price">AED 699</td><td><a class="reserve" data-wa="Hello, is the open-box Apple Watch SE (AED 699) still available?" href="#">Reserve</a></td></tr>
+  <tr id="stockEmpty" hidden><td colspan="7">No phones match that search. Try a shorter model name, or message us — stock changes daily.</td></tr>
   </tbody></table></div>
+ <p class="text-sm text-slate-400 mt-3" id="stockCount" aria-live="polite"></p>
  <p class="text-sm text-slate-400 mt-3">Grade A = no visible marks. Grade B = light marks, fully functional. Every pre-owned phone includes a cable, case and screen protector.</p>
 </section>
 
@@ -128,18 +131,18 @@
  </div>
 </section>
 
-<section id="tradein" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-2 gap-10" x-data="estimator()">
+<section id="tradein" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-2 gap-10">
  <div><p class="eyebrow">Trade-in</p><h2 class="h2">What is your old<br>phone worth?</h2>
   <p class="text-slate-300 mt-3 max-w-lg">A rough guide before you come in. Final value is set after we test battery, screen, cameras and IMEI status with you at the counter. Cracked screens still have value — bring it anyway.</p>
   <ol class="steps mt-6"><li><b>1.</b> Back up your photos and sign out of iCloud / Google.</li><li><b>2.</b> Bring the phone and your Emirates ID.</li><li><b>3.</b> We test it together, quote, and pay cash or credit toward your next phone.</li></ol>
  </div>
  <div class="beam-card spotlight p-6">
-  <label class="block"><span class="lbl">Your phone</span><select x-model.number="base" class="field mt-1">
+  <label class="block"><span class="lbl">Your phone</span><select id="tradeModel" class="field mt-1">
    <option value="0">Choose a model…</option><option value="2600">iPhone 15 Pro</option><option value="1700">iPhone 14</option><option value="1150">iPhone 13</option><option value="650">iPhone 11</option><option value="1500">Galaxy S23</option><option value="800">Galaxy A54</option><option value="900">Pixel 7</option></select></label>
-  <label class="block mt-4"><span class="lbl">Condition</span><select x-model.number="factor" class="field mt-1">
+  <label class="block mt-4"><span class="lbl">Condition</span><select id="tradeCondition" class="field mt-1">
    <option value="1">Excellent — no marks, battery 90%+</option><option value="0.8">Good — light marks, battery 85%+</option><option value="0.55">Cracked screen or weak battery</option><option value="0.3">Faulty — parts value</option></select></label>
   <p class="mt-6 font-mono text-sm text-cyan2">ESTIMATED RANGE</p>
-  <p class="font-display text-4xl font-bold mt-1" x-text="range()">AED —</p>
+  <p class="font-display text-4xl font-bold mt-1" id="tradeRange" aria-live="polite">Choose a model to see your range</p>
   <p class="text-sm text-slate-400 mt-2">Guide only. Final quote in store after testing.</p>
   <a class="btn-shimmer magnetic mt-5 inline-flex" data-wa="Hello, I would like a trade-in quote for my phone." href="#">Send photos for a quote</a>
  </div>
@@ -196,7 +199,6 @@
  <p>Photos: Pexels &amp; Unsplash. Prices include VAT.</p></div></footer>
 <a data-wa="Hello Al Ras Mobile Exchange, I have a question." class="wa-float magnetic" href="#" aria-label="Chat on WhatsApp">
  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></a>
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="script.js"></script>

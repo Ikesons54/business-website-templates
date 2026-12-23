@@ -14,7 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.5"></script>
 <script>tailwind.config={theme:{extend:{fontFamily:{display:["'Bricolage Grotesque'","sans-serif"],body:["Inter","sans-serif"]},colors:{ink:"#14213d",cobalt:"#1d4ed8",sun:"#facc15",coral:"#f06449",mint:"#d9f2e3",sky2:"#e3ecfd"}}}}</script>
+<link rel="preload" as="image" href="https://images.pexels.com/photos/34211750/pexels-photo-34211750.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" fetchpriority="high" loading="eager" decoding="async">
 <link rel="stylesheet" href="style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"School","name":"Sankofa Ridge Academy","address":{"@type":"PostalAddress","streetAddress":"8 Ridge Close, Madina","addressLocality":"Accra","addressCountry":"GH"},"telephone":"+233-30-200-0000","email":"admissions@sankofaridge.example","currenciesAccepted":"GHS"}
 </script>
@@ -39,7 +41,7 @@
 <main id="main">
 <section class="max-w-6xl mx-auto px-4 pt-10 pb-8">
   <div class="grid md:grid-cols-5 gap-4">
-    <div class="md:col-span-3 bg-cobalt text-white rounded-3xl p-7 md:p-10 relative overflow-hidden reveal">
+    <div class="md:col-span-3 bg-cobalt text-white rounded-3xl p-7 md:p-10 relative overflow-hidden">
       <div class="dot-grid" aria-hidden="true"></div>
       <p class="relative font-bold tracking-widest uppercase text-xs text-sun">Admissions open · 2027/28</p>
       <h1 class="relative font-display font-extrabold text-4xl md:text-5xl leading-[1.05] mt-3">Small classes. Big questions. Madina roots.</h1>
@@ -49,14 +51,14 @@
         <a href="#fees" class="border-2 border-white/70 font-bold px-5 py-3 rounded-full text-white">See fees per term</a>
       </div>
     </div>
-    <figure class="md:col-span-2 photo-card reveal">
+    <figure class="md:col-span-2 photo-card">
       <img src="https://images.pexels.com/photos/34211750/pexels-photo-34211750.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Pupils in school uniform seated at desks in a classroom, listening" width="1200" height="800" fetchpriority="high">
       <figcaption>Morning lessons. Sample photo — replace with your own pupils (with parental consent).</figcaption>
     </figure>
-    <div class="ticker-tile bg-sun rounded-3xl p-6 reveal"><b class="ticker font-display text-5xl font-extrabold" data-count="24">0</b><p class="font-semibold mt-1">pupils maximum in a primary class</p></div>
-    <div class="ticker-tile bg-mint rounded-3xl p-6 reveal"><b class="ticker font-display text-5xl font-extrabold" data-count="45">0</b><p class="font-semibold mt-1">minutes per lesson, JHS &amp; SHS</p></div>
-    <div class="ticker-tile bg-[#ffe3dc] rounded-3xl p-6 reveal"><b class="ticker font-display text-5xl font-extrabold" data-count="3">0</b><p class="font-semibold mt-1">terms a year, GES calendar</p></div>
-    <div class="ticker-tile bg-sky2 rounded-3xl p-6 reveal"><b class="ticker font-display text-5xl font-extrabold" data-count="12">0</b><p class="font-semibold mt-1">clubs — robotics to cultural troupe</p></div>
+    <div class="ticker-tile bg-sun rounded-3xl p-6"><b class="ticker font-display text-5xl font-extrabold" data-count="24">24</b><p class="font-semibold mt-1">pupils maximum in a primary class</p></div>
+    <div class="ticker-tile bg-mint rounded-3xl p-6"><b class="ticker font-display text-5xl font-extrabold" data-count="45">45</b><p class="font-semibold mt-1">minutes per lesson, JHS &amp; SHS</p></div>
+    <div class="ticker-tile bg-[#ffe3dc] rounded-3xl p-6"><b class="ticker font-display text-5xl font-extrabold" data-count="3">3</b><p class="font-semibold mt-1">terms a year, GES calendar</p></div>
+    <div class="ticker-tile bg-sky2 rounded-3xl p-6"><b class="ticker font-display text-5xl font-extrabold" data-count="12">12</b><p class="font-semibold mt-1">clubs — robotics to cultural troupe</p></div>
     <div class="md:col-span-3 bg-white border border-slate-200 rounded-3xl p-6 reveal">
       <h2 class="font-display font-bold text-xl">Class-size caps by stage</h2>
       <p class="text-slate-600 text-sm mt-1">Our published caps — the numbers admissions works to. When a class fills, we open a waiting list rather than squeeze in desks.</p>

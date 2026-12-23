@@ -31,11 +31,15 @@ if (h1 && !reduced) {
   h1.innerHTML = h1.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
 }
 
-/* Staggered scroll reveals */
-const io = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+/* Scroll reveals: pre-trigger just before entering, settle fast.
+   Hero content carries no .reveal, so it is visible immediately. */
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduced) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+  revealEls.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 40 + "ms"; io.observe(el); });
+} else revealEls.forEach(el => el.classList.add("in"));
 
 /* Spotlight cards follow the pointer (hover-capable devices only) */
 if (matchMedia("(hover:hover)").matches && !reduced) {
@@ -82,38 +86,6 @@ function tickCountdown() {
   cd.note.textContent = `Counting to ${label} at ${time}. Doors open 30 minutes before.`;
 }
 tickCountdown(); setInterval(tickCountdown, 1000);
-
-/* Lottie sun (CDN, graceful fallback to the inline SVG if it fails to load) */
-if (window.lottie && !reduced) {
-  try {
-    const sun = {
-      v: "5.7.4", fr: 30, ip: 0, op: 90, w: 64, h: 64, nm: "sun", ddd: 0, assets: [],
-      layers: [{
-        ddd: 0, ind: 1, ty: 4, nm: "disc", sr: 1,
-        ks: {
-          o: { a: 0, k: 100 },
-          r: { a: 1, k: [{ t: 0, s: [0] }, { t: 90, s: [45] }] },
-          p: { a: 0, k: [32, 32, 0] }, a: { a: 0, k: [0, 0, 0] },
-          s: { a: 1, k: [{ t: 0, s: [92, 92, 100] }, { t: 45, s: [108, 108, 100] }, { t: 90, s: [92, 92, 100] }] }
-        },
-        ao: 0,
-        shapes: [
-          { ty: "el", p: { a: 0, k: [0, 0] }, s: { a: 0, k: [24, 24] } },
-          { ty: "fl", c: { a: 0, k: [0.85, 0.54, 0.12, 1] }, o: { a: 0, k: 100 } },
-          { ty: "gr", it: [
-            { ty: "rc", d: 1, s: { a: 0, k: [4, 12] }, p: { a: 0, k: [0, -24] }, r: { a: 0, k: 2 } },
-            { ty: "rp", c: { a: 0, k: 8 }, o: { a: 0, k: 0 }, m: 1, tr: { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 45 }, so: { a: 0, k: 100 }, eo: { a: 0, k: 100 } } },
-            { ty: "fl", c: { a: 0, k: [0.85, 0.54, 0.12, 1] }, o: { a: 0, k: 100 } },
-            { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }
-          ] }
-        ],
-        ip: 0, op: 90, st: 0, bm: 0
-      }]
-    };
-    window.lottie.loadAnimation({ container: document.getElementById("lottie-sun"), renderer: "svg", loop: true, autoplay: true, animationData: sun });
-    document.querySelector(".lottie-wrap").classList.add("lottie-on");
-  } catch (e) { /* SVG fallback stays visible */ }
-}
 
 /* WhatsApp form */
 document.getElementById("wa-form").addEventListener("submit", e => {

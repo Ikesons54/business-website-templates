@@ -2,9 +2,12 @@
    CONFIG — edit these values to make the site yours.
    Everything marked data-config, every WhatsApp link and the
    enquiry form are driven from here.
-   Stack: Tailwind (layout) + Alpine.js (stock filter, trade-in
-   estimator) + GSAP ScrollTrigger (reveals). If a CDN fails the
-   page stays readable: content is never hidden by default.
+   Stack: Tailwind (layout) + vanilla JS (stock filter/search,
+   trade-in estimator) + GSAP ScrollTrigger (below-fold reveals).
+   No Alpine: its CDN build auto-starts in a microtask, before a
+   later deferred script can register alpine:init components, which
+   left chips/rows/search/estimator dead. Content is never hidden
+   by default, so a CDN failure keeps the page readable.
    ============================================================ */
 const CONFIG = {
   name: "Al Ras Mobile Exchange",
@@ -46,27 +49,53 @@ mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
   mobileNav.classList.add("hidden"); menuBtn.setAttribute("aria-expanded", "false");
 }));
 
-/* --- Alpine components (registered before Alpine boots; harmless if CDN fails) --- */
-document.addEventListener("alpine:init", () => {
-  Alpine.data("stockFilter", () => ({
-    filter: "All", q: "",
-    filters: ["All", "Apple", "Samsung", "Android", "Gadgets"],
-    match(el) {
-      const catOk = this.filter === "All" || el.dataset.cat === this.filter;
-      const qOk = !this.q || el.dataset.name.includes(this.q.trim().toLowerCase());
-      return catOk && qOk;
-    }
-  }));
-  Alpine.data("estimator", () => ({
-    base: 0, factor: 1,
-    range() {
-      if (!this.base) return "AED —";
-      const mid = this.base * this.factor;
-      const lo = Math.round(mid * 0.9 / 10) * 10, hi = Math.round(mid * 1.1 / 10) * 10;
-      return "AED " + lo.toLocaleString("en-AE") + " – " + hi.toLocaleString("en-AE");
-    }
-  }));
-});
+/* --- Stock filter + search (vanilla; rows/chips are plain HTML) --- */
+const stockRows = [...document.querySelectorAll("#stock tbody tr[data-cat]")];
+const stockChips = [...document.querySelectorAll("#stock [data-filter]")];
+const stockSearch = document.getElementById("stockSearch");
+const stockEmpty = document.getElementById("stockEmpty");
+const stockCount = document.getElementById("stockCount");
+let stockFilter = "All";
+function applyStockFilter() {
+  const q = (stockSearch.value || "").trim().toLowerCase();
+  let shown = 0;
+  stockRows.forEach(row => {
+    const ok = (stockFilter === "All" || row.dataset.cat === stockFilter) &&
+               (!q || row.dataset.name.includes(q) || row.textContent.toLowerCase().includes(q));
+    row.hidden = !ok;
+    if (ok) shown++;
+  });
+  stockEmpty.hidden = shown !== 0;
+  stockCount.textContent = shown === stockRows.length
+    ? `Showing all ${shown} items in stock.`
+    : `Showing ${shown} of ${stockRows.length} items.`;
+}
+stockChips.forEach(chip => chip.addEventListener("click", () => {
+  stockFilter = chip.dataset.filter;
+  stockChips.forEach(c => { c.classList.toggle("active", c === chip); c.setAttribute("aria-pressed", String(c === chip)); });
+  applyStockFilter();
+}));
+stockSearch.addEventListener("input", applyStockFilter);
+applyStockFilter();
+
+/* --- Trade-in estimator (vanilla) --- */
+const tradeModel = document.getElementById("tradeModel");
+const tradeCondition = document.getElementById("tradeCondition");
+const tradeRange = document.getElementById("tradeRange");
+function estimateRange(base, factor) {
+  if (!base) return null;
+  const mid = base * factor;
+  return [Math.round(mid * 0.9 / 10) * 10, Math.round(mid * 1.1 / 10) * 10];
+}
+function updateEstimate() {
+  const r = estimateRange(Number(tradeModel.value), Number(tradeCondition.value));
+  tradeRange.textContent = r
+    ? "AED " + r[0].toLocaleString("en-AE") + " \u2013 " + r[1].toLocaleString("en-AE")
+    : "Choose a model to see your range";
+}
+tradeModel.addEventListener("change", updateEstimate);
+tradeCondition.addEventListener("change", updateEstimate);
+updateEstimate();
 
 /* --- Repair tabs (vanilla, keyboard friendly) --- */
 const tabs = [...document.querySelectorAll("[data-tab]")];
@@ -150,8 +179,8 @@ if (canvas && !reduced) {
 window.addEventListener("load", () => {
   if (reduced || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray(".reveal").forEach(el => {
-    gsap.from(el, { y: 34, opacity: 0, duration: .8, ease: "power3.out",
+  gsap.utils.toArray("main section:not(#top) .reveal").forEach(el => {
+    gsap.from(el, { y: 34, opacity: 0, duration: .8, ease: "power3.out", immediateRender: false,
       scrollTrigger: { trigger: el, start: "top 88%" } });
   });
 });

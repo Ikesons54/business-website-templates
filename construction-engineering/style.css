@@ -69,6 +69,7 @@ h2{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.01em}
 .btn-block{width:100%;border:0;cursor:pointer;font-size:1rem}
 .reveal{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
 .reveal.in{opacity:1;transform:none;filter:none}
+.hero .reveal{opacity:1;transform:none;filter:none;transition:none}
 .no-js .reveal,html:not(.js) .reveal{opacity:1;transform:none;filter:none}
 
 /* hero */
@@ -94,7 +95,7 @@ h1 .hl{color:transparent;background:linear-gradient(92deg,var(--cyan),#a5e3ff 55
 .dim i::before,.dim i::after{content:"";position:absolute;top:-4px;width:1px;height:9px;background:#fff}
 .dim i::before{left:0}.dim i::after{right:0}
 .hero-fig{margin:0}
-figcaption{font-size:.85rem;color:var(--ink-dim);margin-top:.7rem}
+figcaption{position:relative;z-index:1;font-size:.85rem;line-height:1.5;color:var(--ink-dim);margin-top:.7rem}
 .fig-ref{font-family:var(--font-m);color:var(--cyan);font-size:.75rem;letter-spacing:.15em;margin-right:.4rem}
 .marquee{margin-top:3rem;border-block:1px solid var(--line);overflow:hidden;padding:.7rem 0;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);

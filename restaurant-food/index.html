@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1665332195309-9d75071138f0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Efua's Table","servesCuisine":["Ghanaian","Continental"],"priceRange":"GH₵₵","currenciesAccepted":"GHS","acceptsReservations":"True","telephone":"+233 30 200 0000","email":"hello@efuastable.example","address":{"@type":"PostalAddress","streetAddress":"14 Boundary Road, East Legon","addressLocality":"Accra","addressCountry":"GH"},"openingHours":"Mo-Su 11:00-22:30"}
@@ -45,8 +46,8 @@
     </ul>
   </div>
   <div class="hero-media">
-    <figure class="hero-main parallax-wrap"><img src="https://images.unsplash.com/photo-1665332195309-9d75071138f0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A sharing spread of jollof rice with grilled fish, kebabs and peppers" width="1200" height="900" fetchpriority="high"><figcaption>Jollof and grilled fish, for the middle of the table</figcaption></figure>
-    <figure class="hero-small parallax-wrap"><img src="https://images.pexels.com/photos/36430031/pexels-photo-36430031.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="A cook working a flaming pan in the kitchen" width="700" height="1050" loading="lazy"><figcaption>At the pass</figcaption></figure>
+    <figure class="hero-main parallax-wrap"><img src="https://images.unsplash.com/photo-1665332195309-9d75071138f0?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A sharing spread of jollof rice with grilled fish, kebabs and peppers" width="1200" height="900" loading="eager" fetchpriority="high"><figcaption>Jollof and grilled fish, for the middle of the table</figcaption></figure>
+    <figure class="hero-small parallax-wrap"><img src="https://images.pexels.com/photos/36430031/pexels-photo-36430031.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="A cook working a flaming pan in the kitchen" width="700" height="1050" loading="eager"><figcaption>At the pass</figcaption></figure>
   </div>
 </section>
 
@@ -124,7 +125,7 @@
   <div class="section-head reveal"><p class="eyebrow">The kitchen</p><h2>Cooked to order, served family-style</h2></div>
   <div class="gallery">
     <figure class="reveal parallax-wrap"><img src="https://images.unsplash.com/photo-1705088293220-c1a22b5d214a?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="A spread of Ghanaian dishes including grilled fish, soups and plantain" width="1000" height="1000" loading="lazy"><figcaption>The Ghanaian spread</figcaption></figure>
-    <figure class="reveal parallax-wrap offset"><img src="https://images.pexels.com/photos/6322473/pexels-photo-6322473.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Friends sharing plates over lunch at a wooden table" width="1000" height="667" loading="lazy"><figcaption>Lunch, shared</figcaption></figure>
+    <figure class="reveal parallax-wrap offset"><img src="https://images.pexels.com/photos/6210512/pexels-photo-6210512.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Four friends sharing plates of rice and chicken around a low table" width="1000" height="576" loading="lazy"><figcaption>Lunch, shared</figcaption></figure>
     <figure class="reveal parallax-wrap"><img src="https://images.pexels.com/photos/17952748/pexels-photo-17952748.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="A plated serving of jollof rice with pieces of fried chicken" width="1000" height="750" loading="lazy"><figcaption>Party jollof, plated</figcaption></figure>
   </div>
 </section>

@@ -3,7 +3,8 @@
    Magic-UI-style live effects: border beams, spotlight cards, shimmer
    buttons, ticker, meteors, sparkles canvas. */
 :root{--ink:#070a12;--panel:#0d1322;--line:#1e2a44;--cyan:#22d3ee;--lime:#a3e635;--mut:#cbd5e1}
-html{scroll-behavior:smooth}body{background:var(--ink);overflow-x:hidden}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:88px}body{background:var(--ink);overflow-x:hidden}
 ::selection{background:var(--cyan);color:#04121a}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:4px}
 .skip{position:absolute;left:-999px;top:0;background:var(--lime);color:#0a1400;padding:.6rem 1rem;z-index:60;font-weight:700}
@@ -28,7 +29,7 @@ header,main,footer{position:relative;z-index:2}
 .bento-main,.bento-cell{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:1.4rem;position:relative;overflow:hidden}
 .bento-main{padding:0;min-height:320px;background:#12203a}
 .bento-main img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.bento-main figcaption,.img-cell figcaption,.img-frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:.8rem 1rem;background:linear-gradient(transparent,#04070fd9);color:#e2e8f0;font-size:.9rem}
+.bento-main figcaption,.img-cell figcaption,.img-frame figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:.8rem 1rem;background:linear-gradient(transparent,#04070fd9);color:#e2e8f0;font-size:.9rem}
 .img-cell{padding:0;min-height:200px;background:#12203a}
 .img-cell img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .stat{font-family:"Space Grotesk",sans-serif;font-size:3rem;font-weight:700;line-height:1;margin:.5rem 0}
@@ -57,9 +58,9 @@ header,main,footer{position:relative;z-index:2}
 .chip.active{background:var(--cyan);color:#04121a;font-weight:700;border-color:var(--cyan)}
 .field{width:100%;background:#0a101f;border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem;color:#f1f5f9}
 .field::placeholder{color:#64748b}.lbl{font-size:.9rem;color:var(--mut);font-weight:600}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:640px;font-size:.95rem}
-th{text-align:left;font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#7dd3fc;padding:1rem;border-bottom:1px solid var(--line)}
+.table-wrap{overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{text-align:left;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#7dd3fc;padding:1rem;border-bottom:1px solid var(--line)}
 td{padding:.95rem 1rem;border-bottom:1px solid #16213a;color:#e2e8f0;vertical-align:top}
 tbody tr{transition:background .2s}tbody tr:hover{background:#22d3ee0f}
 .price{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--lime);text-align:right;white-space:nowrap}
@@ -86,10 +87,24 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#22d3ee0f}
 .hours b{color:#f1f5f9;font-weight:600}
 .wa-float{position:fixed;right:1.1rem;bottom:1.1rem;z-index:50;width:58px;height:58px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px #0009}
 .wa-float:hover{background:#16a34a}
-.blur-reveal{animation:blurIn 1.1s ease both}
-@keyframes blurIn{from{filter:blur(14px);opacity:0;transform:translateY(14px)}to{filter:blur(0);opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
  html{scroll-behavior:auto}.ticker-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal}
- .meteors{display:none}#sparkles{display:none}.blur-reveal{animation:none}
+ .meteors{display:none}#sparkles{display:none}}
+
+/* stock table: fits its container at every width — no inner scrollbars,
+   Reserve column never clipped; rows become labelled cards on phones */
+#stock td:first-child{font-weight:600;color:#f1f5f9}
+#stock tr[hidden]{display:none}
+@media(max-width:820px){
+ #stock table,#stock tbody,#stock tr,#stock td{display:block;width:100%}
+ #stock thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ #stock tbody tr{padding:.9rem 1rem;border-bottom:1px solid #16213a}
+ #stock td{border:0;padding:.18rem 0;display:flex;justify-content:space-between;gap:1rem;text-align:right}
+ #stock td::before{content:attr(data-label);font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#7dd3fc;text-align:left;padding-top:.25rem}
+ #stock td:first-child{font-size:1.05rem;text-align:left}
+ #stock td:first-child::before,#stock td:last-child::before{content:none}
+ #stock td:last-child{justify-content:flex-start;padding-top:.45rem}
+ #stock .price{text-align:right}
+ #stockEmpty td{display:block;text-align:left}
 }

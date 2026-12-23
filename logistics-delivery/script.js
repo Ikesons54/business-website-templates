@@ -92,17 +92,28 @@ if (matchMedia("(hover: hover)").matches) {
   });
 }
 
-// Number ticker (count of rate zones on this page)
-document.querySelectorAll("[data-ticker]").forEach((el) => {
+// Number ticker (count of rate zones on this page). The final value is the
+// HTML text, so it reads correctly with no JS, reduced motion, or before
+// triggering; the count-up runs once, pre-triggered before the hero fact
+// enters on small screens, and settles on the exact value in 550ms.
+function tick(el) {
   const end = +el.dataset.ticker;
-  if (reduced || !end) { el.textContent = end; return; }
+  if (!Number.isFinite(end) || el.dataset.done) return;
+  el.dataset.done = "1";
+  if (reduced) { el.textContent = end; return; }
   const t0 = performance.now();
   (function step(t) {
-    const p = Math.min(1, (t - t0) / 900);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    const p = Math.min(1, (t - t0) / 550);
+    el.textContent = p === 1 ? end : Math.round(end * (1 - Math.pow(1 - p, 3)));
     if (p < 1) requestAnimationFrame(step);
   })(t0);
-});
+}
+if ("IntersectionObserver" in window && !reduced) {
+  const tio = new IntersectionObserver((es) => es.forEach((en) => {
+    if (en.isIntersecting) { tick(en.target); tio.unobserve(en.target); }
+  }), { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+  document.querySelectorAll("[data-ticker]").forEach((el) => tio.observe(el));
+}
 
 // Chart.js: 5 kg standard cost per zone, from the same RATES table
 const chartEl = document.getElementById("rateChart");
@@ -137,9 +148,9 @@ if (window.gsap && window.ScrollTrigger && !reduced) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.utils.toArray(".sec-head, .bento-card, .steps li, .photo-row figure, .faq details").forEach((el, i) => {
     gsap.from(el, {
-      y: 26, opacity: 0, filter: "blur(6px)", duration: .75, ease: "power3.out",
-      delay: (i % 3) * .07,
-      scrollTrigger: { trigger: el, start: "top 88%" },
+      y: 14, opacity: 0, duration: .45, ease: "power3.out",
+      delay: (i % 3) * .04,
+      scrollTrigger: { trigger: el, start: "top 94%", once: true },
     });
   });
 }
