@@ -1,14 +1,27 @@
-# Perfume & Cosmetics template — Maison Glow
+# Oud & Amber — fragrance house template
 
-Perfume, skincare, makeup & body care. Professional standalone template: no build step, no dependencies.
+A one-page website for a small perfume shop, set in Maitama, Abuja. It lists a fragrance collection with top, heart and base notes and naira prices for 50ml and 100ml, oil-based attars, a plain explanation of designer decants, sample sets, a short skincare shelf, Abuja and nationwide delivery notes, and an order form that opens WhatsApp with the order written out. No payment is taken on the site.
 
-**Style:** aurora theme · Marcellus + Quicksand typography · animated hero, scroll reveals,
-3D tilt cards, marquee, testimonial slider, real Pexels photography.
+Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts.
 
-This template includes an interactive Sketchfab 3D model (Luxury Perfume Bottle). 3D model by moaazzizo123 on Sketchfab (CC Attribution) — keep the credit line if you reuse it.
+## Make it yours
 
-## Use it
-1. Open `index.html`, or deploy this folder to GitHub Pages / Vercel / Netlify.
-2. Edit business name, phone, WhatsApp, email, address and hours in the `CONFIG` block at the top of `script.js`.
-3. Edit services/prices in `index.html`; colours and fonts are CSS variables at the top of `style.css`.
-4. Photos are from Pexels (free to use; credit appreciated). Replace with your own work anytime.
+Open `script.js` and edit the `CONFIG` block at the top:
+
+- `businessName`, `phone`, `whatsapp` (country code + number, digits only, e.g. `2348012345678`), `email`, `address`
+- `hoursShort` — the one-line summary in the hero
+- `hours` — the opening-hours list in the order section
+
+The page fills in the name, contact details and hours from `CONFIG`, and every WhatsApp link and the order form use `CONFIG.whatsapp`. Scents, notes, prices and delivery fees are written directly in `index.html` — edit the text there (the order form's item list is in `index.html` too, so keep the two in step).
+
+Photos are from Pexels; swap the image URLs in `index.html` for your own product photos when you have them.
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.

@@ -1,14 +1,36 @@
-# Logistics & Delivery template — SwiftRoute Logistics
+# TransRoute Logistics — website template
 
-Delivery, shipping, rides & freight. Professional standalone template: no build step, no dependencies.
+A one-page website for a logistics company in Apapa, Lagos: services
+(same-day dispatch, interstate haulage, warehousing, clearing support),
+a published rate table in naira, coverage areas and route days, how
+booking and waybill tracking work, and a quote form that opens WhatsApp
+with the details filled in. No payment is taken on the page.
 
-**Style:** industrial theme · Barlow Condensed + Barlow typography · animated hero, scroll reveals,
-3D tilt cards, marquee, testimonial slider, real Pexels photography.
+Plain HTML, CSS and JavaScript. No build step and no dependencies beyond
+Google Fonts and the Pexels photographs.
 
-This template includes an interactive Sketchfab 3D model (Urban Delivery Truck). 3D model by Creator Lord on Sketchfab — keep the credit line if you reuse it.
+## Make it yours
 
-## Use it
-1. Open `index.html`, or deploy this folder to GitHub Pages / Vercel / Netlify.
-2. Edit business name, phone, WhatsApp, email, address and hours in the `CONFIG` block at the top of `script.js`.
-3. Edit services/prices in `index.html`; colours and fonts are CSS variables at the top of `style.css`.
-4. Photos are from Pexels (free to use; credit appreciated). Replace with your own work anytime.
+1. Open `script.js` and edit the `CONFIG` block at the top — business name,
+   phone, WhatsApp number, email, address and hours. The page reads these
+   values and fills them in everywhere they appear, including the WhatsApp
+   button and the quote form.
+2. Edit services, rates and routes in `index.html`.
+3. Colours are the variables at the top of `style.css`.
+
+The phone and WhatsApp numbers in `CONFIG` are placeholders; replace them
+before publishing. The rates and routes are sample copy — swap in the real
+ones before taking bookings from the page.
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000. To publish, upload the folder to any
+static host (GitHub Pages, Vercel, Netlify).
+
+Photography via Pexels.

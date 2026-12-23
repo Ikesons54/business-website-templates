@@ -1,14 +1,17 @@
-# Restaurant & Food template — Saffron Kitchen
+# Kaya Kitchen — restaurant template
 
-Restaurant, café, bakery & catering. Professional standalone template: no build step, no dependencies.
+A single-page website for a Nigerian and continental restaurant in Yaba, Lagos: a full priced menu, weekday lunch, private dining and catering notes, and a reservation form that sends the request over WhatsApp. Plain HTML, CSS and JavaScript — no build step, no dependencies beyond Google Fonts.
 
-**Style:** cinematic theme · Playfair Display + Nunito Sans typography · animated hero, scroll reveals,
-3D tilt cards, marquee, testimonial slider, real Pexels photography.
+## Make it yours
 
-This template includes an interactive Sketchfab 3D model (Stylized Burger). 3D model by jonas_hilschmann on Sketchfab — keep the credit line if you reuse it.
+Open `script.js`. The `CONFIG` block at the top holds the restaurant name, phone number, WhatsApp number (international format, digits only), email, address and opening hours. Edit those values and the page updates everywhere they appear; the reservation form and every WhatsApp link are built from `CONFIG.whatsapp`.
 
-## Use it
-1. Open `index.html`, or deploy this folder to GitHub Pages / Vercel / Netlify.
-2. Edit business name, phone, WhatsApp, email, address and hours in the `CONFIG` block at the top of `script.js`.
-3. Edit services/prices in `index.html`; colours and fonts are CSS variables at the top of `style.css`.
-4. Photos are from Pexels (free to use; credit appreciated). Replace with your own work anytime.
+Dishes and prices are ordinary HTML in `index.html` — edit the menu lists to match your kitchen. Replace the Pexels photos with photographs of your own food when you have them; they will do more for bookings than any stock image.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+    python3 -m http.server 8000
+
+Then visit http://localhost:8000. To publish, upload the folder to any static host.

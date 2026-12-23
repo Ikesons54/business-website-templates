@@ -1,14 +1,27 @@
-# Hair Salon / Barber template — Crown & Co. Salon
+# Sharp Line — barbershop & braiding studio template
 
-Braids, cuts, wigs & styling. Professional standalone template: no build step, no dependencies.
+A one-page website for a barbershop with a braiding studio, set in Surulere, Lagos. It has a ruled price list in naira, the barbers and stylists by name, walk-in and appointment information, opening hours, and a booking form that opens WhatsApp with the booking already written out. No payment is taken on the site.
 
-**Style:** poster theme · Archivo Black + Archivo typography · animated hero, scroll reveals,
-3D tilt cards, marquee, testimonial slider, real Pexels photography.
+Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts.
 
-This template includes an interactive Sketchfab 3D model (Barber Chair). 3D model by sweedboy69 on Sketchfab — keep the credit line if you reuse it.
+## Make it yours
 
-## Use it
-1. Open `index.html`, or deploy this folder to GitHub Pages / Vercel / Netlify.
-2. Edit business name, phone, WhatsApp, email, address and hours in the `CONFIG` block at the top of `script.js`.
-3. Edit services/prices in `index.html`; colours and fonts are CSS variables at the top of `style.css`.
-4. Photos are from Pexels (free to use; credit appreciated). Replace with your own work anytime.
+Open `script.js` and edit the `CONFIG` block at the top:
+
+- `businessName`, `phone`, `whatsapp` (country code + number, digits only, e.g. `2348012345678`), `email`, `address`
+- `hoursShort` / `hoursSunday` — the one-line summary in the hero
+- `hours` — the opening-hours table
+
+The page fills in the name, contact details and hours from `CONFIG`, and every WhatsApp link and the booking form use `CONFIG.whatsapp`. Prices, services and staff names are written directly in `index.html` — edit the text there (the booking form's service list is in `index.html` too, so keep the two in step).
+
+Photos are from Pexels; swap the image URLs in `index.html` for your own shop photos when you have them.
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.

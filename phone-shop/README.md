@@ -1,14 +1,17 @@
-# Phone Shop template — Nova Mobile
+# Northbridge Mobile — phone shop template
 
-Phones, gadgets, repairs, sell & swap. Professional standalone template: no build step, no dependencies.
+A single-page website for a phone shop in Computer Village, Ikeja: current stock with naira prices, a repair price table, how trade-ins are valued, warranty terms, and a WhatsApp enquiry form. Plain HTML, CSS and JavaScript — no build step, no dependencies beyond Google Fonts.
 
-**Style:** neon theme · Space Grotesk + Inter typography · animated hero, scroll reveals,
-3D tilt cards, marquee, testimonial slider, real Pexels photography.
+## Make it yours
 
-This template includes an interactive Sketchfab 3D model (Elegant Red Smartphone). 3D model by dymand on Sketchfab (CC Attribution) — keep the credit line if you reuse it.
+Open `script.js`. The `CONFIG` block at the top holds the business name, phone number, WhatsApp number (international format, digits only), email, address and opening hours. Edit those values and the page updates everywhere they appear; every WhatsApp link and the enquiry form are built from `CONFIG.whatsapp`.
 
-## Use it
-1. Open `index.html`, or deploy this folder to GitHub Pages / Vercel / Netlify.
-2. Edit business name, phone, WhatsApp, email, address and hours in the `CONFIG` block at the top of `script.js`.
-3. Edit services/prices in `index.html`; colours and fonts are CSS variables at the top of `style.css`.
-4. Photos are from Pexels (free to use; credit appreciated). Replace with your own work anytime.
+Stock and repair prices are ordinary HTML in `index.html` — edit the table rows to match what you actually have and charge. Replace the Pexels photos with your own shop photos when you have them.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+    python3 -m http.server 8000
+
+Then visit http://localhost:8000. To publish, upload the folder to any static host.

@@ -1,12 +1,36 @@
-# Clinic, Pharmacy & Health template — CarePoint Clinic
+# Riverside Clinic & Pharmacy — website template
 
-Clinic, pharmacy, dental, lab & therapy. Professional standalone template: no build step, no dependencies.
+A one-page website for a clinic and pharmacy in GRA Phase 2, Port Harcourt:
+departments and clinic days, doctors, opening hours (clinic and pharmacy),
+HMO note, what to bring for a first visit, and an appointment form that
+opens WhatsApp with the details filled in. No payment is taken on the page.
 
-**Style:** clinical theme · Public Sans + Public Sans typography · animated hero, scroll reveals,
-3D tilt cards, marquee, testimonial slider, real Pexels photography.
+Plain HTML, CSS and JavaScript. No build step and no dependencies beyond
+Google Fonts and the Pexels photographs.
 
-## Use it
-1. Open `index.html`, or deploy this folder to GitHub Pages / Vercel / Netlify.
-2. Edit business name, phone, WhatsApp, email, address and hours in the `CONFIG` block at the top of `script.js`.
-3. Edit services/prices in `index.html`; colours and fonts are CSS variables at the top of `style.css`.
-4. Photos are from Pexels (free to use; credit appreciated). Replace with your own work anytime.
+## Make it yours
+
+1. Open `script.js` and edit the `CONFIG` block at the top — business name,
+   phone, WhatsApp number, email, address and hours. The page reads these
+   values and fills them in everywhere they appear, including the WhatsApp
+   button and the appointment form.
+2. Edit the page copy (departments, doctors, clinic days, hours table) in
+   `index.html`.
+3. Colours are the variables at the top of `style.css`.
+
+The phone and WhatsApp numbers in `CONFIG` are placeholders; replace them
+before publishing. The doctors' names and clinic details are sample copy —
+swap in the real ones.
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000. To publish, upload the folder to any
+static host (GitHub Pages, Vercel, Netlify).
+
+Photography via Pexels.

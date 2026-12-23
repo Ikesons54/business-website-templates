@@ -1,14 +1,38 @@
-# Real Estate & Rentals template — Haven Properties
+# Cornerstone Realty — website template
 
-Sales, rentals, short stays & land. Professional standalone template: no build step, no dependencies.
+A one-page website for a small estate agency in Lekki Phase 1, Lagos:
+current listings (rent, sale, short-let and land, priced in naira with
+service charges shown), areas covered, how inspections work, agency fees
+stated plainly, and an inspection booking form that opens WhatsApp with
+the details filled in. No payment is taken on the page.
 
-**Style:** cinematic theme · Sora + Inter typography · animated hero, scroll reveals,
-3D tilt cards, marquee, testimonial slider, real Pexels photography.
+Plain HTML, CSS and JavaScript. No build step and no dependencies beyond
+Google Fonts and the Pexels photographs.
 
-This template includes an interactive Sketchfab 3D model (Modern House). 3D model by Asia Matusik on Sketchfab (CC Attribution) — keep the credit line if you reuse it.
+## Make it yours
 
-## Use it
-1. Open `index.html`, or deploy this folder to GitHub Pages / Vercel / Netlify.
-2. Edit business name, phone, WhatsApp, email, address and hours in the `CONFIG` block at the top of `script.js`.
-3. Edit services/prices in `index.html`; colours and fonts are CSS variables at the top of `style.css`.
-4. Photos are from Pexels (free to use; credit appreciated). Replace with your own work anytime.
+1. Open `script.js` and edit the `CONFIG` block at the top — business name,
+   phone, WhatsApp number, email, address and hours. The page reads these
+   values and fills them in everywhere they appear, including the WhatsApp
+   button and the inspection form.
+2. Edit the listings in `index.html`. If you change a listing title, update
+   the matching option in the booking form and the `data-listing` attribute
+   on its "Book an inspection" link so the form pre-selects correctly.
+3. Colours are the variables at the top of `style.css`.
+
+The phone and WhatsApp numbers in `CONFIG` are placeholders; replace them
+before publishing. The listings are sample copy — swap in real properties
+and prices.
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000. To publish, upload the folder to any
+static host (GitHub Pages, Vercel, Netlify).
+
+Photography via Pexels.

@@ -1,12 +1,28 @@
-# School & Training template — BrightPath Academy
+# New Haven Academy — school template
 
-School, academy & training centre. Professional standalone template: no build step, no dependencies.
+A one-page website for a primary and secondary school, set in New Haven, Enugu. It covers the four stages (early years, primary, junior and senior secondary) with class sizes, numbered admissions steps, term dates, per-term fees in naira, an outline school-day timetable, and a tour-booking form that opens WhatsApp with the request written out. No payment is taken on the site.
 
-**Style:** bento theme · Baloo 2 + Nunito typography · animated hero, scroll reveals,
-3D tilt cards, marquee, testimonial slider, real Pexels photography.
+Plain HTML, CSS and JavaScript. No build step, no dependencies beyond Google Fonts.
 
-## Use it
-1. Open `index.html`, or deploy this folder to GitHub Pages / Vercel / Netlify.
-2. Edit business name, phone, WhatsApp, email, address and hours in the `CONFIG` block at the top of `script.js`.
-3. Edit services/prices in `index.html`; colours and fonts are CSS variables at the top of `style.css`.
-4. Photos are from Pexels (free to use; credit appreciated). Replace with your own work anytime.
+## Make it yours
+
+Open `script.js` and edit the `CONFIG` block at the top:
+
+- `businessName`, `phone`, `whatsapp` (country code + number, digits only, e.g. `2348012345678`), `email`, `address`
+- `hoursShort` — the one-line summary in the hero
+- `hours` — the office hours and tour times list
+- `terms` — the term dates table
+
+The page fills in the name, contact details, hours and term dates from `CONFIG`, and every WhatsApp link and the tour form use `CONFIG.whatsapp`. Programmes, fees, admissions steps and the timetable are written directly in `index.html` — edit the text there, and update the fees and dates each session.
+
+Photos are from Pexels; swap the image URLs in `index.html` for photos of your own school when you have them (with parents' permission for identifiable pupils).
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.

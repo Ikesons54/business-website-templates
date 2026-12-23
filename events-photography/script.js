@@ -1,79 +1,116 @@
-
 // ===== EDIT YOUR BUSINESS DETAILS HERE =====
+// Everything on the page that names the business reads from this block.
+// Change a value here and the header, footer, phone links and WhatsApp
+// buttons all follow. Nothing else in this file needs editing.
 const CONFIG = {
-  businessName: "Golden Hour Events",
+  businessName: "Tunde Adeyemi Photography",
   phone: "+234 800 000 0000",
-  whatsapp: "2348000000000",
+  whatsapp: "+234 800 000 0000",
   email: "hello@example.com",
-  address: "12 Example Street, Your City",
-  hours: "Mon–Sat: 9am–7pm · Sun: 12pm–5pm",
+  address: "14 Allen Avenue, Ikeja, Lagos",
+  hours: "Monday to Saturday, 9am-6pm, by appointment"
 };
 // ===========================================
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$$("[data-config]").forEach(el=>{const k=el.dataset.config;if(CONFIG[k])el.textContent=CONFIG[k];});
-$$("[data-wa]").forEach(a=>a.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Hello "+CONFIG.businessName+", I found your website and I'd like to enquire."));
-$$("[data-tel]").forEach(a=>a.href="tel:"+CONFIG.phone.replace(/[^+\d]/g,""));
-$$("[data-mail]").forEach(a=>a.href="mailto:"+CONFIG.email);
-const menuBtn=$(".menu-btn"),links=$(".links");
-if(menuBtn)menuBtn.addEventListener("click",()=>links.classList.toggle("open"));
-links&&links.addEventListener("click",()=>links.classList.remove("open"));
-// header + progress
-const header=$("header"),prog=$("#progress");
-addEventListener("scroll",()=>{const y=scrollY;header.classList.toggle("scrolled",y>24);
- const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+"%";},{passive:true});
-function toast(msg){const t=$(".toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200);}
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.14});
-$$(".reveal,.reveal-l,.reveal-r").forEach(el=>io.observe(el));
-// animated counters
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
- const el=e.target,target=parseFloat(el.dataset.count),suffix=el.dataset.suffix||"",dec=el.dataset.dec?1:0,t0=performance.now();
- (function tick(t){const p=Math.min((t-t0)/1500,1),ease=1-Math.pow(1-p,3);
-  el.textContent=(target*ease).toFixed(dec)+suffix;if(p<1)requestAnimationFrame(tick);})(t0);}),{threshold:.5});
-$$("[data-count]").forEach(el=>cio.observe(el));
-// 3D tilt
-if(matchMedia("(hover:hover)").matches){$$("[data-tilt]").forEach(el=>{
- el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),
-  x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  el.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`;});
- el.addEventListener("mouseleave",()=>el.style.transform="");});}
-// hero parallax
-const heroImg=$("[data-parallax]");
-if(heroImg&&matchMedia("(hover:hover)").matches){$(".hero").addEventListener("mousemove",e=>{
- const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
- heroImg.style.translate=`${x*-16}px ${y*-12}px`;});}
-// search + filter
-const search=$("#search"),cards=$$(".service-card");let activeCat="All";
-function applyFilter(){const q=(search?search.value:"").toLowerCase();let shown=0;
- cards.forEach(c=>{const ok=(activeCat==="All"||c.dataset.cat===activeCat)&&c.textContent.toLowerCase().includes(q);
-  c.classList.toggle("hidden",!ok);if(ok){shown++;c.classList.add("in");}});
- const empty=$("#empty");if(empty)empty.classList.toggle("hidden",shown>0);}
-if(search)search.addEventListener("input",applyFilter);
-$$(".chip").forEach(ch=>ch.addEventListener("click",()=>{$$(".chip").forEach(c=>c.classList.remove("active"));
- ch.classList.add("active");activeCat=ch.dataset.cat;applyFilter();}));
-// enquiry list
-const enquiry=new Set(),countEl=$("#enquiry-count"),msgEl=$("#message");
-$$("[data-add]").forEach(btn=>btn.addEventListener("click",()=>{const name=btn.dataset.add;
- if(enquiry.has(name)){enquiry.delete(name);btn.innerHTML="Add to enquiry";}
- else{enquiry.add(name);btn.innerHTML="✓ Added";}
- if(countEl)countEl.textContent=enquiry.size;
- if(msgEl)msgEl.value=enquiry.size?("I'm interested in: "+[...enquiry].join(", ")+"."):"";
- toast(enquiry.size?enquiry.size+" item(s) in your enquiry":"Enquiry cleared");}));
-// reviews slider
-const slides=$(".slides"),dots=$$(".dots button");let cur=0,timer;
-function go(i){if(!slides)return;cur=(i+dots.length)%dots.length;
- slides.style.transform=`translateX(-${cur*100}%)`;
- dots.forEach((d,j)=>d.classList.toggle("active",j===cur));}
-function auto(){timer=setInterval(()=>go(cur+1),5200);}
-if(slides&&dots.length){dots.forEach((d,i)=>d.addEventListener("click",()=>{clearInterval(timer);go(i);auto();}));auto();
- let sx=0;slides.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
- slides.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;
-  if(Math.abs(dx)>44){clearInterval(timer);go(cur+(dx<0?1:-1));auto();}},{passive:true});}
-// form -> WhatsApp
-const form=$("#enquiry-form");
-if(form)form.addEventListener("submit",e=>{e.preventDefault();const d=new FormData(form);
- const lines=["Hello "+CONFIG.businessName+",","Name: "+d.get("name"),"Phone: "+d.get("phone"),
-  "Interested in: "+d.get("service"),"Preferred date: "+(d.get("date")||"Flexible"),"",d.get("message")||""];
- open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
- toast("Opening WhatsApp with your enquiry…");});
-$("#year").textContent=new Date().getFullYear();
+
+(function () {
+  "use strict";
+
+  function digitsOnly(value) {
+    return value.replace(/[^0-9]/g, "");
+  }
+
+  // Fill in every element marked data-config with the matching CONFIG value.
+  document.querySelectorAll("[data-config]").forEach(function (el) {
+    var key = el.getAttribute("data-config");
+    if (CONFIG[key]) {
+      el.textContent = CONFIG[key];
+    }
+  });
+
+  // Point phone and email links at the CONFIG values.
+  document.querySelectorAll("[data-config-href]").forEach(function (el) {
+    var key = el.getAttribute("data-config-href");
+    if (key === "phone") {
+      el.setAttribute("href", "tel:+" + digitsOnly(CONFIG.phone));
+    } else if (key === "email") {
+      el.setAttribute("href", "mailto:" + CONFIG.email);
+    }
+  });
+
+  document.title = CONFIG.businessName + " — Weddings & Events, Lagos";
+
+  // Floating WhatsApp button, built from CONFIG.whatsapp.
+  var button = document.createElement("a");
+  button.className = "whatsapp-button";
+  button.href = "https://wa.me/" + digitsOnly(CONFIG.whatsapp) +
+    "?text=" + encodeURIComponent("Hello " + CONFIG.businessName +
+      ", I would like to check a date.");
+  button.target = "_blank";
+  button.rel = "noopener";
+  button.setAttribute("aria-label", "Message " + CONFIG.businessName + " on WhatsApp");
+  button.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.79h-.01a9.77 9.77 0 0 1-4.98-1.36l-.36-.21-3.7.97.99-3.6-.23-.37a9.75 9.75 0 1 1 8.29 4.57zm0-21.55C5.5.24.16 5.58.16 12.12c0 2.09.55 4.13 1.59 5.93L.06 24l6.1-1.6a11.85 11.85 0 0 0 5.87 1.5h.01c6.54 0 11.87-5.34 11.87-11.88C23.91 5.58 18.58.24 12.04.24z"/>' +
+    "</svg>";
+  document.body.appendChild(button);
+
+  // Date enquiry form: compose a WhatsApp message and open it.
+  var form = document.getElementById("enquiry-form");
+  var error = document.getElementById("form-error");
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var name = document.getElementById("f-name").value.trim();
+      var type = document.getElementById("f-type").value;
+      var date = document.getElementById("f-date").value;
+      var venue = document.getElementById("f-venue").value.trim();
+      var hours = document.getElementById("f-hours").value;
+      var notes = document.getElementById("f-notes").value.trim();
+
+      if (!name || !type || !date || !venue || !hours) {
+        error.textContent = "Please fill in your name, the event type, date, venue and hours so I can check the date properly.";
+        error.hidden = false;
+        return;
+      }
+      error.hidden = true;
+
+      var readableDate = new Date(date + "T00:00:00").toLocaleDateString("en-NG", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+
+      var lines = [
+        "Hello " + CONFIG.businessName + ", my name is " + name + ".",
+        "I would like to check a date.",
+        "Event: " + type,
+        "Date: " + readableDate,
+        "Venue: " + venue,
+        "Coverage: " + hours
+      ];
+      if (notes) {
+        lines.push("Notes: " + notes);
+      }
+
+      var url = "https://wa.me/" + digitsOnly(CONFIG.whatsapp) +
+        "?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener");
+    });
+  }
+
+  // Quiet fade and rise as sections come into view.
+  var revealEls = document.querySelectorAll(".reveal");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  }
+})();
