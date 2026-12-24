@@ -1,7 +1,17 @@
-MIT License
+Copyright (c) 2026 Frameworks x+ (FWXplus). All rights reserved.
 
-Copyright (c) 2026 Ikeson
+These templates belong to FWXplus. Nobody may copy, change, publish, sell or
+reuse them, in whole or in part, without written permission from FWXplus.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to including this copyright notice in all copies or substantial portions of the software.
+FWXplus licenses a finished site to each client under that client's own agreement.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+What this notice does not cover:
+
+- Photographs belong to their photographers. They are used under the Pexels,
+  Unsplash and Creative Commons terms credited on each page.
+- Libraries loaded by the pages, such as GSAP, Swiper, Alpine.js, Three.js,
+  Chart.js, Lottie, Lenis and Tailwind CSS, keep their own licences.
+- Versions of this repository published before 24 December 2026 carried the
+  MIT licence. Copies taken under it keep it.
+
+FWXplus: https://fwxplus-website-one.vercel.app

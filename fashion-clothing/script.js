@@ -8,8 +8,8 @@
    ============================================================ */
 const CONFIG = {
   businessName: "Nhyira Atelier",
-  phone: "+233 24 400 0000",          // placeholder — replace
-  whatsapp: "233244000000",           // digits only, country code first
+  phone: "+233 24 000 0000",          // placeholder — replace
+  whatsapp: "233240000000",           // digits only, country code first
   email: "studio@nhyira.example",
   address: "9 Oxford Street, Osu, Accra",
   hoursShort: "Mon–Sat 9:00am – 6:00pm"

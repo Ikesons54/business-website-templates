@@ -6,7 +6,7 @@ const CONFIG = {
   businessName: "Kwame Asante Photography",
   phone: "+233 24 000 0000",
   whatsapp: "233240000000", // digits only, with country code
-  email: "hello@example.com.gh",
+  email: "hello@kwameasante.example",
   address: "Osu, Oxford Street, Accra",
   hours: "Mon–Sat, 9:00–18:00",
 };

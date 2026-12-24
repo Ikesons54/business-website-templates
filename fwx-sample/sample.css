@@ -1,0 +1,15 @@
+/* FWXplus sample layer. It marks a page as a sample and carries our name.
+   A client's site must not load it: see AGENTS.md, "Taking one template to launch". */
+.fwx-pill,.fwx-bar,.fwx-toast{font:500 .8125rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none;box-sizing:border-box}
+.fwx-pill{position:fixed;left:max(.75rem,env(safe-area-inset-left));bottom:max(.9rem,env(safe-area-inset-bottom));z-index:54;margin:0;padding:.4rem .75rem;border-radius:999px;background:#06122b;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:0 4px 14px rgba(6,18,43,.28);pointer-events:none}
+.fwx-bar{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between;padding:1.1rem 5.5rem 4rem 1.25rem;background:#fff;color:#33405c;border-top:3px solid #b97107;text-align:left}
+.fwx-bar p{margin:0;max-width:62ch;color:inherit;font:inherit}
+.fwx-bar a{display:inline-flex;align-items:center;min-height:44px;color:#33405c;border-radius:6px;transition:opacity .2s}
+.fwx-bar a:hover{opacity:.72}
+.fwx-bar a:focus-visible{outline:3px solid #b97107;outline-offset:3px}
+.fwx-bar img{display:block;width:154px;height:26px;max-width:none}
+.fwx-toast{position:fixed;left:50%;bottom:5.75rem;z-index:999;transform:translate(-50%,12px);width:min(24rem,calc(100vw - 2rem));padding:.85rem 1rem;border-radius:12px;background:#06122b;color:#fff;border-left:4px solid #e0a33a;box-shadow:0 14px 40px rgba(6,18,43,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.fwx-toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){.fwx-has-bottom-bar .fwx-pill{bottom:5rem}.fwx-has-bottom-bar .fwx-bar{padding-bottom:6.5rem}}
+@media (prefers-reduced-motion:reduce){.fwx-toast,.fwx-bar a{transition:none}}
+@media print{.fwx-pill,.fwx-toast{display:none}}

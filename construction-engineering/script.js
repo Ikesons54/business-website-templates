@@ -6,7 +6,7 @@ const CONFIG = {
   businessName: "Meridian Works Contracting LLC",
   phone: "+971 50 000 0000",
   whatsapp: "971500000000", // digits only, with country code
-  email: "projects@example.ae",
+  email: "projects@meridianworks.example",
   address: "Warehouse 14, Al Quoz Industrial Area 3, Dubai",
   hours: "Mon–Sat, 8:00–18:00",
 };
