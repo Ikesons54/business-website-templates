@@ -67,9 +67,9 @@ Do not homogenise them into one design system.
 ## Photography and licences
 
 Mixed professional free stock: Pexels, Unsplash and Wikimedia Commons, credited
-in each template footer. Pexels/Unsplash are free to use; **check per-item
-licences for Wikimedia/Openverse images before commercial launch** and keep
-required attributions. Never use watermarked stock. People in photos should
+in each template footer. Pexels/Unsplash are free to use. Wikimedia licences confirmed 24 Dec 2026 via Commons API: Holy Trinity Cathedral, Accra by Williams Penuku — CC BY-SA 4.0; Ghanaian SHS classroom by BAGANIAH — CC BY-SA 4.0; JLT Park, Dubai by Guilhem Vellut — CC BY 2.0. Attribution + licence link in each caption/footer; photos resized only.
+Keep required attributions; check per-item licences for any new
+Wikimedia/Openverse images before commercial launch. Never use watermarked stock. People in photos should
 plausibly match the claimed place (Ghanaian subjects for Ghana, UAE-plausible
 for UAE) and no readable third-party branding should appear.
 

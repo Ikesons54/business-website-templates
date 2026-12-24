@@ -29,7 +29,7 @@ To make it yours, edit the `CONFIG` block at the top of `script.js` — business
 
 ## Photography
 
-Mixed professional free stock: Pexels, Unsplash and Wikimedia Commons, credited in each template's footer. Check per-item licences for Wikimedia/Openverse images before commercial launch.
+Mixed professional free stock: Pexels, Unsplash and Wikimedia Commons, credited in each template's footer. Wikimedia licences confirmed 24 Dec 2026 via Commons API: Holy Trinity Cathedral, Accra by Williams Penuku — CC BY-SA 4.0; Ghanaian SHS classroom by BAGANIAH — CC BY-SA 4.0; JLT Park, Dubai by Guilhem Vellut — CC BY 2.0. Attribution + licence link in each caption/footer; photos resized only.
 
 ## Gallery
 
