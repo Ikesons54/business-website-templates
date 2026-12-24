@@ -8,8 +8,8 @@
 .fwx-bar a:hover{opacity:.72}
 .fwx-bar a:focus-visible{outline:3px solid #b97107;outline-offset:3px}
 .fwx-bar img{display:block;width:154px;height:26px;max-width:none}
-.fwx-toast{position:fixed;left:50%;bottom:5.75rem;z-index:999;transform:translate(-50%,12px);width:min(24rem,calc(100vw - 2rem));padding:.85rem 1rem;border-radius:12px;background:#06122b;color:#fff;border-left:4px solid #e0a33a;box-shadow:0 14px 40px rgba(6,18,43,.4);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
-.fwx-toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.fwx-toast{position:fixed;left:50%;bottom:5.75rem;z-index:999;transform:translate(-50%,12px);width:min(24rem,calc(100vw - 2rem));padding:.85rem 1rem;border-radius:12px;background:#06122b;color:#fff;border-left:4px solid #e0a33a;box-shadow:0 14px 40px rgba(6,18,43,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.fwx-toast.is-on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:760px){.fwx-has-bottom-bar .fwx-pill{bottom:5rem}.fwx-has-bottom-bar .fwx-bar{padding-bottom:6.5rem}}
 @media (prefers-reduced-motion:reduce){.fwx-toast,.fwx-bar a{transition:none}}
 @media print{.fwx-pill,.fwx-toast{display:none}}

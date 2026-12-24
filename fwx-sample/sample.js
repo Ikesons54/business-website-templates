@@ -19,7 +19,7 @@
     box.textContent = "This is a sample site, so nobody was contacted. On a real site, this " + kind + ".";
     box.classList.add("is-on");
     clearTimeout(timer);
-    timer = setTimeout(function () { box.classList.remove("is-on"); }, 6000);
+    timer = setTimeout(function () { box.classList.remove("is-on"); box.textContent = ""; }, 6000);
   }
 
   function kindOf(url) {
