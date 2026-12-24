@@ -71,14 +71,12 @@ document.getElementById("wa-form").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target), name = (f.get("name") || "").trim();
   const note = document.getElementById("form-note");
-  if (!name) { note.textContent = "Please add the patient name so reception can book the slot."; return; }
+  if (!name) { note.textContent = "Please add your name so reception can book the slot."; return; }
   const lines = [
     `Hello ${CONFIG.name}, I would like to book an appointment.`,
-    `Patient: ${name}`,
-    `Department: ${f.get("dept")}`,
-    `Preferred: ${f.get("when")}`,
-    f.get("insurance") ? `Insurance: ${f.get("insurance")}` : "",
-    f.get("message") ? `Concern: ${f.get("message")}` : ""
+    `Name: ${name}`,
+    f.get("phone") ? `Phone: ${f.get("phone")}` : "",
+    `Preferred: ${f.get("when")}`
   ].filter(Boolean).join("\n");
   note.textContent = "Opening WhatsApp with your request ready…";
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines), "_blank", "noopener");

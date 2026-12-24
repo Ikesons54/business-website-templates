@@ -1,9 +1,9 @@
 // ===== EDIT YOUR BUSINESS DETAILS HERE =====
 const CONFIG = {
   businessName: "Safa Living Properties",
-  phoneDisplay: "+971 50 123 4567",      // placeholder — replace before publishing
-  phoneHref: "tel:+971501234567",
-  whatsapp: "971501234567",               // placeholder, digits only, country code first
+  phoneDisplay: "+971 50 000 0000",      // placeholder — replace before publishing
+  phoneHref: "tel:+971500000000",
+  whatsapp: "971500000000",               // placeholder, digits only, country code first
   email: "hello@safaliving.example",
   address: "Bay Avenue, Business Bay, Dubai",
   hours: "Sat–Thu 9am–7pm · Friday closed",

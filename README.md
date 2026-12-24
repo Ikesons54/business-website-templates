@@ -1,5 +1,7 @@
 # Business Website Templates — Ghana & UAE
 
+**Build 0.01 · samples only · property of Frameworks x+ (FWXplus).** All rights reserved: see [`LICENSE`](LICENSE). These sites show a business what is possible. None is ready for a client yet. The study and the decisions are in our private HQ, under `specs/client-templates/business-website-templates/`.
+
 Fourteen standalone website templates for local businesses in **Ghana** and the **UAE**. Each template is a specific sample business with its own UI paradigm, live effects and front-end stack — no shared layout system across the set.
 
 | # | Template | Sample business | Market | Stack / signature effects |

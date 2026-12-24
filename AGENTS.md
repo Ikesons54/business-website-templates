@@ -1,5 +1,11 @@
 # AGENTS.md — Launch handoff for developers and AI agents
 
+**These templates belong to Frameworks x+ (FWXplus). All rights reserved: see `LICENSE`.**
+If you work for FWXplus, read our private HQ first: `RULES.md`, `AGENTS.md` and
+`specs/client-templates/business-website-templates/PRODUCT-INTELLIGENCE.md`.
+**No client gets one of these until Isaac approves the plan for it.** A client
+version is rebuilt on our own kit, with the sample as the design guide.
+
 This repo contains 14 standalone business website templates for **Ghana** and the
 **UAE**, plus a gallery index. It is designed so any developer or coding agent can
 take one template folder and develop it into a launched client site.
@@ -45,6 +51,23 @@ every push to `main` auto-deploys to production.
 Each template deliberately uses a **different UI paradigm and stack combination**.
 Do not homogenise them into one design system.
 
+## The sample layer
+
+`fwx-sample/` marks every page as a sample. Each page loads it in two blocks,
+between `FWXPLUS SAMPLE START` and `FWXPLUS SAMPLE END`. It does four things:
+
+- asks search engines to stay out (so does the header in `vercel.json`),
+- shows the "Sample site" label and the line that the details are made up,
+- stops WhatsApp, call and email buttons from contacting anyone,
+- carries "Powered by FWXplus" with our logo and link.
+
+Keep both blocks on every sample. Use only made-up numbers that end in zeros,
+and email addresses that end in `.example`.
+
+**On a client's site, remove both blocks and keep only the "Powered by FWXplus"
+link**, with its own copy of the logo file. If you forget, Google will never
+list the site and its buttons will reach nobody.
+
 ## Taking one template to launch
 
 1. Copy the template folder into its own repo/project (or deploy the folder as-is
@@ -62,7 +85,10 @@ Do not homogenise them into one design system.
    clinics, RERA for Dubai real estate, GES for Ghana schools).
 7. Add a custom domain in Vercel, enable HTTPS (automatic), and submit the
    sitemap to Google Search Console if SEO matters.
-8. Test the WhatsApp form end-to-end with the real number, on a real phone.
+8. Remove the sample layer (above), then test the WhatsApp form end-to-end with
+   the real number, on a real phone.
+9. On a clinic site, never ask for symptoms, insurance or other health details
+   in the form. Ask for a name, a phone number and a preferred time.
 
 ## Photography and licences
 

@@ -1,9 +1,9 @@
 // ===== EDIT YOUR BUSINESS DETAILS HERE =====
 const CONFIG = {
   businessName: "DuneLink Logistics",
-  phoneDisplay: "+971 50 123 4568",      // placeholder — replace before publishing
-  phoneHref: "tel:+971501234568",
-  whatsapp: "971501234568",               // placeholder, digits only, country code first
+  phoneDisplay: "+971 50 000 0000",      // placeholder — replace before publishing
+  phoneHref: "tel:+971500000000",
+  whatsapp: "971500000000",               // placeholder, digits only, country code first
   email: "ops@dunelink.example",
   address: "Al Quoz Industrial Area 3, Dubai",
   hours: "Sat–Thu 8am–8pm · Friday closed",
