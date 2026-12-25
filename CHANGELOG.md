@@ -1,5 +1,9 @@
 # Changelog
 
+## FWXplus address · 25 Dec 2026
+
+- "Powered by FWXplus" on every page, and the address in `LICENSE`, now go to https://fwxplus.com, the address FWXplus bought today.
+
 ## Build 0.01 · 24 December 2026 · FWXplus ownership
 
 - The MIT licence is replaced by "All rights reserved, Frameworks x+ (FWXplus)".
